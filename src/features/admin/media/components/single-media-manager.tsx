@@ -1,6 +1,6 @@
 "use client";
 
-import { upload } from "@vercel/blob/client";
+import { uploadPresigned } from "@vercel/blob/client";
 import Image from "next/image";
 import { FileText, ImageIcon, LoaderCircle, Trash2, Upload } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -124,7 +124,7 @@ export function SingleMediaManager({
 
         const pathname = buildMediaUploadPath(intent, file);
 
-        const blob = await upload(pathname, file, {
+        const blob = await uploadPresigned(pathname, file, {
           access: "public",
 
           handleUploadUrl: "/api/admin/media/upload",

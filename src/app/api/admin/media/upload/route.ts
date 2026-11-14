@@ -1,16 +1,29 @@
-import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
+
+import { issueSignedToken } from "@vercel/blob";
+import {
+  handleUploadPresigned,
+  type HandleUploadPresignedBody,
+} from "@vercel/blob/client";
 import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
-import { getMediaUploadRules, getUploadPathPrefix } from "@/features/admin/media/config";
-import { mediaUploadIntentSchema, type MediaUploadIntent } from "@/features/admin/media/validation";
+import {
+  getMediaUploadRules,
+  getUploadPathPrefix,
+} from "@/features/admin/media/config";
+import {
+  mediaUploadIntentSchema,
+  type MediaUploadIntent,
+} from "@/features/admin/media/validation";
 import { requireAdmin } from "@/server/auth/guards";
 import { db } from "@/server/db/client";
 import { certifications, profiles, projects } from "@/server/db/schema";
 
 export const runtime = "nodejs";
 
-function parseClientPayload(clientPayload: string | null | undefined): MediaUploadIntent {
+function parseClientPayload(
+  clientPayload: string | null | undefined,
+): MediaUploadIntent {
   if (!clientPayload) {
     throw new Error("Tujuan pengunggahan tidak ditemukan.");
   }
@@ -32,7 +45,9 @@ function parseClientPayload(clientPayload: string | null | undefined): MediaUplo
   return parsed.data;
 }
 
-async function assertTargetExists(intent: MediaUploadIntent): Promise<void> {
+async function assertTargetExists(
+  intent: MediaUploadIntent,
+): Promise<void> {
   if (intent.kind === "profile-image" || intent.kind === "cv") {
     const [profile] = await db
       .select({
@@ -42,7 +57,9 @@ async function assertTargetExists(intent: MediaUploadIntent): Promise<void> {
       .limit(1);
 
     if (!profile) {
-      throw new Error("Profil harus tersedia sebelum media dapat diunggah.");
+      throw new Error(
+        "Profil harus tersedia sebelum media dapat diunggah.",
+      );
     }
 
     return;
@@ -77,7 +94,10 @@ async function assertTargetExists(intent: MediaUploadIntent): Promise<void> {
   }
 }
 
-function assertSafePathname(pathname: string, intent: MediaUploadIntent): void {
+function assertSafePathname(
+  pathname: string,
+  intent: MediaUploadIntent,
+): void {
   const targetId = "targetId" in intent ? intent.targetId : undefined;
 
   const prefix = getUploadPathPrefix(intent.kind, targetId);
@@ -94,53 +114,71 @@ function assertSafePathname(pathname: string, intent: MediaUploadIntent): void {
 
 export async function POST(request: Request): Promise<NextResponse> {
   try {
-    const body = (await request.json()) as HandleUploadBody;
+    const body = (await request.json()) as HandleUploadPresignedBody;
 
-    const response = await handleUpload({
+    const response = await handleUploadPresigned({
       body,
       request,
 
-      onBeforeGenerateToken: async (pathname, clientPayload) => {
+      getSignedToken: async (pathname, clientPayload) => {
+        // Pastikan hanya administrator yang dapat meminta URL upload.
         await requireAdmin();
 
+        // Validasi tujuan pengunggahan.
         const intent = parseClientPayload(clientPayload);
 
+        // Pastikan data tujuan benar-benar tersedia di database.
         await assertTargetExists(intent);
 
+        // Pastikan file hanya dapat disimpan pada folder yang diizinkan.
         assertSafePathname(pathname, intent);
 
         const rules = getMediaUploadRules(intent.kind);
+        const allowedContentTypes = [...rules.allowedContentTypes];
+
+        // URL upload berlaku selama 15 menit.
+        const validUntil = Date.now() + 15 * 60 * 1000;
+
+        // Buat signed token menggunakan autentikasi OIDC Vercel.
+        const token = await issueSignedToken({
+          pathname,
+          operations: ["put"],
+          allowedContentTypes,
+          maximumSizeInBytes: rules.maximumSizeInBytes,
+          validUntil,
+        });
 
         return {
-          allowedContentTypes: [...rules.allowedContentTypes],
+          token,
 
-          maximumSizeInBytes: rules.maximumSizeInBytes,
-
-          addRandomSuffix: true,
-
-          allowOverwrite: false,
-
-          cacheControlMaxAge: 31_536_000,
-
-          tokenPayload: JSON.stringify(intent),
+          // Batasan diterapkan pada URL upload yang diberikan kepada browser.
+          urlOptions: {
+            allowedContentTypes,
+            maximumSizeInBytes: rules.maximumSizeInBytes,
+            validUntil,
+            addRandomSuffix: true,
+            allowOverwrite: false,
+            cacheControlMaxAge: 31_536_000,
+          },
         };
       },
 
       onUploadCompleted: async () => {
         /*
-         * Registration happens in an authenticated
-         * Server Action immediately after upload().
+         * Pendaftaran media tetap dilakukan melalui Server Action
+         * setelah uploadPresigned() berhasil.
          *
-         * This callback intentionally has no database
-         * side effect so local development does not
-         * depend on an externally reachable localhost.
+         * Tidak ada perubahan database pada callback ini.
          */
       },
     });
 
     return NextResponse.json(response);
   } catch (error) {
-    console.error("Otorisasi pengunggahan media gagal.", error);
+    console.error(
+      "Otorisasi pengunggahan media gagal.",
+      error,
+    );
 
     return NextResponse.json(
       {
