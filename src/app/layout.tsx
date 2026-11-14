@@ -1,0 +1,72 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+
+import { ThemeProvider } from "@/components/providers/theme-provider";
+import { cormorant, inter, manrope, plexMono } from "@/lib/fonts";
+import { cn } from "@/lib/utils";
+
+import "./globals.css";
+
+const publicSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
+export const metadata: Metadata = {
+  metadataBase: publicSiteUrl ? new URL(publicSiteUrl) : undefined,
+  title: {
+    default: "Oryanda Saputra | Portofolio Profesional",
+    template: "%s | Oryanda Saputra",
+  },
+  description:
+    "Portofolio profesional Oryanda Saputra, lulusan Teknik Informatika yang berfokus pada jaringan komputer, pengembangan aplikasi web, dan rekayasa perangkat lunak.",
+  applicationName: "Portofolio Oryanda Saputra",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: "Oryanda Saputra",
+    title: "Oryanda Saputra | Portofolio Profesional",
+    description:
+      "Jelajahi pengalaman, keahlian, pendidikan, sertifikasi, dan proyek Oryanda Saputra.",
+    url: "/",
+  },
+  twitter: {
+    card: "summary",
+    title: "Oryanda Saputra | Portofolio Profesional",
+    description:
+      "Jelajahi pengalaman, keahlian, pendidikan, sertifikasi, dan proyek Oryanda Saputra.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+};
+
+type RootLayoutProps = Readonly<{
+  children: ReactNode;
+}>;
+
+export default function RootLayout({ children }: RootLayoutProps) {
+  return (
+    <html lang="id" suppressHydrationWarning>
+      <body className={cn(inter.variable, manrope.variable, cormorant.variable, plexMono.variable, "min-h-screen bg-background")}>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem
+          disableTransitionOnChange
+          storageKey="oryanda-portfolio-theme"
+        >
+          {children}
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}
