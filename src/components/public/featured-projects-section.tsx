@@ -4,29 +4,28 @@ import Link from "next/link";
 
 import { SectionHeading } from "@/components/public/section-heading";
 import type { PublicFeaturedProject } from "@/features/public/home/types";
+import type { LandingPageContent } from "@/features/public/site/landing-content";
 
 type FeaturedProjectsSectionProps = {
   projects: PublicFeaturedProject[];
+  content: LandingPageContent["projects"];
 };
 
-export function FeaturedProjectsSection({ projects }: FeaturedProjectsSectionProps) {
+export function FeaturedProjectsSection({ projects, content }: FeaturedProjectsSectionProps) {
   if (projects.length === 0) {
     return (
       <section id="projects" className="editorial-section">
         <div className="editorial-container">
           <SectionHeading
-            eyebrow="Proyek pilihan"
-            index="01 / PORTOFOLIO"
-            title="Proyek yang sedang disiapkan."
-            description="Bagian ini akan menampilkan karya, proses, dan kontribusi pada proyek yang telah dipublikasikan."
+            eyebrow={content.eyebrow}
+            index={content.index}
+            title={content.emptyTitle}
+            description={content.emptyDescription}
           />
           <div className="mt-10 flex flex-col gap-3 border-y border-border py-8 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-xl text-sm leading-7 text-muted-foreground">
-              Belum ada proyek yang dipublikasikan. Proyek akan muncul di sini setelah statusnya
-              diatur menjadi Terbit melalui panel administrasi.
-            </p>
+            <p className="max-w-xl text-sm leading-7 text-muted-foreground">{content.emptyNote}</p>
             <Link href="/projects" className="editorial-link w-fit shrink-0">
-              Buka katalog proyek <ArrowUpRight className="size-4" aria-hidden="true" />
+              {content.allProjectsLabel} <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -42,23 +41,23 @@ export function FeaturedProjectsSection({ projects }: FeaturedProjectsSectionPro
       <div className="editorial-container">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
-            eyebrow="Proyek pilihan"
-            index="01 / PORTOFOLIO"
-            title="Gagasan yang diwujudkan."
-            description="Pilihan proyek yang menunjukkan proses berpikir, kemampuan teknis, dan solusi yang saya kembangkan."
+            eyebrow={content.eyebrow}
+            index={content.index}
+            title={content.title}
+            description={content.description}
           />
           <div className="w-fit shrink-0">
             <Link href="/projects" className="editorial-link">
-              Lihat seluruh proyek <ArrowUpRight className="size-4" aria-hidden="true" />
+              {content.allProjectsLabel} <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
             <p className="mt-2 max-w-52 text-xs leading-5 text-muted-foreground">
-              Buka katalog untuk melihat seluruh proyek yang sudah diterbitkan.
+              {content.allProjectsDescription}
             </p>
           </div>
         </div>
 
         <article className="project-card group mt-8 grid overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-card)] lg:grid-cols-[1.15fr_0.85fr]">
-          <div className="project-visual min-h-[17rem] aspect-[16/10] lg:aspect-auto lg:min-h-[26rem]">
+          <div className="project-visual aspect-[16/10] min-h-[17rem] lg:aspect-auto lg:min-h-[26rem]">
             {featured.cover ? (
               <Image
                 src={featured.cover.url}
@@ -105,7 +104,10 @@ export function FeaturedProjectsSection({ projects }: FeaturedProjectsSectionPro
               {featured.technologies.length > 0 ? (
                 <div className="mt-7 flex flex-wrap gap-x-3 gap-y-2">
                   {featured.technologies.map((technology) => (
-                    <span key={technology} className="font-mono text-[0.62rem] text-muted-foreground">
+                    <span
+                      key={technology}
+                      className="font-mono text-[0.62rem] text-muted-foreground"
+                    >
                       {technology}
                     </span>
                   ))}
@@ -171,11 +173,14 @@ export function FeaturedProjectsSection({ projects }: FeaturedProjectsSectionPro
                       </div>
                     )}
                     <span className="absolute bottom-4 left-4 rounded-full border border-white/25 bg-black/35 px-3 py-1.5 font-mono text-[0.62rem] tracking-[0.14em] text-white backdrop-blur-sm">
-                      {project.isFeatured ? "PROYEK UNGGULAN / " : "PROYEK / "}{String(index + 2).padStart(2, "0")}
+                      {project.isFeatured ? "PROYEK UNGGULAN / " : "PROYEK / "}
+                      {String(index + 2).padStart(2, "0")}
                     </span>
                   </div>
                   <div className="p-5 sm:p-7">
-                    <p className="eyebrow text-muted-foreground">{project.projectType ?? "Proyek"}</p>
+                    <p className="eyebrow text-muted-foreground">
+                      {project.projectType ?? "Proyek"}
+                    </p>
                     <h3 className="mt-3 font-display text-3xl font-medium tracking-[-0.03em] text-foreground">
                       {project.name}
                     </h3>
@@ -185,7 +190,10 @@ export function FeaturedProjectsSection({ projects }: FeaturedProjectsSectionPro
                     {project.technologies.length > 0 ? (
                       <div className="mt-5 flex flex-wrap gap-x-3 gap-y-1">
                         {project.technologies.slice(0, 5).map((technology) => (
-                          <span key={technology} className="font-mono text-[0.62rem] text-muted-foreground">
+                          <span
+                            key={technology}
+                            className="font-mono text-[0.62rem] text-muted-foreground"
+                          >
                             {technology}
                           </span>
                         ))}
@@ -199,7 +207,8 @@ export function FeaturedProjectsSection({ projects }: FeaturedProjectsSectionPro
                             title="Baca penjelasan lengkap mengenai proyek ini."
                             className="editorial-link"
                           >
-                            Baca detail proyek <ArrowUpRight className="size-4" aria-hidden="true" />
+                            Baca detail proyek{" "}
+                            <ArrowUpRight className="size-4" aria-hidden="true" />
                           </Link>
                           <p className="mt-1 text-xs text-muted-foreground">
                             Lihat proses dan kontribusi proyek.

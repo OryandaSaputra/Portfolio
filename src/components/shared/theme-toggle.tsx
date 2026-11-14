@@ -39,11 +39,20 @@ export function ThemeToggle() {
   const mounted = useMounted();
 
   if (!mounted) {
-    return <div className="h-9 w-[116px] rounded-lg border border-border bg-muted/50" aria-hidden="true" />;
+    return (
+      <div
+        className="h-9 w-[116px] rounded-lg border border-border bg-muted/50"
+        aria-hidden="true"
+      />
+    );
   }
 
   return (
-    <div className="inline-flex items-center rounded-lg border border-border bg-card p-1 shadow-sm" role="group" aria-label="Pilihan tema tampilan">
+    <div
+      className="inline-flex items-center rounded-lg border border-border bg-card p-1 shadow-sm"
+      role="group"
+      aria-label="Pilihan tema tampilan"
+    >
       {themeOptions.map(({ value, label, icon: Icon }) => {
         const isActive = theme === value;
         return (

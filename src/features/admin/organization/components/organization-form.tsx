@@ -44,32 +44,35 @@ export function OrganizationForm({ mode, organizationId, defaultValues }: Organi
     name: "isCurrent",
   });
 
-  const onSubmit = handleSubmit(async (values) => {
-    const result =
-      mode === "create"
-        ? await createOrganizationAction(values)
-        : organizationId
-          ? await updateOrganizationAction(organizationId, values)
-          : {
-              ok: false as const,
-              message: "Identitas organisasi tidak ditemukan.",
-            };
+  const onSubmit = handleSubmit(
+    async (values) => {
+      const result =
+        mode === "create"
+          ? await createOrganizationAction(values)
+          : organizationId
+            ? await updateOrganizationAction(organizationId, values)
+            : {
+                ok: false as const,
+                message: "Identitas organisasi tidak ditemukan.",
+              };
 
-    if (!result.ok) {
-      notifyError("Gagal menyimpan pengalaman organisasi", result.message);
-      return;
-    }
+      if (!result.ok) {
+        notifyError("Gagal menyimpan pengalaman organisasi", result.message);
+        return;
+      }
 
-    notifySuccess("Pengalaman organisasi berhasil disimpan", result.message);
+      notifySuccess("Pengalaman organisasi berhasil disimpan", result.message);
 
-    router.push("/admin/organizations");
-    router.refresh();
-  }, () => {
-    notifyWarning(
-      "Periksa kembali formulir",
-      "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
-    );
-  });
+      router.push("/admin/organizations");
+      router.refresh();
+    },
+    () => {
+      notifyWarning(
+        "Periksa kembali formulir",
+        "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
+      );
+    },
+  );
 
   return (
     <form onSubmit={onSubmit} className="space-y-7" noValidate>
@@ -99,7 +102,9 @@ export function OrganizationForm({ mode, organizationId, defaultValues }: Organi
             />
 
             <span>
-              <span className="block text-sm font-medium">Jabatan organisasi masih berlangsung</span>
+              <span className="block text-sm font-medium">
+                Jabatan organisasi masih berlangsung
+              </span>
 
               <span className="mt-1 block text-xs text-muted-foreground">
                 Jabatan yang masih berlangsung tidak boleh memiliki tanggal selesai.

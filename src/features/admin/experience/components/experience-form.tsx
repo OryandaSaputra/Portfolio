@@ -44,32 +44,35 @@ export function ExperienceForm({ mode, experienceId, defaultValues }: Experience
     name: "isCurrent",
   });
 
-  const onSubmit = handleSubmit(async (values) => {
-    const result =
-      mode === "create"
-        ? await createExperienceAction(values)
-        : experienceId
-          ? await updateExperienceAction(experienceId, values)
-          : {
-              ok: false as const,
-              message: "Identitas pengalaman kerja tidak ditemukan.",
-            };
+  const onSubmit = handleSubmit(
+    async (values) => {
+      const result =
+        mode === "create"
+          ? await createExperienceAction(values)
+          : experienceId
+            ? await updateExperienceAction(experienceId, values)
+            : {
+                ok: false as const,
+                message: "Identitas pengalaman kerja tidak ditemukan.",
+              };
 
-    if (!result.ok) {
-      notifyError("Gagal menyimpan pengalaman kerja", result.message);
-      return;
-    }
+      if (!result.ok) {
+        notifyError("Gagal menyimpan pengalaman kerja", result.message);
+        return;
+      }
 
-    notifySuccess("Pengalaman kerja berhasil disimpan", result.message);
+      notifySuccess("Pengalaman kerja berhasil disimpan", result.message);
 
-    router.push("/admin/experience");
-    router.refresh();
-  }, () => {
-    notifyWarning(
-      "Periksa kembali formulir",
-      "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
-    );
-  });
+      router.push("/admin/experience");
+      router.refresh();
+    },
+    () => {
+      notifyWarning(
+        "Periksa kembali formulir",
+        "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
+      );
+    },
+  );
 
   return (
     <form onSubmit={onSubmit} className="space-y-7" noValidate>

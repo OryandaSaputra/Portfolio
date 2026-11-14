@@ -55,8 +55,12 @@ export function AdminMobileMenu({ adminEmail }: AdminMobileMenuProps) {
           </div>
 
           <DialogClose asChild>
-            <Button variant="ghost" size="icon" aria-label="Tutup navigasi administrasi"
-              title="Tutup menu administrasi.">
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Tutup navigasi administrasi"
+              title="Tutup menu administrasi."
+            >
               <X className="size-5" aria-hidden="true" />
             </Button>
           </DialogClose>

@@ -3,6 +3,7 @@ import "server-only";
 import { and, asc, desc, eq, inArray } from "drizzle-orm";
 
 import { toStringArray } from "@/features/public/home/utils";
+import { mergeLandingPageContent } from "@/features/public/site/landing-content";
 import type {
   PublicCertification,
   PublicEducation,
@@ -79,6 +80,12 @@ export async function getPublicHomePageData(): Promise<PublicHomePageData> {
         defaultLanguage: siteSettings.defaultLanguage,
 
         contactFormEnabled: siteSettings.contactFormEnabled,
+
+        defaultSeoTitle: siteSettings.defaultSeoTitle,
+
+        defaultSeoDescription: siteSettings.defaultSeoDescription,
+
+        landingContent: siteSettings.landingContent,
       })
       .from(siteSettings)
       .limit(1),
@@ -278,7 +285,12 @@ export async function getPublicHomePageData(): Promise<PublicHomePageData> {
       })
       .from(projects)
       .where(eq(projects.status, "published"))
-      .orderBy(desc(projects.isFeatured), asc(projects.displayOrder), desc(projects.publishedAt), desc(projects.createdAt))
+      .orderBy(
+        desc(projects.isFeatured),
+        asc(projects.displayOrder),
+        desc(projects.publishedAt),
+        desc(projects.createdAt),
+      )
       .limit(HOME_PROJECT_PREVIEW_LIMIT),
   ]);
 
@@ -476,6 +488,12 @@ export async function getPublicHomePageData(): Promise<PublicHomePageData> {
     defaultLanguage: settingsRow?.defaultLanguage ?? "id",
 
     contactFormEnabled: settingsRow?.contactFormEnabled ?? false,
+
+    defaultSeoTitle: settingsRow?.defaultSeoTitle ?? null,
+
+    defaultSeoDescription: settingsRow?.defaultSeoDescription ?? null,
+
+    landingContent: mergeLandingPageContent(settingsRow?.landingContent),
   };
 
   const publicSocialLinks: PublicSocialLink[] = socialRows.map((row) => ({

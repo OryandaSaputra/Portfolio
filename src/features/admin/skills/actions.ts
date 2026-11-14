@@ -204,7 +204,8 @@ export async function deleteSkillCategoryAction(id: string): Promise<AdminMutati
     if ((result?.total ?? 0) > 0) {
       return {
         ok: false,
-        message: "Pindahkan atau hapus seluruh keahlian dalam kategori ini sebelum menghapus kategorinya.",
+        message:
+          "Pindahkan atau hapus seluruh keahlian dalam kategori ini sebelum menghapus kategorinya.",
       };
     }
 

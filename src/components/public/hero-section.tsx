@@ -3,20 +3,21 @@ import { ArrowUpRight, Download, MapPin } from "lucide-react";
 
 import { getInitials, localizeKnownPortfolioTerms } from "@/features/public/home/utils";
 import type { PublicProfile, PublicSocialLink } from "@/features/public/home/types";
+import type { LandingPageContent } from "@/features/public/site/landing-content";
 
 type HeroSectionProps = {
   profile: PublicProfile;
   socialLinks: PublicSocialLink[];
-  hasPublishedProjects: boolean;
+  content: LandingPageContent["hero"];
 };
 
-export function HeroSection({ profile, socialLinks, hasPublishedProjects }: HeroSectionProps) {
-  const primaryHref = hasPublishedProjects ? "#projects" : "#contact";
-  const primaryLabel = hasPublishedProjects ? "Lihat Proyek" : "Hubungi Saya";
-  const primaryDescription = hasPublishedProjects
-    ? "Buka daftar karya, peran, dan teknologi yang pernah saya kerjakan."
-    : "Kirim pesan untuk membahas pertanyaan atau peluang kerja sama.";
-  const intro = localizeKnownPortfolioTerms(profile.shortIntroduction ?? profile.careerFocus ?? profile.professionalTitle);
+export function HeroSection({ profile, socialLinks, content }: HeroSectionProps) {
+  const primaryHref = content.primaryCtaHref;
+  const primaryLabel = content.primaryCtaLabel;
+  const primaryDescription = content.primaryCtaDescription;
+  const intro = localizeKnownPortfolioTerms(
+    profile.shortIntroduction ?? profile.careerFocus ?? profile.professionalTitle,
+  );
 
   return (
     <section id="home" aria-labelledby="hero-heading" className="relative isolate overflow-hidden">
@@ -35,7 +36,9 @@ export function HeroSection({ profile, socialLinks, hasPublishedProjects }: Hero
             ) : null}
           </div>
 
-          <p className="eyebrow mt-5 text-muted-foreground sm:mt-6">{localizeKnownPortfolioTerms(profile.professionalTitle)}</p>
+          <p className="eyebrow mt-5 text-muted-foreground sm:mt-6">
+            {localizeKnownPortfolioTerms(profile.professionalTitle)}
+          </p>
           <h1
             id="hero-heading"
             className="mt-3 max-w-[10ch] font-display text-[clamp(3.25rem,6.3vw,5.65rem)] leading-[0.84] font-medium tracking-[-0.065em] text-foreground"
@@ -44,7 +47,10 @@ export function HeroSection({ profile, socialLinks, hasPublishedProjects }: Hero
             <span className="text-primary">.</span>
           </h1>
 
-          <p className="hero-intro mt-5 max-w-[39rem] text-base leading-7 text-muted-foreground sm:mt-6 sm:text-[1.05rem] sm:leading-7" title={intro}>
+          <p
+            className="hero-intro mt-5 max-w-[39rem] text-base leading-7 text-muted-foreground sm:mt-6 sm:text-[1.05rem] sm:leading-7"
+            title={intro}
+          >
             {intro}
           </p>
 
@@ -54,12 +60,14 @@ export function HeroSection({ profile, socialLinks, hasPublishedProjects }: Hero
                 href={primaryHref}
                 title={primaryDescription}
                 aria-label={`${primaryLabel}. ${primaryDescription}`}
-                className="portfolio-primary-button inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-5 text-sm font-semibold transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="portfolio-primary-button inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-5 text-sm font-semibold transition-transform duration-200 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 {primaryLabel}
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </a>
-              <p className="mt-2 max-w-52 text-xs leading-5 text-muted-foreground">{primaryDescription}</p>
+              <p className="mt-2 max-w-52 text-xs leading-5 text-muted-foreground">
+                {primaryDescription}
+              </p>
             </div>
 
             {profile.cvUrl ? (
@@ -70,13 +78,13 @@ export function HeroSection({ profile, socialLinks, hasPublishedProjects }: Hero
                   rel="noopener noreferrer"
                   title="Buka dokumen daftar riwayat hidup dalam format PDF."
                   aria-label="Lihat atau unduh daftar riwayat hidup dalam format PDF"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border px-5 text-sm font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border px-5 text-sm font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 >
                   <Download className="size-4" aria-hidden="true" />
-                  Lihat / Unduh CV
+                  {content.cvCtaLabel}
                 </a>
                 <p className="mt-2 max-w-52 text-xs leading-5 text-muted-foreground">
-                  Buka atau simpan dokumen riwayat hidup saya dalam format PDF.
+                  {content.cvCtaDescription}
                 </p>
               </div>
             ) : (
@@ -85,12 +93,12 @@ export function HeroSection({ profile, socialLinks, hasPublishedProjects }: Hero
                   href={`mailto:${profile.email}`}
                   title="Buka aplikasi email untuk mengirim pesan."
                   aria-label="Kirim email untuk menghubungi saya"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border px-5 text-sm font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border px-5 text-sm font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 >
-                  Kirim Email <ArrowUpRight className="size-4" aria-hidden="true" />
+                  {content.emailCtaLabel} <ArrowUpRight className="size-4" aria-hidden="true" />
                 </a>
                 <p className="mt-2 max-w-52 text-xs leading-5 text-muted-foreground">
-                  Hubungi saya melalui email untuk pertanyaan atau peluang kerja sama.
+                  {content.emailCtaDescription}
                 </p>
               </div>
             )}
@@ -105,7 +113,7 @@ export function HeroSection({ profile, socialLinks, hasPublishedProjects }: Hero
                   target="_blank"
                   rel="noopener noreferrer"
                   title={`Buka profil ${link.label} pada tab baru.`}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 >
                   {link.label}
                   <ArrowUpRight className="size-3" aria-hidden="true" />
@@ -136,17 +144,20 @@ export function HeroSection({ profile, socialLinks, hasPublishedProjects }: Hero
             )}
             <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-4 p-5 sm:p-6">
               <div className="max-w-[75%] text-white">
-                <p className="eyebrow text-white/70">Fokus Saat Ini</p>
+                <p className="eyebrow text-white/70">{content.focusLabel}</p>
                 <p className="mt-2 text-sm leading-6 font-medium sm:text-base">
                   {localizeKnownPortfolioTerms(profile.careerFocus ?? profile.professionalTitle)}
                 </p>
               </div>
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-white/35 bg-white/10 backdrop-blur-md" aria-hidden="true">
+              <span
+                className="flex size-10 shrink-0 items-center justify-center rounded-full border border-white/35 bg-white/10 backdrop-blur-md"
+                aria-hidden="true"
+              >
                 <ArrowUpRight className="size-4 text-white" />
               </span>
             </div>
           </div>
-          <div className="pointer-events-none absolute -right-4 top-[16%] hidden -rotate-90 font-mono text-[0.6rem] tracking-[0.22em] text-muted-foreground uppercase sm:block">
+          <div className="pointer-events-none absolute top-[16%] -right-4 hidden -rotate-90 font-mono text-[0.6rem] tracking-[0.22em] text-muted-foreground uppercase sm:block">
             Oryanda Saputra · Portofolio
           </div>
         </div>

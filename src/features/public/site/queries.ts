@@ -67,3 +67,23 @@ export async function getPublicSiteShellData(): Promise<PublicSiteShellData> {
     })),
   };
 }
+
+export async function getPublicSiteSeoSettings() {
+  const [settings] = await db
+    .select({
+      siteName: siteSettings.siteName,
+      defaultSeoTitle: siteSettings.defaultSeoTitle,
+      defaultSeoDescription: siteSettings.defaultSeoDescription,
+    })
+    .from(siteSettings)
+    .where(eq(siteSettings.id, 1))
+    .limit(1);
+
+  return {
+    siteName: settings?.siteName ?? "Oryanda Saputra",
+    title: settings?.defaultSeoTitle ?? "Oryanda Saputra | Portofolio Profesional",
+    description:
+      settings?.defaultSeoDescription ??
+      "Portofolio profesional Oryanda Saputra. Jelajahi pengalaman, keahlian, pendidikan, sertifikasi, dan proyek yang pernah dikerjakan.",
+  };
+}

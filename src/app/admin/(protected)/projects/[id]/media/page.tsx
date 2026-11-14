@@ -49,7 +49,8 @@ export default async function ProjectMediaPage({ params }: ProjectMediaPageProps
           <CardTitle>Gambar sampul dan tangkapan layar</CardTitle>
 
           <CardDescription>
-            Gunakan satu gambar sampul dan susun tangkapan layar pendukung untuk menjelaskan detail proyek.
+            Gunakan satu gambar sampul dan susun tangkapan layar pendukung untuk menjelaskan detail
+            proyek.
           </CardDescription>
         </CardHeader>
 

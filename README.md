@@ -62,10 +62,20 @@ Semua proyek dengan status **Terbit** dapat tampil di halaman publik. Penanda **
 
 Konten yang dimasukkan melalui Admin tetap mengikuti teks yang dimasukkan pemilik. Antarmuka dan petunjuk sistem menggunakan bahasa Indonesia; nama merek dan teknologi mempertahankan nama resminya.
 
-
 ## SEO dan notifikasi
 
 - `src/app/robots.ts` mengizinkan perayapan halaman publik dan membatasi area administrasi serta API.
 - `src/app/sitemap.ts` menyusun sitemap dari halaman publik dan studi proyek yang dapat diakses.
 - Metadata Open Graph dan data terstruktur profil tersedia pada halaman utama.
 - Notifikasi dan konfirmasi tindakan administrasi menggunakan SweetAlert2 dengan teks berbahasa Indonesia.
+
+## CMS landing page
+
+Panel Admin menyediakan menu tambahan:
+
+- `/admin/landing-page` untuk mengelola teks Hero, judul dan deskripsi setiap section, CTA, serta visibilitas section.
+- `/admin/settings` untuk mengelola identitas website, tagline footer, dan metadata SEO halaman utama.
+
+Konten landing page disimpan pada kolom JSONB `site_settings.landing_content`. Sebelum deploy versi ini, jalankan migrasi `npm run db:migrate` menggunakan `DATABASE_URL_DIRECT` yang menunjuk ke database Neon yang sama dengan `DATABASE_URL`.
+
+Panduan pemasangan lengkap tersedia pada `PANDUAN-UPDATE-CMS.md`.

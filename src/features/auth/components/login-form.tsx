@@ -25,7 +25,7 @@ export function LoginForm() {
 
   return (
     <form action={formAction} className="space-y-5" noValidate>
-<div className="space-y-2">
+      <div className="space-y-2">
         <Label htmlFor="admin-email">Alamat email</Label>
 
         <div className="relative">

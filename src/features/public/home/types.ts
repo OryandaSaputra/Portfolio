@@ -1,3 +1,5 @@
+import type { LandingPageContent } from "@/features/public/site/landing-content";
+
 export type PublicNavigationItem = {
   label: string;
   href: string;
@@ -113,6 +115,9 @@ export type PublicSiteSettings = {
   siteTagline: string | null;
   defaultLanguage: string;
   contactFormEnabled: boolean;
+  defaultSeoTitle: string | null;
+  defaultSeoDescription: string | null;
+  landingContent: LandingPageContent;
 };
 
 export type PublicHomePageData = {

@@ -2,18 +2,48 @@ import { ArrowDown, ArrowUpRight, Building2, MapPin, UsersRound } from "lucide-r
 
 import { SectionHeading } from "@/components/public/section-heading";
 import type { PublicExperience, PublicOrganizationExperience } from "@/features/public/home/types";
+import type { LandingPageContent } from "@/features/public/site/landing-content";
 import { formatDateRange, localizeKnownPortfolioTerms } from "@/features/public/home/utils";
 
 type ExperienceSectionProps = {
   experiences: PublicExperience[];
   organizations: PublicOrganizationExperience[];
+  content: LandingPageContent["experience"];
 };
 
 type TimelineEntry =
-  | { id: string; kind: "work"; startDate: string; endDate: string | null; isCurrent: boolean; position: string; organization: string; description: string | null; location: string | null; employmentType: string | null; responsibilities: string[]; technologies: string[]; achievements: string[] }
-  | { id: string; kind: "organization"; startDate: string; endDate: string | null; isCurrent: boolean; position: string; organization: string; description: string | null; location: null; employmentType: null; responsibilities: string[]; technologies: string[]; achievements: string[] };
+  | {
+      id: string;
+      kind: "work";
+      startDate: string;
+      endDate: string | null;
+      isCurrent: boolean;
+      position: string;
+      organization: string;
+      description: string | null;
+      location: string | null;
+      employmentType: string | null;
+      responsibilities: string[];
+      technologies: string[];
+      achievements: string[];
+    }
+  | {
+      id: string;
+      kind: "organization";
+      startDate: string;
+      endDate: string | null;
+      isCurrent: boolean;
+      position: string;
+      organization: string;
+      description: string | null;
+      location: null;
+      employmentType: null;
+      responsibilities: string[];
+      technologies: string[];
+      achievements: string[];
+    };
 
-export function ExperienceSection({ experiences, organizations }: ExperienceSectionProps) {
+export function ExperienceSection({ experiences, organizations, content }: ExperienceSectionProps) {
   if (experiences.length === 0 && organizations.length === 0) return null;
 
   const entries: TimelineEntry[] = [
@@ -56,13 +86,9 @@ export function ExperienceSection({ experiences, organizations }: ExperienceSect
     <section id="experience" className="editorial-section">
       <div className="editorial-container">
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
-          <SectionHeading
-            eyebrow="Perjalanan Profesional"
-            index="03 / PENGALAMAN"
-            title="Perjalanan yang dibentuk oleh pengalaman."
-          />
+          <SectionHeading eyebrow={content.eyebrow} index={content.index} title={content.title} />
           <p className="max-w-xl pb-1 text-sm leading-7 text-muted-foreground sm:text-base">
-            Pengalaman kerja dan kegiatan organisasi disusun dalam satu linimasa agar perjalanan profesional mudah ditelusuri.
+            {content.description}
           </p>
         </div>
 
@@ -70,21 +96,34 @@ export function ExperienceSection({ experiences, organizations }: ExperienceSect
           <div className="timeline-track" aria-hidden="true" />
           <div className="divide-y divide-border">
             {entries.map((entry, index) => (
-              <details key={`${entry.kind}-${entry.id}`} className="timeline-item group relative py-6 pl-8 sm:pl-10 sm:py-8" open={index === 0}>
-                <span className="absolute top-9 left-0 size-2.5 rounded-full border-2 border-background bg-primary ring-1 ring-primary/30" aria-hidden="true" />
+              <details
+                key={`${entry.kind}-${entry.id}`}
+                className="timeline-item group relative py-6 pl-8 sm:py-8 sm:pl-10"
+                open={index === 0}
+              >
+                <span
+                  className="absolute top-9 left-0 size-2.5 rounded-full border-2 border-background bg-primary ring-1 ring-primary/30"
+                  aria-hidden="true"
+                />
                 <summary className="grid cursor-pointer list-none gap-4 outline-none marker:hidden sm:grid-cols-[0.3fr_0.7fr] sm:gap-8 [&::-webkit-details-marker]:hidden">
                   <div>
                     <p className="font-mono text-[0.68rem] tracking-wide text-primary">
                       {formatDateRange(entry.startDate, entry.endDate, entry.isCurrent)}
                     </p>
-                    <span className="mt-2 inline-flex items-center gap-1.5 text-[0.65rem] font-medium uppercase tracking-[0.13em] text-muted-foreground">
-                      {entry.kind === "work" ? <Building2 className="size-3" aria-hidden="true" /> : <UsersRound className="size-3" aria-hidden="true" />}
+                    <span className="mt-2 inline-flex items-center gap-1.5 text-[0.65rem] font-medium tracking-[0.13em] text-muted-foreground uppercase">
+                      {entry.kind === "work" ? (
+                        <Building2 className="size-3" aria-hidden="true" />
+                      ) : (
+                        <UsersRound className="size-3" aria-hidden="true" />
+                      )}
                       {entry.kind === "work" ? "Pengalaman Kerja" : "Organisasi"}
                     </span>
                   </div>
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <h3 className="font-display text-2xl leading-tight font-medium text-foreground sm:text-3xl">{entry.position}</h3>
+                      <h3 className="font-display text-2xl leading-tight font-medium text-foreground sm:text-3xl">
+                        {entry.position}
+                      </h3>
                       <p className="mt-1 text-sm font-medium text-primary">{entry.organization}</p>
                     </div>
                     <span className="mt-1 flex size-8 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors group-hover:border-primary/50 group-hover:text-primary">
@@ -94,24 +133,64 @@ export function ExperienceSection({ experiences, organizations }: ExperienceSect
                 </summary>
 
                 <div className="mt-5 grid gap-5 sm:ml-[30%] sm:pl-8">
-                  {entry.description ? <p className="max-w-2xl text-sm leading-7 text-muted-foreground">{entry.description}</p> : null}
+                  {entry.description ? (
+                    <p className="max-w-2xl text-sm leading-7 text-muted-foreground">
+                      {entry.description}
+                    </p>
+                  ) : null}
                   <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground">
-                    {entry.location ? <span className="inline-flex items-center gap-1.5"><MapPin className="size-3.5" aria-hidden="true" />{entry.location}</span> : null}
+                    {entry.location ? (
+                      <span className="inline-flex items-center gap-1.5">
+                        <MapPin className="size-3.5" aria-hidden="true" />
+                        {entry.location}
+                      </span>
+                    ) : null}
                     {entry.employmentType ? <span>{entry.employmentType}</span> : null}
                   </div>
                   {entry.responsibilities.length > 0 ? (
                     <ul className="grid gap-2 sm:grid-cols-2">
-                      {entry.responsibilities.map((item) => <li key={item} className="flex gap-2 text-sm leading-6 text-muted-foreground"><span className="mt-[0.65rem] size-1 shrink-0 rounded-full bg-primary" />{item}</li>)}
+                      {entry.responsibilities.map((item) => (
+                        <li
+                          key={item}
+                          className="flex gap-2 text-sm leading-6 text-muted-foreground"
+                        >
+                          <span className="mt-[0.65rem] size-1 shrink-0 rounded-full bg-primary" />
+                          {item}
+                        </li>
+                      ))}
                     </ul>
                   ) : null}
                   {entry.achievements.length > 0 ? (
                     <div className="border-l-2 border-primary/50 bg-primary/[0.045] px-4 py-3">
                       <p className="eyebrow text-primary">Kontribusi Utama</p>
-                      <ul className="mt-2 space-y-2">{entry.achievements.map((item) => <li key={item} className="text-sm leading-6 text-foreground">{item}</li>)}</ul>
+                      <ul className="mt-2 space-y-2">
+                        {entry.achievements.map((item) => (
+                          <li key={item} className="text-sm leading-6 text-foreground">
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   ) : null}
-                  {entry.technologies.length > 0 ? <div className="flex flex-wrap gap-2">{entry.technologies.map((item) => <span key={item} className="rounded-full border border-border px-3 py-1 text-[0.68rem] text-muted-foreground">{item}</span>)}</div> : null}
-                  <a href="#contact" className="inline-flex w-fit items-center gap-1 text-xs font-semibold text-primary hover:underline">Diskusikan Peluang Serupa <ArrowUpRight className="size-3.5" aria-hidden="true" /></a>
+                  {entry.technologies.length > 0 ? (
+                    <div className="flex flex-wrap gap-2">
+                      {entry.technologies.map((item) => (
+                        <span
+                          key={item}
+                          className="rounded-full border border-border px-3 py-1 text-[0.68rem] text-muted-foreground"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
+                  <a
+                    href="#contact"
+                    className="inline-flex w-fit items-center gap-1 text-xs font-semibold text-primary hover:underline"
+                  >
+                    Diskusikan Peluang Serupa{" "}
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </a>
                 </div>
               </details>
             ))}

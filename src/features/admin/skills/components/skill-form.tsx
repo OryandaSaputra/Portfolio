@@ -37,32 +37,35 @@ export function SkillForm({ mode, skillId, categories, defaultValues }: SkillFor
     defaultValues,
   });
 
-  const onSubmit = handleSubmit(async (values) => {
-    const result =
-      mode === "create"
-        ? await createSkillAction(values)
-        : skillId
-          ? await updateSkillAction(skillId, values)
-          : {
-              ok: false as const,
-              message: "Identitas keahlian tidak ditemukan.",
-            };
+  const onSubmit = handleSubmit(
+    async (values) => {
+      const result =
+        mode === "create"
+          ? await createSkillAction(values)
+          : skillId
+            ? await updateSkillAction(skillId, values)
+            : {
+                ok: false as const,
+                message: "Identitas keahlian tidak ditemukan.",
+              };
 
-    if (!result.ok) {
-      notifyError("Gagal menyimpan keahlian", result.message);
-      return;
-    }
+      if (!result.ok) {
+        notifyError("Gagal menyimpan keahlian", result.message);
+        return;
+      }
 
-    notifySuccess("Keahlian berhasil disimpan", result.message);
+      notifySuccess("Keahlian berhasil disimpan", result.message);
 
-    router.push("/admin/skills");
-    router.refresh();
-  }, () => {
-    notifyWarning(
-      "Periksa kembali formulir",
-      "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
-    );
-  });
+      router.push("/admin/skills");
+      router.refresh();
+    },
+    () => {
+      notifyWarning(
+        "Periksa kembali formulir",
+        "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
+      );
+    },
+  );
 
   return (
     <form onSubmit={onSubmit} className="space-y-7" noValidate>

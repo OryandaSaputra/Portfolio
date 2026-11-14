@@ -1,29 +1,17 @@
-
 import { issueSignedToken } from "@vercel/blob";
-import {
-  handleUploadPresigned,
-  type HandleUploadPresignedBody,
-} from "@vercel/blob/client";
+import { handleUploadPresigned, type HandleUploadPresignedBody } from "@vercel/blob/client";
 import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
-import {
-  getMediaUploadRules,
-  getUploadPathPrefix,
-} from "@/features/admin/media/config";
-import {
-  mediaUploadIntentSchema,
-  type MediaUploadIntent,
-} from "@/features/admin/media/validation";
+import { getMediaUploadRules, getUploadPathPrefix } from "@/features/admin/media/config";
+import { mediaUploadIntentSchema, type MediaUploadIntent } from "@/features/admin/media/validation";
 import { requireAdmin } from "@/server/auth/guards";
 import { db } from "@/server/db/client";
 import { certifications, profiles, projects } from "@/server/db/schema";
 
 export const runtime = "nodejs";
 
-function parseClientPayload(
-  clientPayload: string | null | undefined,
-): MediaUploadIntent {
+function parseClientPayload(clientPayload: string | null | undefined): MediaUploadIntent {
   if (!clientPayload) {
     throw new Error("Tujuan pengunggahan tidak ditemukan.");
   }
@@ -45,9 +33,7 @@ function parseClientPayload(
   return parsed.data;
 }
 
-async function assertTargetExists(
-  intent: MediaUploadIntent,
-): Promise<void> {
+async function assertTargetExists(intent: MediaUploadIntent): Promise<void> {
   if (intent.kind === "profile-image" || intent.kind === "cv") {
     const [profile] = await db
       .select({
@@ -57,9 +43,7 @@ async function assertTargetExists(
       .limit(1);
 
     if (!profile) {
-      throw new Error(
-        "Profil harus tersedia sebelum media dapat diunggah.",
-      );
+      throw new Error("Profil harus tersedia sebelum media dapat diunggah.");
     }
 
     return;
@@ -94,10 +78,7 @@ async function assertTargetExists(
   }
 }
 
-function assertSafePathname(
-  pathname: string,
-  intent: MediaUploadIntent,
-): void {
+function assertSafePathname(pathname: string, intent: MediaUploadIntent): void {
   const targetId = "targetId" in intent ? intent.targetId : undefined;
 
   const prefix = getUploadPathPrefix(intent.kind, targetId);
@@ -175,10 +156,7 @@ export async function POST(request: Request): Promise<NextResponse> {
 
     return NextResponse.json(response);
   } catch (error) {
-    console.error(
-      "Otorisasi pengunggahan media gagal.",
-      error,
-    );
+    console.error("Otorisasi pengunggahan media gagal.", error);
 
     return NextResponse.json(
       {

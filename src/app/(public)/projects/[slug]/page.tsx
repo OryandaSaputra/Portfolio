@@ -44,7 +44,8 @@ export async function generateMetadata({ params }: ProjectCaseStudyPageProps): P
   return {
     title: `${project.name} | Studi Proyek`,
     description: project.shortDescription,
-    alternates: { canonical: `/projects/${slug}` }, openGraph: {
+    alternates: { canonical: `/projects/${slug}` },
+    openGraph: {
       type: "article",
       locale: "id_ID",
       title: `${project.name} | Oryanda Saputra`,

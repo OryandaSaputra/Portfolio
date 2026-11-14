@@ -6,7 +6,9 @@ export default function NotFoundPage() {
       <div className="max-w-lg text-center">
         <p className="eyebrow text-primary">404</p>
 
-        <h1 className="mt-4 font-display text-4xl font-medium tracking-tight sm:text-5xl">Halaman tidak ditemukan</h1>
+        <h1 className="mt-4 font-display text-4xl font-medium tracking-tight sm:text-5xl">
+          Halaman tidak ditemukan
+        </h1>
 
         <p className="mt-4 leading-7 text-muted-foreground">
           Halaman yang Anda cari tidak tersedia atau mungkin telah dipindahkan.

@@ -52,7 +52,6 @@ export function SingleMediaManager({
 
   const [progress, setProgress] = useState(0);
 
-
   const [isPending, startTransition] = useTransition();
 
   const rules = getMediaUploadRules(kind);
@@ -111,7 +110,10 @@ export function SingleMediaManager({
     }
 
     if (file.size > rules.maximumSizeInBytes) {
-      notifyWarning("Ukuran berkas terlalu besar", `Ukuran maksimum yang diizinkan adalah ${formatFileSize(rules.maximumSizeInBytes)}.`);
+      notifyWarning(
+        "Ukuran berkas terlalu besar",
+        `Ukuran maksimum yang diizinkan adalah ${formatFileSize(rules.maximumSizeInBytes)}.`,
+      );
 
       return;
     }
@@ -160,7 +162,10 @@ export function SingleMediaManager({
         router.refresh();
       } catch (error) {
         console.error("Pengunggahan media gagal.", error);
-        notifyError("Berkas gagal diunggah", "Periksa konfigurasi penyimpanan media lalu coba kembali.");
+        notifyError(
+          "Berkas gagal diunggah",
+          "Periksa konfigurasi penyimpanan media lalu coba kembali.",
+        );
       }
     });
   }
@@ -238,7 +243,12 @@ export function SingleMediaManager({
 
               <div className="mt-3 flex flex-wrap gap-2">
                 <Button asChild size="sm" variant="outline">
-                  <a href={current.storageKey} target="_blank" rel="noreferrer" title="Buka berkas yang tersimpan pada tab baru.">
+                  <a
+                    href={current.storageKey}
+                    target="_blank"
+                    rel="noreferrer"
+                    title="Buka berkas yang tersimpan pada tab baru."
+                  >
                     {isImage ? (
                       <ImageIcon className="size-4" aria-hidden="true" />
                     ) : (
@@ -292,11 +302,18 @@ export function SingleMediaManager({
           <div className="space-y-1">
             <progress className="h-2 w-full" value={progress} max={100} />
 
-            <p className="text-xs text-muted-foreground">Sedang mengunggah: {Math.round(progress)}%</p>
+            <p className="text-xs text-muted-foreground">
+              Sedang mengunggah: {Math.round(progress)}%
+            </p>
           </div>
         ) : null}
 
-        <Button type="button" disabled={isPending} onClick={submitUpload} title="Unggah berkas yang dipilih ke penyimpanan media portofolio.">
+        <Button
+          type="button"
+          disabled={isPending}
+          onClick={submitUpload}
+          title="Unggah berkas yang dipilih ke penyimpanan media portofolio."
+        >
           {isPending ? (
             <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
           ) : (

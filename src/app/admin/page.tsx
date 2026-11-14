@@ -43,7 +43,9 @@ export default async function AdminLoginPage() {
 
             <CardTitle className="text-2xl">Administrasi Pribadi</CardTitle>
 
-            <CardDescription>Masuk menggunakan akun admin pribadi untuk mengelola portofolio.</CardDescription>
+            <CardDescription>
+              Masuk menggunakan akun admin pribadi untuk mengelola portofolio.
+            </CardDescription>
           </CardHeader>
 
           <CardContent>

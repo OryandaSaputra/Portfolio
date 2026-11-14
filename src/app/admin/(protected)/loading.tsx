@@ -2,7 +2,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function ProtectedAdminLoading() {
   return (
-    <div className="space-y-10" role="status" aria-live="polite" aria-label="Memuat konten panel administrasi">
+    <div
+      className="space-y-10"
+      role="status"
+      aria-live="polite"
+      aria-label="Memuat konten panel administrasi"
+    >
       <span className="sr-only">Memuat konten panel administrasi</span>
 
       <div className="space-y-3" aria-hidden="true">

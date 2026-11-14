@@ -30,29 +30,32 @@ export function SocialLinkForm({ mode, socialLinkId, defaultValues }: SocialLink
     formState: { errors, isSubmitting },
   } = useForm<SocialLinkFormValues>({ resolver: zodResolver(socialLinkFormSchema), defaultValues });
 
-  const onSubmit = handleSubmit(async (values) => {
-    const result =
-      mode === "create"
-        ? await createSocialLinkAction(values)
-        : socialLinkId
-          ? await updateSocialLinkAction(socialLinkId, values)
-          : { ok: false as const, message: "Identitas tautan media sosial tidak ditemukan." };
+  const onSubmit = handleSubmit(
+    async (values) => {
+      const result =
+        mode === "create"
+          ? await createSocialLinkAction(values)
+          : socialLinkId
+            ? await updateSocialLinkAction(socialLinkId, values)
+            : { ok: false as const, message: "Identitas tautan media sosial tidak ditemukan." };
 
-    if (!result.ok) {
-      notifyError("Gagal menyimpan tautan media sosial", result.message);
-      return;
-    }
+      if (!result.ok) {
+        notifyError("Gagal menyimpan tautan media sosial", result.message);
+        return;
+      }
 
-    notifySuccess("Tautan media sosial berhasil disimpan", result.message);
+      notifySuccess("Tautan media sosial berhasil disimpan", result.message);
 
-    router.push("/admin/profile");
-    router.refresh();
-  }, () => {
-    notifyWarning(
-      "Periksa kembali formulir",
-      "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
-    );
-  });
+      router.push("/admin/profile");
+      router.refresh();
+    },
+    () => {
+      notifyWarning(
+        "Periksa kembali formulir",
+        "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
+      );
+    },
+  );
 
   return (
     <form onSubmit={onSubmit} className="space-y-6" noValidate>

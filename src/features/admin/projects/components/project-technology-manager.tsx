@@ -44,14 +44,16 @@ export function ProjectTechnologyManager({
 
   const [selectedTechnologyId, setSelectedTechnologyId] = useState("");
 
-
   const assignedIds = new Set(links.map((link) => link.technologyId));
 
   const available = technologies.filter((technology) => !assignedIds.has(technology.id));
 
   function addTechnology() {
     if (!selectedTechnologyId) {
-      notifyWarning("Teknologi belum dipilih", "Pilih satu teknologi sebelum menambahkannya ke proyek.");
+      notifyWarning(
+        "Teknologi belum dipilih",
+        "Pilih satu teknologi sebelum menambahkannya ke proyek.",
+      );
 
       return;
     }
@@ -97,7 +99,12 @@ export function ProjectTechnologyManager({
           </select>
         </div>
 
-        <Button type="button" disabled={isPending || !selectedTechnologyId} onClick={addTechnology} title="Tambahkan teknologi yang dipilih ke proyek ini.">
+        <Button
+          type="button"
+          disabled={isPending || !selectedTechnologyId}
+          onClick={addTechnology}
+          title="Tambahkan teknologi yang dipilih ke proyek ini."
+        >
           {isPending ? (
             <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
           ) : (
@@ -118,11 +125,7 @@ export function ProjectTechnologyManager({
       ) : (
         <div className="space-y-3">
           {links.map((link) => (
-            <TechnologyRelationshipRow
-              key={link.technologyId}
-              projectId={projectId}
-              link={link}
-            />
+            <TechnologyRelationshipRow key={link.technologyId} projectId={projectId} link={link} />
           ))}
         </div>
       )}
@@ -135,10 +138,7 @@ type TechnologyRelationshipRowProps = {
   link: ProjectTechnologyLink;
 };
 
-function TechnologyRelationshipRow({
-  projectId,
-  link,
-}: TechnologyRelationshipRowProps) {
+function TechnologyRelationshipRow({ projectId, link }: TechnologyRelationshipRowProps) {
   const router = useRouter();
 
   const [isPending, startTransition] = useTransition();
@@ -206,7 +206,14 @@ function TechnologyRelationshipRow({
           />
         </div>
 
-        <Button type="button" size="sm" variant="outline" disabled={isPending} onClick={saveOrder} title="Simpan urutan tampilan teknologi pada proyek ini.">
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          disabled={isPending}
+          onClick={saveOrder}
+          title="Simpan urutan tampilan teknologi pada proyek ini."
+        >
           {isPending ? (
             <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
           ) : (

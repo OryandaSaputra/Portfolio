@@ -39,7 +39,11 @@ export const mediaUploadIntentSchema = z.discriminatedUnion("kind", [
 export const projectImageMetadataSchema = z.object({
   imageType: z.enum(PROJECT_IMAGE_TYPES),
 
-  altText: z.string().trim().min(3, "Teks alternatif wajib diisi.").max(220, "Teks alternatif terlalu panjang."),
+  altText: z
+    .string()
+    .trim()
+    .min(3, "Teks alternatif wajib diisi.")
+    .max(220, "Teks alternatif terlalu panjang."),
 
   caption: z.string().trim().max(500, "Keterangan gambar terlalu panjang."),
 

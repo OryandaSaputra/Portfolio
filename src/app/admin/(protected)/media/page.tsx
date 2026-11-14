@@ -86,7 +86,9 @@ export default async function AdminMediaPage() {
                       </p>
 
                       <div className="mt-3 flex flex-wrap gap-2">
-                        <Badge variant="outline">{asset.visibility === "public" ? "Publik" : "Pribadi"}</Badge>
+                        <Badge variant="outline">
+                          {asset.visibility === "public" ? "Publik" : "Pribadi"}
+                        </Badge>
 
                         {asset.usages.length > 0 ? (
                           asset.usages.map((usage) => (

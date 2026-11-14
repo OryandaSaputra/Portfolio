@@ -15,6 +15,13 @@
       "when": 1789455265686,
       "tag": "0001_overjoyed_tattoo",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794633600000,
+      "tag": "0002_landing_page_content",
+      "breakpoints": true
     }
   ]
 }

@@ -26,7 +26,10 @@ export async function saveProfileAction(input: ProfileFormValues): Promise<Admin
 
   const validation = profileFormSchema.safeParse(input);
   if (!validation.success) {
-    return { ok: false, message: "Data profil tidak valid. Periksa kembali formulir lalu coba lagi." };
+    return {
+      ok: false,
+      message: "Data profil tidak valid. Periksa kembali formulir lalu coba lagi.",
+    };
   }
 
   const values = validation.data;

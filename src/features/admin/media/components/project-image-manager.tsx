@@ -58,7 +58,6 @@ export function ProjectImageManager({ projectId, images }: ProjectImageManagerPr
 
   const [progress, setProgress] = useState(0);
 
-
   const [isPending, startTransition] = useTransition();
 
   const rules = getMediaUploadRules("project-image");
@@ -79,13 +78,19 @@ export function ProjectImageManager({ projectId, images }: ProjectImageManagerPr
     }
 
     if (file.size > rules.maximumSizeInBytes) {
-      notifyWarning("Ukuran gambar terlalu besar", `Ukuran maksimum yang diizinkan adalah ${formatFileSize(rules.maximumSizeInBytes)}.`);
+      notifyWarning(
+        "Ukuran gambar terlalu besar",
+        `Ukuran maksimum yang diizinkan adalah ${formatFileSize(rules.maximumSizeInBytes)}.`,
+      );
 
       return;
     }
 
     if (altText.trim().length < 3) {
-      notifyWarning("Teks alternatif belum lengkap", "Tuliskan deskripsi gambar minimal tiga karakter agar dapat diakses pembaca layar.");
+      notifyWarning(
+        "Teks alternatif belum lengkap",
+        "Tuliskan deskripsi gambar minimal tiga karakter agar dapat diakses pembaca layar.",
+      );
 
       return;
     }
@@ -147,7 +152,10 @@ export function ProjectImageManager({ projectId, images }: ProjectImageManagerPr
         router.refresh();
       } catch (error) {
         console.error("Pengunggahan gambar proyek gagal.", error);
-        notifyError("Gambar proyek gagal diunggah", "Periksa konfigurasi penyimpanan media lalu coba kembali.");
+        notifyError(
+          "Gambar proyek gagal diunggah",
+          "Periksa konfigurasi penyimpanan media lalu coba kembali.",
+        );
       }
     });
   }
@@ -164,7 +172,8 @@ export function ProjectImageManager({ projectId, images }: ProjectImageManagerPr
           </h2>
 
           <p className="mt-1 text-sm text-muted-foreground">
-            Unggah satu gambar sampul atau beberapa tangkapan layar. Jika sampul baru dipilih, sampul sebelumnya otomatis diubah menjadi tangkapan layar.
+            Unggah satu gambar sampul atau beberapa tangkapan layar. Jika sampul baru dipilih,
+            sampul sebelumnya otomatis diubah menjadi tangkapan layar.
           </p>
         </div>
 
@@ -242,11 +251,18 @@ export function ProjectImageManager({ projectId, images }: ProjectImageManagerPr
           <div className="space-y-1">
             <progress className="h-2 w-full" value={progress} max={100} />
 
-            <p className="text-xs text-muted-foreground">Sedang mengunggah: {Math.round(progress)}%</p>
+            <p className="text-xs text-muted-foreground">
+              Sedang mengunggah: {Math.round(progress)}%
+            </p>
           </div>
         ) : null}
 
-        <Button type="button" disabled={isPending} onClick={uploadImage} title="Unggah gambar ke galeri proyek ini.">
+        <Button
+          type="button"
+          disabled={isPending}
+          onClick={uploadImage}
+          title="Unggah gambar ke galeri proyek ini."
+        >
           {isPending ? (
             <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
           ) : (
@@ -411,7 +427,13 @@ function ProjectImageCard({ image }: ProjectImageCardProps) {
         </div>
 
         <div className="flex flex-wrap gap-2">
-          <Button type="button" size="sm" disabled={isPending} onClick={save} title="Simpan jenis, teks alternatif, keterangan, dan urutan gambar.">
+          <Button
+            type="button"
+            size="sm"
+            disabled={isPending}
+            onClick={save}
+            title="Simpan jenis, teks alternatif, keterangan, dan urutan gambar."
+          >
             {isPending ? (
               <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
             ) : (

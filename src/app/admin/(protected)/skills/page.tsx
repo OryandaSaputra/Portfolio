@@ -45,7 +45,10 @@ export default async function AdminSkillsPage() {
                 </Link>
               </Button>
             ) : (
-              <Button disabled title="Buat kategori keahlian terlebih dahulu sebelum menambahkan keahlian.">
+              <Button
+                disabled
+                title="Buat kategori keahlian terlebih dahulu sebelum menambahkan keahlian."
+              >
                 <Plus className="size-4" aria-hidden="true" />
                 Tambah keahlian
               </Button>
@@ -58,9 +61,13 @@ export default async function AdminSkillsPage() {
         <div className="rounded-2xl border border-dashed border-border bg-card p-10 text-center">
           <Layers3 className="mx-auto size-7 text-muted-foreground" />
 
-          <h2 className="mt-4 font-display text-lg font-semibold">Buat kategori keahlian terlebih dahulu</h2>
+          <h2 className="mt-4 font-display text-lg font-semibold">
+            Buat kategori keahlian terlebih dahulu
+          </h2>
 
-          <p className="mt-2 text-sm text-muted-foreground">Setiap keahlian harus dimasukkan ke dalam kategori.</p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Setiap keahlian harus dimasukkan ke dalam kategori.
+          </p>
 
           <Button asChild className="mt-5">
             <Link href="/admin/skills/categories/new">Tambah kategori</Link>
@@ -85,9 +92,7 @@ export default async function AdminSkillsPage() {
                           {category.isVisible ? "Ditampilkan" : "Disembunyikan"}
                         </Badge>
 
-                        <Badge variant="outline">
-                          {categorySkills.length} keahlian
-                        </Badge>
+                        <Badge variant="outline">{categorySkills.length} keahlian</Badge>
                       </div>
 
                       <CardDescription className="mt-2">
@@ -98,7 +103,10 @@ export default async function AdminSkillsPage() {
 
                     <div className="flex flex-wrap gap-2">
                       <Button asChild size="sm" variant="outline">
-                        <Link href={`/admin/skills/categories/${category.id}/edit`} title={`Ubah kategori keahlian ${category.name}.`}>
+                        <Link
+                          href={`/admin/skills/categories/${category.id}/edit`}
+                          title={`Ubah kategori keahlian ${category.name}.`}
+                        >
                           Ubah kategori
                         </Link>
                       </Button>
@@ -149,7 +157,12 @@ export default async function AdminSkillsPage() {
 
                             <div className="mt-4 flex flex-wrap gap-2">
                               <Button asChild size="sm" variant="outline">
-                                <Link href={`/admin/skills/${skill.id}/edit`} title={`Ubah keahlian ${skill.name}.`}>Ubah</Link>
+                                <Link
+                                  href={`/admin/skills/${skill.id}/edit`}
+                                  title={`Ubah keahlian ${skill.name}.`}
+                                >
+                                  Ubah
+                                </Link>
                               </Button>
 
                               <DeleteRecordButton itemLabel={skill.name} action={deleteSkill} />
@@ -180,8 +193,8 @@ export default async function AdminSkillsPage() {
 
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
               Keahlian ditampilkan berdasarkan kategori dan urutan, bukan persentase kemampuan yang
-              dibuat-buat. Keahlian yang ditandai tampil akan muncul pada portofolio publik, sedangkan
-              data yang disembunyikan hanya tersedia di panel administrasi.
+              dibuat-buat. Keahlian yang ditandai tampil akan muncul pada portofolio publik,
+              sedangkan data yang disembunyikan hanya tersedia di panel administrasi.
             </p>
           </div>
         </div>

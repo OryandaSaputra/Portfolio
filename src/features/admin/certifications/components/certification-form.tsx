@@ -41,32 +41,35 @@ export function CertificationForm({
     defaultValues,
   });
 
-  const onSubmit = handleSubmit(async (values) => {
-    const result =
-      mode === "create"
-        ? await createCertificationAction(values)
-        : certificationId
-          ? await updateCertificationAction(certificationId, values)
-          : {
-              ok: false as const,
-              message: "Identitas sertifikasi tidak ditemukan.",
-            };
+  const onSubmit = handleSubmit(
+    async (values) => {
+      const result =
+        mode === "create"
+          ? await createCertificationAction(values)
+          : certificationId
+            ? await updateCertificationAction(certificationId, values)
+            : {
+                ok: false as const,
+                message: "Identitas sertifikasi tidak ditemukan.",
+              };
 
-    if (!result.ok) {
-      notifyError("Gagal menyimpan sertifikasi", result.message);
-      return;
-    }
+      if (!result.ok) {
+        notifyError("Gagal menyimpan sertifikasi", result.message);
+        return;
+      }
 
-    notifySuccess("Sertifikasi berhasil disimpan", result.message);
+      notifySuccess("Sertifikasi berhasil disimpan", result.message);
 
-    router.push("/admin/certifications");
-    router.refresh();
-  }, () => {
-    notifyWarning(
-      "Periksa kembali formulir",
-      "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
-    );
-  });
+      router.push("/admin/certifications");
+      router.refresh();
+    },
+    () => {
+      notifyWarning(
+        "Periksa kembali formulir",
+        "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
+      );
+    },
+  );
 
   return (
     <form onSubmit={onSubmit} className="space-y-7" noValidate>

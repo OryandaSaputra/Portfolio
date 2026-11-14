@@ -10,7 +10,14 @@ import { deleteCertificationAction } from "@/features/admin/certifications/actio
 import { getAdminCertifications } from "@/features/admin/certifications/queries";
 
 function certificationStatusLabel(status: string): string {
-  const labels: Record<string, string> = { active: "Aktif", valid: "Valid", verified: "Terverifikasi", expired: "Kedaluwarsa", pending: "Menunggu", in_progress: "Dalam proses" };
+  const labels: Record<string, string> = {
+    active: "Aktif",
+    valid: "Valid",
+    verified: "Terverifikasi",
+    expired: "Kedaluwarsa",
+    pending: "Menunggu",
+    in_progress: "Dalam proses",
+  };
   return labels[status.toLowerCase()] ?? status;
 }
 
@@ -64,7 +71,9 @@ export default async function AdminCertificationsPage() {
                       </Badge>
 
                       {certification.status ? (
-                        <Badge variant="outline">{certificationStatusLabel(certification.status)}</Badge>
+                        <Badge variant="outline">
+                          {certificationStatusLabel(certification.status)}
+                        </Badge>
                       ) : null}
                     </div>
 
@@ -96,7 +105,12 @@ export default async function AdminCertificationsPage() {
 
                   <div className="flex shrink-0 flex-wrap gap-2">
                     <Button asChild variant="outline" size="sm">
-                      <Link href={`/admin/certifications/${certification.id}/edit`} title={`Ubah informasi sertifikasi ${certification.name}.`}>Ubah</Link>
+                      <Link
+                        href={`/admin/certifications/${certification.id}/edit`}
+                        title={`Ubah informasi sertifikasi ${certification.name}.`}
+                      >
+                        Ubah
+                      </Link>
                     </Button>
 
                     <DeleteRecordButton itemLabel={certification.name} action={deleteAction} />

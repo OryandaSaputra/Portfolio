@@ -21,21 +21,24 @@ export function ProfileForm({ defaultValues }: ProfileFormProps) {
     formState: { errors, isSubmitting },
   } = useForm<ProfileFormValues>({ resolver: zodResolver(profileFormSchema), defaultValues });
 
-  const onSubmit = handleSubmit(async (values) => {
-    const result = await saveProfileAction(values);
+  const onSubmit = handleSubmit(
+    async (values) => {
+      const result = await saveProfileAction(values);
 
-    if (!result.ok) {
-      notifyError("Gagal menyimpan profil", result.message);
-      return;
-    }
+      if (!result.ok) {
+        notifyError("Gagal menyimpan profil", result.message);
+        return;
+      }
 
-    notifySuccess("Profil berhasil disimpan", result.message);
-  }, () => {
-    notifyWarning(
-      "Periksa kembali formulir",
-      "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
-    );
-  });
+      notifySuccess("Profil berhasil disimpan", result.message);
+    },
+    () => {
+      notifyWarning(
+        "Periksa kembali formulir",
+        "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
+      );
+    },
+  );
 
   return (
     <form onSubmit={onSubmit} className="space-y-8" noValidate>
@@ -100,7 +103,9 @@ export function ProfileForm({ defaultValues }: ProfileFormProps) {
           {...register("showPhonePublicly")}
         />
         <span>
-          <span className="block text-sm font-medium">Tampilkan nomor telepon pada halaman publik</span>
+          <span className="block text-sm font-medium">
+            Tampilkan nomor telepon pada halaman publik
+          </span>
           <span className="mt-1 block text-sm leading-6 text-muted-foreground">
             Disabled by default to avoid publishing personal contact information unintentionally.
           </span>

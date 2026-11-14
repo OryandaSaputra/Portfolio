@@ -43,5 +43,12 @@ export function ScrollReveal({ children, className = "" }: ScrollRevealProps) {
     return () => observer.disconnect();
   }, []);
 
-  return <div ref={ref} className={`transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none ${className}`}>{children}</div>;
+  return (
+    <div
+      ref={ref}
+      className={`transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none ${className}`}
+    >
+      {children}
+    </div>
+  );
 }

@@ -67,7 +67,10 @@ export async function getAdminMediaOverview() {
   }
 
   for (const image of projectImageRefs) {
-    addUsage(image.mediaAssetId, `Proyek: ${image.projectName} (${image.imageType === "cover" ? "Sampul" : "Tangkapan layar"})`);
+    addUsage(
+      image.mediaAssetId,
+      `Proyek: ${image.projectName} (${image.imageType === "cover" ? "Sampul" : "Tangkapan layar"})`,
+    );
   }
 
   return {

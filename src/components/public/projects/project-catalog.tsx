@@ -6,7 +6,10 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import type { PublicProjectSummary } from "@/features/public/projects/types";
-import { formatProjectDateRange, normalizeProjectSearchValue } from "@/features/public/projects/utils";
+import {
+  formatProjectDateRange,
+  normalizeProjectSearchValue,
+} from "@/features/public/projects/utils";
 
 type ProjectCatalogProps = { projects: PublicProjectSummary[] };
 
@@ -15,7 +18,10 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
   const [technology, setTechnology] = useState("all");
 
   const technologies = useMemo(
-    () => Array.from(new Set(projects.flatMap((project) => project.technologies))).sort((a, b) => a.localeCompare(b)),
+    () =>
+      Array.from(new Set(projects.flatMap((project) => project.technologies))).sort((a, b) =>
+        a.localeCompare(b),
+      ),
     [projects],
   );
 
@@ -24,14 +30,16 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
     return projects.filter((project) => {
       if (technology !== "all" && !project.technologies.includes(technology)) return false;
       if (!normalizedQuery) return true;
-      const haystack = normalizeProjectSearchValue([
-        project.name,
-        project.projectType ?? "",
-        project.organization ?? "",
-        project.shortDescription,
-        project.role ?? "",
-        ...project.technologies,
-      ].join(" "));
+      const haystack = normalizeProjectSearchValue(
+        [
+          project.name,
+          project.projectType ?? "",
+          project.organization ?? "",
+          project.shortDescription,
+          project.role ?? "",
+          ...project.technologies,
+        ].join(" "),
+      );
       return haystack.includes(normalizedQuery);
     });
   }, [projects, query, technology]);
@@ -50,7 +58,10 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
             Cari proyek
           </label>
           <div className="relative">
-            <Search className="pointer-events-none absolute left-0 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+            <Search
+              className="pointer-events-none absolute top-1/2 left-0 size-4 -translate-y-1/2 text-muted-foreground"
+              aria-hidden="true"
+            />
             <input
               id="projectSearch"
               type="search"
@@ -58,7 +69,7 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Nama proyek, organisasi, atau teknologi..."
               aria-describedby="project-search-help"
-              className="h-11 w-full border-b border-input bg-transparent pl-7 pr-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary focus-visible:ring-0"
+              className="h-11 w-full border-b border-input bg-transparent pr-3 pl-7 text-sm text-foreground transition-colors outline-none placeholder:text-muted-foreground/70 focus:border-primary focus-visible:ring-0"
             />
             <p id="project-search-help" className="mt-1 text-xs text-muted-foreground">
               Masukkan kata kunci untuk menemukan proyek yang sesuai.
@@ -77,7 +88,11 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
             className="h-11 w-full border-b border-input bg-transparent px-1 text-sm text-foreground outline-none focus:border-primary focus-visible:ring-0"
           >
             <option value="all">Semua teknologi</option>
-            {technologies.map((item) => <option key={item} value={item}>{item}</option>)}
+            {technologies.map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
           </select>
           <p id="project-filter-help" className="mt-1 text-xs text-muted-foreground">
             Pilih teknologi untuk menyaring daftar proyek.
@@ -93,7 +108,9 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
           <X className="size-4" aria-hidden="true" /> Hapus filter
         </button>
         <p className="text-xs text-muted-foreground lg:col-span-3" aria-live="polite">
-          Menampilkan <span className="font-semibold text-foreground">{filtered.length}</span> dari <span className="font-semibold text-foreground">{projects.length}</span> proyek yang dipublikasikan.
+          Menampilkan <span className="font-semibold text-foreground">{filtered.length}</span> dari{" "}
+          <span className="font-semibold text-foreground">{projects.length}</span> proyek yang
+          dipublikasikan.
         </p>
       </div>
 
@@ -110,16 +127,23 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
             const dateRange = formatProjectDateRange(project.startDate, project.endDate);
             const canOpenCaseStudy = project.caseStudyVisibility !== "private";
             return (
-              <article key={project.id} className={`project-card group min-w-0 ${index === 0 ? "md:col-span-2 md:grid md:grid-cols-[1.2fr_0.8fr] md:items-center md:gap-8" : ""}`}>
+              <article
+                key={project.id}
+                className={`project-card group min-w-0 ${index === 0 ? "md:col-span-2 md:grid md:grid-cols-[1.2fr_0.8fr] md:items-center md:gap-8" : ""}`}
+              >
                 <div className="project-visual aspect-[16/10] overflow-hidden rounded-xl border border-border">
                   {project.cover ? (
                     <Image
-                    src={project.cover.url}
-                    alt={project.cover.altText}
-                    fill
-                    sizes={index === 0 ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 50vw, 100vw"}
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.035]"
-                  />
+                      src={project.cover.url}
+                      alt={project.cover.altText}
+                      fill
+                      sizes={
+                        index === 0
+                          ? "(min-width: 768px) 66vw, 100vw"
+                          : "(min-width: 768px) 50vw, 100vw"
+                      }
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.035]"
+                    />
                   ) : (
                     <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(ellipse_at_70%_20%,rgba(164,139,255,0.18),transparent_48%),linear-gradient(145deg,var(--muted),var(--card))]">
                       <Code2 className="size-10 text-primary/60" aria-hidden="true" />
@@ -132,36 +156,85 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
                 <div className="pt-5 md:pt-6">
                   <div className="flex flex-wrap gap-x-2 gap-y-1 text-[0.68rem] text-muted-foreground">
                     {project.projectType ? <span>{project.projectType}</span> : null}
-                    {project.organization ? <><span>·</span><span>{project.organization}</span></> : null}
-                    {dateRange ? <><span>·</span><span>{dateRange}</span></> : null}
+                    {project.organization ? (
+                      <>
+                        <span>·</span>
+                        <span>{project.organization}</span>
+                      </>
+                    ) : null}
+                    {dateRange ? (
+                      <>
+                        <span>·</span>
+                        <span>{dateRange}</span>
+                      </>
+                    ) : null}
                   </div>
-                  <h2 className="mt-3 font-display text-3xl leading-tight font-medium tracking-[-0.035em] text-foreground sm:text-4xl">{project.name}</h2>
-                  <p className="mt-3 text-sm leading-7 text-muted-foreground">{project.shortDescription}</p>
-                  {project.role ? <p className="mt-4 text-xs text-muted-foreground"><span className="font-semibold text-foreground">Peran:</span> {project.role}</p> : null}
-                  {project.technologies.length > 0 ? <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1">{project.technologies.slice(0, 6).map((item) => <span key={item} className="font-mono text-[0.62rem] text-muted-foreground">{item}</span>)}</div> : null}
+                  <h2 className="mt-3 font-display text-3xl leading-tight font-medium tracking-[-0.035em] text-foreground sm:text-4xl">
+                    {project.name}
+                  </h2>
+                  <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                    {project.shortDescription}
+                  </p>
+                  {project.role ? (
+                    <p className="mt-4 text-xs text-muted-foreground">
+                      <span className="font-semibold text-foreground">Peran:</span> {project.role}
+                    </p>
+                  ) : null}
+                  {project.technologies.length > 0 ? (
+                    <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1">
+                      {project.technologies.slice(0, 6).map((item) => (
+                        <span key={item} className="font-mono text-[0.62rem] text-muted-foreground">
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
                   <div className="mt-6 flex flex-wrap gap-5">
                     {canOpenCaseStudy ? (
                       <div>
-                        <Link href={`/projects/${project.slug}`} title="Baca penjelasan tentang latar belakang, proses, peran, dan hasil proyek." className="editorial-link">
+                        <Link
+                          href={`/projects/${project.slug}`}
+                          title="Baca penjelasan tentang latar belakang, proses, peran, dan hasil proyek."
+                          className="editorial-link"
+                        >
                           Lihat detail proyek <ArrowUpRight className="size-4" aria-hidden="true" />
                         </Link>
-                        <p className="mt-1 text-xs text-muted-foreground">Pelajari proses dan kontribusi pada proyek ini.</p>
+                        <p className="mt-1 text-xs text-muted-foreground">
+                          Pelajari proses dan kontribusi pada proyek ini.
+                        </p>
                       </div>
                     ) : null}
                     {project.liveUrl ? (
                       <div>
-                        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" title="Buka hasil proyek secara langsung pada tab baru." className="editorial-link">
-                          Kunjungi situs proyek <ArrowUpRight className="size-4" aria-hidden="true" />
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="Buka hasil proyek secara langsung pada tab baru."
+                          className="editorial-link"
+                        >
+                          Kunjungi situs proyek{" "}
+                          <ArrowUpRight className="size-4" aria-hidden="true" />
                         </a>
-                        <p className="mt-1 text-xs text-muted-foreground">Lihat hasil proyek secara langsung.</p>
+                        <p className="mt-1 text-xs text-muted-foreground">
+                          Lihat hasil proyek secara langsung.
+                        </p>
                       </div>
                     ) : null}
                     {project.repositoryUrl ? (
                       <div>
-                        <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer" title="Buka repositori untuk melihat kode sumber proyek." className="editorial-link">
+                        <a
+                          href={project.repositoryUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="Buka repositori untuk melihat kode sumber proyek."
+                          className="editorial-link"
+                        >
                           Lihat kode sumber <ArrowUpRight className="size-4" aria-hidden="true" />
                         </a>
-                        <p className="mt-1 text-xs text-muted-foreground">Telusuri kode dan implementasinya.</p>
+                        <p className="mt-1 text-xs text-muted-foreground">
+                          Telusuri kode dan implementasinya.
+                        </p>
                       </div>
                     ) : null}
                   </div>

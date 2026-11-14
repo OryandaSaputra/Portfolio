@@ -39,7 +39,9 @@ export default async function AdminProfilePage() {
       <Card>
         <CardHeader>
           <CardTitle>Profil profesional</CardTitle>
-          <CardDescription>Pengelolaan foto profil dan berkas CV tersedia pada bagian Media.</CardDescription>
+          <CardDescription>
+            Pengelolaan foto profil dan berkas CV tersedia pada bagian Media.
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <ProfileForm defaultValues={defaultValues} />
@@ -64,7 +66,12 @@ export default async function AdminProfilePage() {
               </Link>
             </Button>
           ) : (
-            <Button disabled title="Lengkapi dan simpan profil utama terlebih dahulu untuk mengelola tautan publik.">Simpan profil terlebih dahulu</Button>
+            <Button
+              disabled
+              title="Lengkapi dan simpan profil utama terlebih dahulu untuk mengelola tautan publik."
+            >
+              Simpan profil terlebih dahulu
+            </Button>
           )}
         </div>
 
@@ -98,7 +105,12 @@ export default async function AdminProfilePage() {
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <Button asChild variant="outline" size="sm">
-                        <Link href={`/admin/profile/social-links/${link.id}/edit`} title={`Ubah tautan ${link.label}.`}>Ubah</Link>
+                        <Link
+                          href={`/admin/profile/social-links/${link.id}/edit`}
+                          title={`Ubah tautan ${link.label}.`}
+                        >
+                          Ubah
+                        </Link>
                       </Button>
                       <DeleteRecordButton itemLabel={link.label} action={deleteAction} />
                     </div>

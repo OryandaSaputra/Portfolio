@@ -22,12 +22,20 @@ function statusVariant(status: string): "success" | "secondary" | "outline" {
 }
 
 function statusLabel(status: string): string {
-  const labels: Record<string, string> = { draft: "Draf", published: "Terbit", hidden: "Disembunyikan" };
+  const labels: Record<string, string> = {
+    draft: "Draf",
+    published: "Terbit",
+    hidden: "Disembunyikan",
+  };
   return labels[status] ?? status;
 }
 
 function visibilityLabel(visibility: string): string {
-  const labels: Record<string, string> = { public: "Publik", limited: "Terbatas", private: "Pribadi" };
+  const labels: Record<string, string> = {
+    public: "Publik",
+    limited: "Terbatas",
+    private: "Pribadi",
+  };
   return labels[visibility] ?? visibility;
 }
 
@@ -66,7 +74,8 @@ export default async function AdminProjectsPage() {
           <h2 className="mt-4 font-display text-lg font-semibold">Belum ada proyek</h2>
 
           <p className="mt-2 text-sm text-muted-foreground">
-            Tambahkan proyek pertama. Pastikan status publikasi diatur menjadi Terbit agar proyek tampil pada halaman portofolio.
+            Tambahkan proyek pertama. Pastikan status publikasi diatur menjadi Terbit agar proyek
+            tampil pada halaman portofolio.
           </p>
 
           <Button asChild className="mt-5">
@@ -86,9 +95,13 @@ export default async function AdminProjectsPage() {
                       <div className="flex flex-wrap items-center gap-2">
                         <h2 className="font-display text-lg font-semibold">{project.name}</h2>
 
-                        <Badge variant={statusVariant(project.status)}>{statusLabel(project.status)}</Badge>
+                        <Badge variant={statusVariant(project.status)}>
+                          {statusLabel(project.status)}
+                        </Badge>
 
-                        <Badge variant="outline">{visibilityLabel(project.caseStudyVisibility)} · detail proyek</Badge>
+                        <Badge variant="outline">
+                          {visibilityLabel(project.caseStudyVisibility)} · detail proyek
+                        </Badge>
 
                         {project.isFeatured ? <Badge variant="success">Unggulan</Badge> : null}
                       </div>
@@ -104,9 +117,7 @@ export default async function AdminProjectsPage() {
                       </p>
 
                       <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground">
-                        <span>
-                          Jumlah teknologi: {project.technologyCount}
-                        </span>
+                        <span>Jumlah teknologi: {project.technologyCount}</span>
 
                         <span>Urutan: {project.displayOrder}</span>
 
@@ -129,7 +140,12 @@ export default async function AdminProjectsPage() {
 
                     <div className="flex shrink-0 flex-wrap gap-2">
                       <Button asChild size="sm" variant="outline">
-                        <Link href={`/admin/projects/${project.id}/edit`} title={`Ubah informasi, status publikasi, dan detail proyek ${project.name}.`}>Ubah</Link>
+                        <Link
+                          href={`/admin/projects/${project.id}/edit`}
+                          title={`Ubah informasi, status publikasi, dan detail proyek ${project.name}.`}
+                        >
+                          Ubah
+                        </Link>
                       </Button>
 
                       <DeleteRecordButton itemLabel={project.name} action={deleteAction} />

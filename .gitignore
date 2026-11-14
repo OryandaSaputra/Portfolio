@@ -90,3 +90,6 @@ next-env.d.ts
 !.vscode/settings.json
 *.swp
 *.swo
+
+.vercel
+.env*

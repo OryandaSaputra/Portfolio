@@ -38,7 +38,13 @@ export function DashboardQuickAction({
             </Link>
           </Button>
         ) : (
-          <Button type="button" variant="outline" className="mt-5 w-full justify-between" disabled title="Modul ini belum diaktifkan sehingga belum dapat digunakan.">
+          <Button
+            type="button"
+            variant="outline"
+            className="mt-5 w-full justify-between"
+            disabled
+            title="Modul ini belum diaktifkan sehingga belum dapat digunakan."
+          >
             <span>Segera tersedia</span>
             <span className="text-xs font-normal">{availabilityLabel}</span>
           </Button>

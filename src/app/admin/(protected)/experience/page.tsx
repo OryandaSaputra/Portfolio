@@ -58,7 +58,12 @@ export default async function AdminExperiencePage() {
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <Button asChild variant="outline" size="sm">
-                      <Link href={`/admin/experience/${record.id}/edit`} title={`Ubah pengalaman kerja ${record.position} di ${record.company}.`}>Ubah</Link>
+                      <Link
+                        href={`/admin/experience/${record.id}/edit`}
+                        title={`Ubah pengalaman kerja ${record.position} di ${record.company}.`}
+                      >
+                        Ubah
+                      </Link>
                     </Button>
                     <DeleteRecordButton
                       itemLabel={`${record.position} di ${record.company}`}

@@ -172,7 +172,8 @@ export default async function AdminDashboardPage() {
           <CardHeader>
             <CardTitle>Ketersediaan CMS</CardTitle>
             <CardDescription>
-              Modul konten diaktifkan setelah alur tambah, baca, ubah, hapus, dan otorisasinya siap digunakan.
+              Modul konten diaktifkan setelah alur tambah, baca, ubah, hapus, dan otorisasinya siap
+              digunakan.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">

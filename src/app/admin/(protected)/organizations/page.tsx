@@ -31,7 +31,9 @@ export default async function AdminOrganizationsPage() {
       {records.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border bg-card p-10 text-center">
           <UsersRound className="mx-auto size-6 text-muted-foreground" />
-          <h2 className="mt-4 font-display text-lg font-semibold">Belum ada pengalaman organisasi</h2>
+          <h2 className="mt-4 font-display text-lg font-semibold">
+            Belum ada pengalaman organisasi
+          </h2>
           <Button asChild className="mt-5">
             <Link href="/admin/organizations/new">Tambah organisasi</Link>
           </Button>
@@ -58,7 +60,12 @@ export default async function AdminOrganizationsPage() {
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <Button asChild variant="outline" size="sm">
-                      <Link href={`/admin/organizations/${record.id}/edit`} title={`Ubah pengalaman organisasi ${record.position} di ${record.organization}.`}>Ubah</Link>
+                      <Link
+                        href={`/admin/organizations/${record.id}/edit`}
+                        title={`Ubah pengalaman organisasi ${record.position} di ${record.organization}.`}
+                      >
+                        Ubah
+                      </Link>
                     </Button>
                     <DeleteRecordButton
                       itemLabel={`${record.position} di ${record.organization}`}

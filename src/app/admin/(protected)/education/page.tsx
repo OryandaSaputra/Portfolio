@@ -64,7 +64,12 @@ export default async function AdminEducationPage() {
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <Button asChild variant="outline" size="sm">
-                      <Link href={`/admin/education/${record.id}/edit`} title={`Ubah riwayat pendidikan ${record.institution}.`}>Ubah</Link>
+                      <Link
+                        href={`/admin/education/${record.id}/edit`}
+                        title={`Ubah riwayat pendidikan ${record.institution}.`}
+                      >
+                        Ubah
+                      </Link>
                     </Button>
                     <DeleteRecordButton itemLabel={record.institution} action={deleteAction} />
                   </div>

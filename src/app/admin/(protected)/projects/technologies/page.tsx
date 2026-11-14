@@ -64,7 +64,12 @@ export default async function AdminTechnologiesPage() {
 
                   <div className="mt-5 flex flex-wrap gap-2">
                     <Button asChild size="sm" variant="outline">
-                      <Link href={`/admin/projects/technologies/${technology.id}/edit`} title={`Ubah informasi teknologi ${technology.name}.`}>Ubah</Link>
+                      <Link
+                        href={`/admin/projects/technologies/${technology.id}/edit`}
+                        title={`Ubah informasi teknologi ${technology.name}.`}
+                      >
+                        Ubah
+                      </Link>
                     </Button>
 
                     <DeleteRecordButton itemLabel={technology.name} action={deleteAction} />

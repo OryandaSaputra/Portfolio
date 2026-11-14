@@ -37,37 +37,40 @@ export function TechnologyForm({ mode, technologyId, defaultValues }: Technology
     defaultValues,
   });
 
-  const onSubmit = handleSubmit(async (values) => {
-    const result =
-      mode === "create"
-        ? await createTechnologyAction(values)
-        : technologyId
-          ? await updateTechnologyAction(technologyId, values)
-          : {
-              ok: false as const,
-              message: "Identitas teknologi tidak ditemukan.",
-            };
+  const onSubmit = handleSubmit(
+    async (values) => {
+      const result =
+        mode === "create"
+          ? await createTechnologyAction(values)
+          : technologyId
+            ? await updateTechnologyAction(technologyId, values)
+            : {
+                ok: false as const,
+                message: "Identitas teknologi tidak ditemukan.",
+              };
 
-    if (!result.ok) {
-      notifyError("Gagal menyimpan teknologi", result.message);
-      return;
-    }
+      if (!result.ok) {
+        notifyError("Gagal menyimpan teknologi", result.message);
+        return;
+      }
 
-    notifySuccess("Teknologi berhasil disimpan", result.message);
+      notifySuccess("Teknologi berhasil disimpan", result.message);
 
-    router.push("/admin/projects/technologies");
+      router.push("/admin/projects/technologies");
 
-    router.refresh();
-  }, () => {
-    notifyWarning(
-      "Periksa kembali formulir",
-      "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
-    );
-  });
+      router.refresh();
+    },
+    () => {
+      notifyWarning(
+        "Periksa kembali formulir",
+        "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
+      );
+    },
+  );
 
   return (
     <form onSubmit={onSubmit} className="space-y-6" noValidate>
-<div className="space-y-2">
+      <div className="space-y-2">
         <Label htmlFor="name">Nama teknologi</Label>
 
         <Input id="name" placeholder="Next.js" {...register("name")} />

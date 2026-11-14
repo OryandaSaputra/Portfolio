@@ -56,7 +56,15 @@ type RootLayoutProps = Readonly<{
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="id" suppressHydrationWarning>
-      <body className={cn(inter.variable, manrope.variable, cormorant.variable, plexMono.variable, "min-h-screen bg-background")}>
+      <body
+        className={cn(
+          inter.variable,
+          manrope.variable,
+          cormorant.variable,
+          plexMono.variable,
+          "min-h-screen bg-background",
+        )}
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="light"

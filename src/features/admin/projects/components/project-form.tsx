@@ -53,39 +53,42 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
     defaultValues,
   });
 
-  const onSubmit = handleSubmit(async (values) => {
-    const result =
-      mode === "create"
-        ? await createProjectAction(values)
-        : projectId
-          ? await updateProjectAction(projectId, values)
-          : {
-              ok: false as const,
-              message: "Identitas proyek tidak ditemukan.",
-            };
+  const onSubmit = handleSubmit(
+    async (values) => {
+      const result =
+        mode === "create"
+          ? await createProjectAction(values)
+          : projectId
+            ? await updateProjectAction(projectId, values)
+            : {
+                ok: false as const,
+                message: "Identitas proyek tidak ditemukan.",
+              };
 
-    if (!result.ok) {
-      notifyError("Gagal menyimpan proyek", result.message);
-      return;
-    }
+      if (!result.ok) {
+        notifyError("Gagal menyimpan proyek", result.message);
+        return;
+      }
 
-    notifySuccess("Proyek berhasil disimpan", result.message);
+      notifySuccess("Proyek berhasil disimpan", result.message);
 
-    if (mode === "create") {
-      router.push(`/admin/projects/${result.projectId}/edit`);
+      if (mode === "create") {
+        router.push(`/admin/projects/${result.projectId}/edit`);
+        router.refresh();
+        return;
+      }
+
+      router.push("/admin/projects");
+
       router.refresh();
-      return;
-    }
-
-    router.push("/admin/projects");
-
-    router.refresh();
-  }, () => {
-    notifyWarning(
-      "Periksa kembali formulir",
-      "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
-    );
-  });
+    },
+    () => {
+      notifyWarning(
+        "Periksa kembali formulir",
+        "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
+      );
+    },
+  );
 
   return (
     <form onSubmit={onSubmit} className="space-y-8" noValidate>
@@ -209,7 +212,9 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
             Tautan dan tanggal
           </h2>
 
-          <p className="mt-1 text-sm text-muted-foreground">Semua tautan dan tanggal bersifat opsional.</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Semua tautan dan tanggal bersifat opsional.
+          </p>
         </div>
 
         <div className="grid gap-5 md:grid-cols-2">
@@ -303,7 +308,11 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
             </select>
           </Field>
 
-          <Field label="Urutan tampilan" htmlFor="displayOrder" error={errors.displayOrder?.message}>
+          <Field
+            label="Urutan tampilan"
+            htmlFor="displayOrder"
+            error={errors.displayOrder?.message}
+          >
             <Input
               id="displayOrder"
               type="number"
@@ -321,14 +330,17 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
               <span className="block text-sm font-medium">Proyek unggulan</span>
 
               <span className="mt-1 block text-xs text-muted-foreground">
-                Penanda ini hanya memprioritaskan urutan proyek pada halaman utama. Proyek lain yang berstatus Terbit tetap akan ditampilkan.
+                Penanda ini hanya memprioritaskan urutan proyek pada halaman utama. Proyek lain yang
+                berstatus Terbit tetap akan ditampilkan.
               </span>
             </span>
           </label>
         </div>
 
         <Alert>
-          <AlertTitle>Status publikasi dan visibilitas detail proyek merupakan dua pengaturan berbeda</AlertTitle>
+          <AlertTitle>
+            Status publikasi dan visibilitas detail proyek merupakan dua pengaturan berbeda
+          </AlertTitle>
 
           <AlertDescription>
             Status Terbit membuat proyek dapat tampil pada halaman publik. Pengaturan visibilitas

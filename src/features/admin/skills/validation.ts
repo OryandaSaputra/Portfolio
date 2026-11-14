@@ -19,7 +19,11 @@ export const skillCategoryFormSchema = z.object({
 export const skillFormSchema = z.object({
   categoryId: z.string().uuid("Pilih kategori keahlian yang valid."),
 
-  name: z.string().trim().min(1, "Nama keahlian wajib diisi.").max(160, "Nama keahlian terlalu panjang."),
+  name: z
+    .string()
+    .trim()
+    .min(1, "Nama keahlian wajib diisi.")
+    .max(160, "Nama keahlian terlalu panjang."),
 
   icon: z.string().trim().max(120, "Identitas ikon terlalu panjang."),
 

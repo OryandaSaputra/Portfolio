@@ -27,7 +27,11 @@ export default async function EditSkillCategoryPage({ params }: EditSkillCategor
 
   return (
     <div className="space-y-8">
-      <AdminPageHeader eyebrow="Keahlian" title="Ubah kategori keahlian" description={category.name} />
+      <AdminPageHeader
+        eyebrow="Keahlian"
+        title="Ubah kategori keahlian"
+        description={category.name}
+      />
 
       <Card>
         <CardHeader>

@@ -42,7 +42,10 @@ export function DeleteRecordButton({ itemLabel, action }: DeleteRecordButtonProp
           notifySuccess("Data berhasil dihapus", result.message);
           router.refresh();
         } catch {
-          notifyError("Data gagal dihapus", "Terjadi kendala saat menghubungi server. Coba kembali.");
+          notifyError(
+            "Data gagal dihapus",
+            "Terjadi kendala saat menghubungi server. Coba kembali.",
+          );
         }
       });
     } finally {

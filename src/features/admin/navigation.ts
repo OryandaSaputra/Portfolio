@@ -6,6 +6,7 @@ import {
   GraduationCap,
   LayoutDashboard,
   Mail,
+  PanelsTopLeft,
   Settings,
   Sparkles,
   UserRound,
@@ -45,6 +46,12 @@ export const ADMIN_NAVIGATION_GROUPS: AdminNavigationGroup[] = [
         label: "Profil",
         href: "/admin/profile",
         icon: UserRound,
+        available: true,
+      },
+      {
+        label: "Konten Landing Page",
+        href: "/admin/landing-page",
+        icon: PanelsTopLeft,
         available: true,
       },
       {
@@ -110,8 +117,7 @@ export const ADMIN_NAVIGATION_GROUPS: AdminNavigationGroup[] = [
         label: "Pengaturan",
         href: "/admin/settings",
         icon: Settings,
-        available: false,
-        availabilityLabel: "Direncanakan",
+        available: true,
       },
     ],
   },
@@ -125,6 +131,10 @@ const ADMIN_PAGE_TITLES = [
   {
     prefix: "/admin/profile",
     title: "Profil",
+  },
+  {
+    prefix: "/admin/landing-page",
+    title: "Konten Landing Page",
   },
   {
     prefix: "/admin/experience",

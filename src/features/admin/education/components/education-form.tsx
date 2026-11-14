@@ -31,29 +31,32 @@ export function EducationForm({ mode, educationId, defaultValues }: Props) {
     formState: { errors, isSubmitting },
   } = useForm<EducationFormValues>({ resolver: zodResolver(educationFormSchema), defaultValues });
 
-  const onSubmit = handleSubmit(async (values) => {
-    const result =
-      mode === "create"
-        ? await createEducationAction(values)
-        : educationId
-          ? await updateEducationAction(educationId, values)
-          : { ok: false as const, message: "Identitas data pendidikan tidak ditemukan." };
+  const onSubmit = handleSubmit(
+    async (values) => {
+      const result =
+        mode === "create"
+          ? await createEducationAction(values)
+          : educationId
+            ? await updateEducationAction(educationId, values)
+            : { ok: false as const, message: "Identitas data pendidikan tidak ditemukan." };
 
-    if (!result.ok) {
-      notifyError("Gagal menyimpan pendidikan", result.message);
-      return;
-    }
+      if (!result.ok) {
+        notifyError("Gagal menyimpan pendidikan", result.message);
+        return;
+      }
 
-    notifySuccess("Pendidikan berhasil disimpan", result.message);
+      notifySuccess("Pendidikan berhasil disimpan", result.message);
 
-    router.push("/admin/education");
-    router.refresh();
-  }, () => {
-    notifyWarning(
-      "Periksa kembali formulir",
-      "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
-    );
-  });
+      router.push("/admin/education");
+      router.refresh();
+    },
+    () => {
+      notifyWarning(
+        "Periksa kembali formulir",
+        "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
+      );
+    },
+  );
 
   return (
     <form onSubmit={onSubmit} className="space-y-7" noValidate>
