@@ -15,7 +15,7 @@ export function ScrollReveal({ children, className = "" }: ScrollRevealProps) {
     if (!node) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion) {
+    if (reducedMotion || !("IntersectionObserver" in window)) {
       node.classList.add("is-visible");
       return;
     }

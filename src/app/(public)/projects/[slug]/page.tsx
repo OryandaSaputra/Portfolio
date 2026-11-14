@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 
 import { PublicFooter } from "@/components/public/public-footer";
+import { PublicI18nProvider } from "@/components/public/public-i18n-provider";
 import { PublicHeader } from "@/components/public/public-header";
 import { ProjectCaseStudyContent } from "@/components/public/projects/project-case-study-content";
 import { ProjectCaseStudyHero } from "@/components/public/projects/project-case-study-hero";
@@ -58,16 +60,19 @@ export async function generateMetadata({ params }: ProjectCaseStudyPageProps): P
 export default async function ProjectCaseStudyPage({ params }: ProjectCaseStudyPageProps) {
   const { slug } = await params;
 
-  const [project, shell] = await Promise.all([
+  const [project, shell, cookieStore] = await Promise.all([
     getPublicProjectCaseStudyBySlug(slug),
     getPublicSiteShellData(),
+    cookies(),
   ]);
+  const initialLanguage = cookieStore.get("oryanda-portfolio-language")?.value === "en" ? "en" : "id";
 
   if (!project) {
     notFound();
   }
 
   return (
+    <PublicI18nProvider initialLanguage={initialLanguage}>
     <div className="site-shell min-h-screen">
       <PublicHeader siteName={shell.siteName} items={NAVIGATION_ITEMS} homeHref="/#home" />
 
@@ -84,5 +89,6 @@ export default async function ProjectCaseStudyPage({ params }: ProjectCaseStudyP
         backToTopHref="#case-study-top"
       />
     </div>
+    </PublicI18nProvider>
   );
 }

@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { Fragment, type ReactNode } from "react";
 
 import { AboutSection } from "@/components/public/about-section";
+import { PublicI18nProvider } from "@/components/public/public-i18n-provider";
+import { ProfileSetupNotice } from "@/components/public/profile-setup-notice";
 import { CertificationsSection } from "@/components/public/certifications-section";
 import { ContactCtaSection } from "@/components/public/contact-cta-section";
 import { EducationSection } from "@/components/public/education-section";
@@ -16,7 +19,6 @@ import { getPublicHomePageData } from "@/features/public/home/queries";
 import type { PublicNavigationItem } from "@/features/public/home/types";
 import { getPublicSiteSeoSettings } from "@/features/public/site/queries";
 import type { LandingSectionKey } from "@/features/public/site/landing-content";
-import { localizeKnownPortfolioTerms } from "@/features/public/home/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -44,42 +46,30 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PublicHomePage() {
-  const data = await getPublicHomePageData();
+  const [data, cookieStore] = await Promise.all([getPublicHomePageData(), cookies()]);
+  const initialLanguage = cookieStore.get("oryanda-portfolio-language")?.value === "en" ? "en" : "id";
   const profile = data.profile;
   const landing = data.settings.landingContent;
 
   if (!profile) {
     return (
+      <PublicI18nProvider initialLanguage={initialLanguage}>
       <div className="site-shell min-h-screen">
         <PublicHeader
           siteName={data.settings.siteName}
           items={[{ label: "Beranda", href: "#home" }]}
           showContactCta={false}
         />
-        <main
-          id="main-content"
-          className="editorial-container flex min-h-[70svh] items-center py-24"
-        >
-          <section id="home" className="max-w-3xl">
-            <p className="eyebrow text-primary">Portofolio profesional</p>
-            <h1 className="mt-5 font-display text-6xl leading-[0.9] font-medium tracking-[-0.06em] text-foreground sm:text-8xl">
-              Awal dari kehadiran digital yang bermakna.
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-8 text-muted-foreground">
-              Profil publik belum diatur. Lengkapi informasi profil melalui panel administrasi agar
-              portofolio dapat ditampilkan.
-            </p>
-            <a href="/admin" className="editorial-link mt-8">
-              Buka panel administrasi
-            </a>
-          </section>
+        <main id="main-content">
+          <ProfileSetupNotice />
         </main>
         <PublicFooter
           siteName={data.settings.siteName}
-          siteTagline={localizeKnownPortfolioTerms(data.settings.siteTagline)}
+          siteTagline={data.settings.siteTagline}
           socialLinks={[]}
         />
       </div>
+      </PublicI18nProvider>
     );
   }
 
@@ -192,6 +182,7 @@ export default async function PublicHomePage() {
   };
 
   return (
+    <PublicI18nProvider initialLanguage={initialLanguage}>
     <div className="site-shell min-h-screen">
       <script
         type="application/ld+json"
@@ -239,11 +230,10 @@ export default async function PublicHomePage() {
       </main>
       <PublicFooter
         siteName={data.settings.siteName}
-        siteTagline={localizeKnownPortfolioTerms(
-          data.settings.siteTagline ?? profile.professionalTitle,
-        )}
+        siteTagline={data.settings.siteTagline ?? profile.professionalTitle}
         socialLinks={data.socialLinks}
       />
     </div>
+    </PublicI18nProvider>
   );
 }

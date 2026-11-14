@@ -1,9 +1,12 @@
+"use client";
+
 import { ArrowDown, ArrowUpRight, Building2, MapPin, UsersRound } from "lucide-react";
 
 import { SectionHeading } from "@/components/public/section-heading";
+import { usePublicI18n } from "@/components/public/public-i18n-provider";
 import type { PublicExperience, PublicOrganizationExperience } from "@/features/public/home/types";
 import type { LandingPageContent } from "@/features/public/site/landing-content";
-import { formatDateRange, localizeKnownPortfolioTerms } from "@/features/public/home/utils";
+import { formatPublicDateRange } from "@/features/public/i18n/translations";
 
 type ExperienceSectionProps = {
   experiences: PublicExperience[];
@@ -44,6 +47,7 @@ type TimelineEntry =
     };
 
 export function ExperienceSection({ experiences, organizations, content }: ExperienceSectionProps) {
+  const { language, t } = usePublicI18n();
   if (experiences.length === 0 && organizations.length === 0) return null;
 
   const entries: TimelineEntry[] = [
@@ -53,14 +57,14 @@ export function ExperienceSection({ experiences, organizations, content }: Exper
       startDate: item.startDate,
       endDate: item.endDate,
       isCurrent: item.isCurrent,
-      position: localizeKnownPortfolioTerms(item.position),
+      position: t(item.position),
       organization: item.company,
-      description: localizeKnownPortfolioTerms(item.description),
+      description: t(item.description),
       location: item.location,
-      employmentType: item.employmentType,
-      responsibilities: item.responsibilities.map(localizeKnownPortfolioTerms),
+      employmentType: t(item.employmentType),
+      responsibilities: item.responsibilities.map(t),
       technologies: item.technologies,
-      achievements: item.achievements.map(localizeKnownPortfolioTerms),
+      achievements: item.achievements.map(t),
     })),
     ...organizations.map((item) => ({
       id: item.id,
@@ -68,12 +72,12 @@ export function ExperienceSection({ experiences, organizations, content }: Exper
       startDate: item.startDate,
       endDate: item.endDate,
       isCurrent: item.isCurrent,
-      position: localizeKnownPortfolioTerms(item.position),
+      position: t(item.position),
       organization: item.organization,
-      description: localizeKnownPortfolioTerms(item.description),
+      description: t(item.description),
       location: null,
       employmentType: null,
-      responsibilities: item.responsibilities.map(localizeKnownPortfolioTerms),
+      responsibilities: item.responsibilities.map(t),
       technologies: [],
       achievements: [],
     })),
@@ -85,43 +89,42 @@ export function ExperienceSection({ experiences, organizations, content }: Exper
   return (
     <section id="experience" className="editorial-section">
       <div className="editorial-container">
-        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
-          <SectionHeading eyebrow={content.eyebrow} index={content.index} title={content.title} />
+        <div className="grid gap-5 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+          <SectionHeading eyebrow={t(content.eyebrow)} index={t(content.index)} title={t(content.title)} />
           <p className="max-w-xl pb-1 text-sm leading-7 text-muted-foreground sm:text-base">
-            {content.description}
+            {t(content.description)}
           </p>
         </div>
 
-        <div className="relative mt-12 border-t border-border pt-3 sm:mt-16">
+        <div className="relative mt-8 border-t border-border pt-2 sm:mt-10">
           <div className="timeline-track" aria-hidden="true" />
           <div className="divide-y divide-border">
-            {entries.map((entry, index) => (
+            {entries.map((entry) => (
               <details
                 key={`${entry.kind}-${entry.id}`}
-                className="timeline-item group relative py-6 pl-8 sm:py-8 sm:pl-10"
-                open={index === 0}
+                className="timeline-item group relative py-4 pl-7 sm:py-5 sm:pl-9"
               >
                 <span
-                  className="absolute top-9 left-0 size-2.5 rounded-full border-2 border-background bg-primary ring-1 ring-primary/30"
+                  className="absolute top-7 left-0 size-2.5 rounded-full border-2 border-background bg-primary ring-1 ring-primary/30"
                   aria-hidden="true"
                 />
-                <summary className="grid cursor-pointer list-none gap-4 outline-none marker:hidden sm:grid-cols-[0.3fr_0.7fr] sm:gap-8 [&::-webkit-details-marker]:hidden">
+                <summary className="grid cursor-pointer list-none gap-3 outline-none marker:hidden sm:grid-cols-[0.28fr_0.72fr] sm:items-center sm:gap-7 [&::-webkit-details-marker]:hidden">
                   <div>
                     <p className="font-mono text-[0.68rem] tracking-wide text-primary">
-                      {formatDateRange(entry.startDate, entry.endDate, entry.isCurrent)}
+                      {formatPublicDateRange(entry.startDate, entry.endDate, entry.isCurrent, language)}
                     </p>
-                    <span className="mt-2 inline-flex items-center gap-1.5 text-[0.65rem] font-medium tracking-[0.13em] text-muted-foreground uppercase">
+                    <span className="mt-1.5 inline-flex items-center gap-1.5 text-[0.62rem] font-medium tracking-[0.13em] text-muted-foreground uppercase">
                       {entry.kind === "work" ? (
                         <Building2 className="size-3" aria-hidden="true" />
                       ) : (
                         <UsersRound className="size-3" aria-hidden="true" />
                       )}
-                      {entry.kind === "work" ? "Pengalaman Kerja" : "Organisasi"}
+                      {entry.kind === "work" ? t("Pengalaman Kerja") : t("Organisasi")}
                     </span>
                   </div>
                   <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <h3 className="font-display text-2xl leading-tight font-medium text-foreground sm:text-3xl">
+                    <div className="min-w-0">
+                      <h3 className="font-display text-xl leading-tight font-medium text-foreground sm:text-2xl">
                         {entry.position}
                       </h3>
                       <p className="mt-1 text-sm font-medium text-primary">{entry.organization}</p>
@@ -132,7 +135,7 @@ export function ExperienceSection({ experiences, organizations, content }: Exper
                   </div>
                 </summary>
 
-                <div className="mt-5 grid gap-5 sm:ml-[30%] sm:pl-8">
+                <div className="mt-4 grid gap-4 sm:ml-[28%] sm:pl-7">
                   {entry.description ? (
                     <p className="max-w-2xl text-sm leading-7 text-muted-foreground">
                       {entry.description}
@@ -162,7 +165,7 @@ export function ExperienceSection({ experiences, organizations, content }: Exper
                   ) : null}
                   {entry.achievements.length > 0 ? (
                     <div className="border-l-2 border-primary/50 bg-primary/[0.045] px-4 py-3">
-                      <p className="eyebrow text-primary">Kontribusi Utama</p>
+                      <p className="eyebrow text-primary">{t("Kontribusi Utama")}</p>
                       <ul className="mt-2 space-y-2">
                         {entry.achievements.map((item) => (
                           <li key={item} className="text-sm leading-6 text-foreground">
@@ -186,9 +189,9 @@ export function ExperienceSection({ experiences, organizations, content }: Exper
                   ) : null}
                   <a
                     href="#contact"
-                    className="inline-flex w-fit items-center gap-1 text-xs font-semibold text-primary hover:underline"
+                    className="inline-flex min-h-9 w-fit items-center gap-1 text-xs font-semibold text-primary transition-colors hover:text-foreground hover:underline"
                   >
-                    Diskusikan Peluang Serupa{" "}
+                    {t("Diskusikan Peluang Serupa")}{" "}
                     <ArrowUpRight className="size-3.5" aria-hidden="true" />
                   </a>
                 </div>

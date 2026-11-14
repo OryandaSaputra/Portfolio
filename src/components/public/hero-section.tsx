@@ -1,7 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import { ArrowUpRight, Download, MapPin } from "lucide-react";
 
-import { getInitials, localizeKnownPortfolioTerms } from "@/features/public/home/utils";
+import { usePublicI18n } from "@/components/public/public-i18n-provider";
+import { getInitials } from "@/features/public/home/utils";
 import type { PublicProfile, PublicSocialLink } from "@/features/public/home/types";
 import type { LandingPageContent } from "@/features/public/site/landing-content";
 
@@ -12,21 +15,20 @@ type HeroSectionProps = {
 };
 
 export function HeroSection({ profile, socialLinks, content }: HeroSectionProps) {
+  const { t } = usePublicI18n();
   const primaryHref = content.primaryCtaHref;
-  const primaryLabel = content.primaryCtaLabel;
-  const primaryDescription = content.primaryCtaDescription;
-  const intro = localizeKnownPortfolioTerms(
-    profile.shortIntroduction ?? profile.careerFocus ?? profile.professionalTitle,
-  );
+  const primaryLabel = t(content.primaryCtaLabel);
+  const primaryDescription = t(content.primaryCtaDescription);
+  const intro = t(profile.shortIntroduction ?? profile.careerFocus ?? profile.professionalTitle);
 
   return (
-    <section id="home" aria-labelledby="hero-heading" className="relative isolate overflow-hidden">
+    <section id="home" aria-labelledby="hero-heading" className="hero-section relative isolate overflow-hidden">
       <div className="hero-layout editorial-container grid items-center gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10 xl:gap-14">
         <div className="hero-copy relative z-10 order-1 max-w-2xl">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="eyebrow inline-flex items-center gap-2 text-primary">
               <span className="size-1.5 rounded-full bg-primary" />
-              {localizeKnownPortfolioTerms(profile.heroTagline ?? "Portofolio Profesional")}
+              {t(profile.heroTagline ?? "Portofolio Profesional")}
             </span>
             {profile.location ? (
               <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -37,7 +39,7 @@ export function HeroSection({ profile, socialLinks, content }: HeroSectionProps)
           </div>
 
           <p className="eyebrow mt-5 text-muted-foreground sm:mt-6">
-            {localizeKnownPortfolioTerms(profile.professionalTitle)}
+            {t(profile.professionalTitle)}
           </p>
           <h1
             id="hero-heading"
@@ -76,29 +78,29 @@ export function HeroSection({ profile, socialLinks, content }: HeroSectionProps)
                   href={profile.cvUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  title="Buka dokumen daftar riwayat hidup dalam format PDF."
-                  aria-label="Lihat atau unduh daftar riwayat hidup dalam format PDF"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border px-5 text-sm font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                  title={t("Buka dokumen daftar riwayat hidup dalam format PDF.")}
+                  aria-label={t("Lihat atau unduh daftar riwayat hidup dalam format PDF")}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border bg-card/50 px-5 text-sm font-semibold text-foreground transition-[color,background-color,border-color,transform] hover:-translate-y-0.5 hover:border-primary/50 hover:bg-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 >
                   <Download className="size-4" aria-hidden="true" />
-                  {content.cvCtaLabel}
+                  {t(content.cvCtaLabel)}
                 </a>
                 <p className="mt-2 max-w-52 text-xs leading-5 text-muted-foreground">
-                  {content.cvCtaDescription}
+                  {t(content.cvCtaDescription)}
                 </p>
               </div>
             ) : (
               <div className="max-w-56">
                 <a
                   href={`mailto:${profile.email}`}
-                  title="Buka aplikasi email untuk mengirim pesan."
-                  aria-label="Kirim email untuk menghubungi saya"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border px-5 text-sm font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                  title={t("Buka aplikasi email untuk mengirim pesan.")}
+                  aria-label={t("Kirim email untuk menghubungi saya")}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border bg-card/50 px-5 text-sm font-semibold text-foreground transition-[color,background-color,border-color,transform] hover:-translate-y-0.5 hover:border-primary/50 hover:bg-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 >
-                  {content.emailCtaLabel} <ArrowUpRight className="size-4" aria-hidden="true" />
+                  {t(content.emailCtaLabel)} <ArrowUpRight className="size-4" aria-hidden="true" />
                 </a>
                 <p className="mt-2 max-w-52 text-xs leading-5 text-muted-foreground">
-                  {content.emailCtaDescription}
+                  {t(content.emailCtaDescription)}
                 </p>
               </div>
             )}
@@ -112,8 +114,8 @@ export function HeroSection({ profile, socialLinks, content }: HeroSectionProps)
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  title={`Buka profil ${link.label} pada tab baru.`}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                  title={t("Buka profil LinkedIn pada tab baru.")}
+                  className="inline-flex min-h-8 items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 >
                   {link.label}
                   <ArrowUpRight className="size-3" aria-hidden="true" />
@@ -129,7 +131,7 @@ export function HeroSection({ profile, socialLinks, content }: HeroSectionProps)
             {profile.profileImageUrl ? (
               <Image
                 src={profile.profileImageUrl}
-                alt={`Foto profil ${profile.fullName}`}
+                alt={`${t("Foto profil")} ${profile.fullName}`}
                 fill
                 priority
                 sizes="(min-width: 1280px) 416px, (min-width: 1024px) 384px, (min-width: 640px) 352px, 84vw"
@@ -144,9 +146,9 @@ export function HeroSection({ profile, socialLinks, content }: HeroSectionProps)
             )}
             <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-4 p-5 sm:p-6">
               <div className="max-w-[75%] text-white">
-                <p className="eyebrow text-white/70">{content.focusLabel}</p>
+                <p className="eyebrow text-white/70">{t(content.focusLabel)}</p>
                 <p className="mt-2 text-sm leading-6 font-medium sm:text-base">
-                  {localizeKnownPortfolioTerms(profile.careerFocus ?? profile.professionalTitle)}
+                  {t(profile.careerFocus ?? profile.professionalTitle)}
                 </p>
               </div>
               <span
@@ -158,7 +160,7 @@ export function HeroSection({ profile, socialLinks, content }: HeroSectionProps)
             </div>
           </div>
           <div className="pointer-events-none absolute top-[16%] -right-4 hidden -rotate-90 font-mono text-[0.6rem] tracking-[0.22em] text-muted-foreground uppercase sm:block">
-            Oryanda Saputra · Portofolio
+            Oryanda Saputra · Portfolio
           </div>
         </div>
       </div>
