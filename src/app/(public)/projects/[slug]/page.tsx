@@ -44,13 +44,12 @@ export async function generateMetadata({ params }: ProjectCaseStudyPageProps): P
   return {
     title: `${project.name} | Studi Proyek`,
     description: project.shortDescription,
-    alternates: { canonical: `/projects/${project.slug}` },
-    openGraph: {
+    alternates: { canonical: `/projects/${slug}` }, openGraph: {
       type: "article",
       locale: "id_ID",
       title: `${project.name} | Oryanda Saputra`,
       description: project.shortDescription,
-      url: `/projects/${project.slug}`,
+      url: `/projects/${slug}`,
     },
   };
 }
