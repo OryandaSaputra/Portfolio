@@ -5,6 +5,7 @@ import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { usePublicI18n } from "@/components/public/public-i18n-provider";
 import type { PublicProfile, PublicSocialLink } from "@/features/public/home/types";
 import type { LandingPageContent } from "@/features/public/site/landing-content";
+import { getEmailComposeHref } from "@/lib/contact-links";
 
 type ContactCtaSectionProps = {
   profile: PublicProfile;
@@ -17,13 +18,15 @@ export function ContactCtaSection({
   socialLinks,
   content,
 }: ContactCtaSectionProps) {
-  const { t } = usePublicI18n();
+  const { language, t } = usePublicI18n();
+  const emailHref = getEmailComposeHref(profile.email);
 
-  // Gunakan label default jika nilai dari CMS kosong atau hanya berisi spasi.
-  const buttonLabel = content.buttonLabel?.trim() || "Kirim Pesan";
-  const buttonDescription =
-    content.buttonDescription?.trim() ||
-    "Tombol ini membuka aplikasi email agar Anda dapat mengirim pesan langsung.";
+  // CMS content can contain an empty string. Always provide a visible CTA label.
+  const cmsButtonLabel = content.buttonLabel?.trim();
+  const translatedCmsLabel = cmsButtonLabel ? t(cmsButtonLabel).trim() : "";
+  const fallbackButtonLabel =
+    language === "en" ? "Send an Email" : "Kirim Email";
+  const buttonLabel = translatedCmsLabel || fallbackButtonLabel;
 
   return (
     <section
@@ -35,7 +38,6 @@ export function ContactCtaSection({
           className="pointer-events-none absolute -top-28 -right-20 size-80 rounded-full border border-white/10"
           aria-hidden="true"
         />
-
         <div
           className="pointer-events-none absolute -top-16 -right-8 size-56 rounded-full border border-violet-300/15"
           aria-hidden="true"
@@ -55,8 +57,11 @@ export function ContactCtaSection({
 
             <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/85">
               <a
-                href={`mailto:${profile.email}`}
-                title={t("Buka aplikasi email untuk mengirim pesan.")}
+                href={emailHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={t("Buka Gmail untuk menulis email.")}
+                aria-label={t("Kirim email untuk menghubungi saya")}
                 className="inline-flex min-h-9 items-center gap-2 transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
               >
                 <Mail className="size-4 shrink-0" aria-hidden="true" />
@@ -85,31 +90,29 @@ export function ContactCtaSection({
 
           <div className="w-fit">
             <a
-              href={`mailto:${profile.email}`}
-              title={t(
-                "Buka aplikasi email dengan alamat tujuan yang sudah disiapkan.",
-              )}
-              aria-label={t("Kirim email untuk menghubungi saya")}
-              className="inline-flex min-h-12 min-w-[10rem] w-fit items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#f4f0e8] px-6 text-sm font-semibold shadow-sm transition-[transform,background-color,box-shadow] hover:-translate-y-1 hover:bg-white hover:shadow-lg focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#171720] focus-visible:outline-none"
-              // Warna inline memastikan label dan ikon kontras terhadap tombol terang.
+              href={emailHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={t("Buka Gmail untuk menulis email.")}
+              aria-label={buttonLabel}
+              className="inline-flex min-h-12 min-w-[10rem] w-fit items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#f4f0e8] px-6 py-3 text-sm font-semibold !text-[#1d1b18] shadow-sm transition-[transform,background-color,box-shadow] hover:-translate-y-1 hover:bg-white hover:shadow-lg focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#171720] focus-visible:outline-none"
               style={{ color: "#1d1b18" }}
             >
               <span
-                className="inline-block whitespace-nowrap leading-none"
+                className="relative z-10 inline-block whitespace-nowrap leading-none"
                 style={{ color: "#1d1b18" }}
               >
-                {t(buttonLabel)}
+                {buttonLabel}
               </span>
-
               <ArrowUpRight
-                className="size-4 shrink-0"
+                className="relative z-10 size-4 shrink-0"
                 aria-hidden="true"
                 style={{ color: "#1d1b18" }}
               />
             </a>
 
             <p className="mt-3 max-w-56 text-xs leading-5 text-white/80">
-              {t(buttonDescription)}
+              {t(content.buttonDescription)}
             </p>
           </div>
         </div>
@@ -129,7 +132,10 @@ export function ContactCtaSection({
                   className="inline-flex min-h-8 items-center gap-1 text-xs text-white/85 transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
                 >
                   <span>{link.label}</span>
-                  <ArrowUpRight className="size-3 shrink-0" aria-hidden="true" />
+                  <ArrowUpRight
+                    className="size-3 shrink-0"
+                    aria-hidden="true"
+                  />
                 </a>
               ))}
             </div>

@@ -39,6 +39,7 @@ const ENGLISH: Record<string, string> = {
   "Lihat Semua Proyek": "View All Projects",
   "Hubungi saya melalui bagian kontak": "Contact me through the contact section",
   "Kirim email untuk menghubungi saya": "Send me an email",
+  "Buka Gmail untuk menulis email.": "Open Gmail to compose an email.",
   "Buka aplikasi email untuk mengirim pesan.": "Open your email application to send a message.",
   "Buka aplikasi email dengan alamat tujuan yang sudah disiapkan.": "Open your email application with the recipient address ready.",
   "Buka dokumen daftar riwayat hidup dalam format PDF.": "Open the résumé document in PDF format.",

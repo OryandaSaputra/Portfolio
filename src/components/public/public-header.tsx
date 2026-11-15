@@ -1,11 +1,12 @@
 "use client";
 
-import { ArrowUpRight, Languages, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { PublicThemeToggle } from "@/components/public/public-theme-toggle";
 import { usePublicI18n } from "@/components/public/public-i18n-provider";
 import type { PublicNavigationItem } from "@/features/public/home/types";
+import { getEmailComposeHref } from "@/lib/contact-links";
 
 type PublicHeaderProps = {
   siteName: string;
@@ -13,6 +14,7 @@ type PublicHeaderProps = {
   homeHref?: string;
   showContactCta?: boolean;
   contactCtaLabel?: string;
+  contactEmail?: string | null;
 };
 
 export function PublicHeader({
@@ -21,10 +23,11 @@ export function PublicHeader({
   homeHref = "#home",
   showContactCta = true,
   contactCtaLabel = "Hubungi Saya",
+  contactEmail,
 }: PublicHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeHref, setActiveHref] = useState<string>("#home");
-  const { language, setLanguage, t } = usePublicI18n();
+  const { t } = usePublicI18n();
 
   const normalizedBrandName = siteName.trim().replace(/\.$/, "");
   const brandName =
@@ -138,7 +141,10 @@ export function PublicHeader({
     };
   }, [items]);
 
-  const languageLabel = language === "id" ? "Pilih bahasa" : "Choose language";
+  const normalizedContactEmail = contactEmail?.trim() ?? "";
+  const contactHref = normalizedContactEmail
+    ? getEmailComposeHref(normalizedContactEmail)
+    : "/#contact";
 
   return (
     <header className="public-header sticky top-0 z-50 border-b border-border/75 bg-background/90 backdrop-blur-xl">
@@ -176,44 +182,14 @@ export function PublicHeader({
         </nav>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          <div
-            className="language-switcher inline-flex items-center gap-0.5 rounded-full border border-border bg-card/70 p-0.5"
-            role="group"
-            aria-label={languageLabel}
-          >
-            <Languages className="ml-1.5 size-3.5 text-muted-foreground" aria-hidden="true" />
-            <button
-              type="button"
-              onClick={() => setLanguage("id")}
-              aria-pressed={language === "id"}
-              title="Bahasa Indonesia"
-              className={`min-h-8 min-w-9 rounded-full px-2 text-[0.68rem] font-semibold transition-colors ${language === "id"
-                  ? "bg-foreground text-background shadow-sm"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                }`}
-            >
-              ID
-            </button>
-            <button
-              type="button"
-              onClick={() => setLanguage("en")}
-              aria-pressed={language === "en"}
-              title="English"
-              className={`min-h-8 min-w-9 rounded-full px-2 text-[0.68rem] font-semibold transition-colors ${language === "en"
-                  ? "bg-foreground text-background shadow-sm"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                }`}
-            >
-              EN
-            </button>
-          </div>
-
           <PublicThemeToggle />
           {showContactCta ? (
             <a
-              href="#contact"
-              title={t("Pindah ke bagian kontak untuk mengirim pesan atau membahas peluang kerja sama.")}
-              aria-label={t("Hubungi saya melalui bagian kontak")}
+              href={contactHref}
+              target={normalizedContactEmail ? "_blank" : undefined}
+              rel={normalizedContactEmail ? "noopener noreferrer" : undefined}
+              title={t("Buka Gmail untuk menulis email.")}
+              aria-label={t("Kirim email untuk menghubungi saya")}
               className="portfolio-primary-button hidden min-h-10 items-center gap-2 rounded-full px-4 text-xs font-semibold transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none sm:inline-flex"
             >
               {t(contactCtaLabel)}
@@ -262,8 +238,11 @@ export function PublicHeader({
             ))}
             {showContactCta ? (
               <a
-                href="#contact"
-                title={t("Pindah ke bagian kontak untuk mengirim pesan.")}
+                href={contactHref}
+                target={normalizedContactEmail ? "_blank" : undefined}
+                rel={normalizedContactEmail ? "noopener noreferrer" : undefined}
+                title={t("Buka Gmail untuk menulis email.")}
+                aria-label={t("Kirim email untuk menghubungi saya")}
                 className="portfolio-primary-button mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold"
                 onClick={() => setMobileOpen(false)}
               >

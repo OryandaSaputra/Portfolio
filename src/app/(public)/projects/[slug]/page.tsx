@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 
 import { PublicFooter } from "@/components/public/public-footer";
@@ -38,18 +37,18 @@ export async function generateMetadata({ params }: ProjectCaseStudyPageProps): P
 
   if (!project) {
     return {
-      title: "Project Not Found",
+      title: "Proyek Tidak Ditemukan",
       robots: { index: false, follow: false },
     };
   }
 
   return {
-    title: `${project.name} | Project Case Study`,
+    title: `${project.name} | Studi Kasus Proyek`,
     description: project.shortDescription,
     alternates: { canonical: `/projects/${slug}` },
     openGraph: {
       type: "article",
-      locale: "en_US",
+      locale: "id_ID",
       title: `${project.name} | Oryanda Saputra`,
       description: project.shortDescription,
       url: `/projects/${slug}`,
@@ -60,38 +59,38 @@ export async function generateMetadata({ params }: ProjectCaseStudyPageProps): P
 export default async function ProjectCaseStudyPage({ params }: ProjectCaseStudyPageProps) {
   const { slug } = await params;
 
-  const [project, shell, cookieStore] = await Promise.all([
+  const [project, shell] = await Promise.all([
     getPublicProjectCaseStudyBySlug(slug),
     getPublicSiteShellData(),
-    cookies(),
   ]);
-  const savedLanguage = cookieStore.get("oryanda-portfolio-language")?.value;
-  const initialLanguage = savedLanguage === "id" || savedLanguage === "en"
-    ? savedLanguage
-    : "en";
 
   if (!project) {
     notFound();
   }
 
   return (
-    <PublicI18nProvider initialLanguage={initialLanguage}>
-    <div className="site-shell min-h-screen">
-      <PublicHeader siteName={shell.siteName} items={NAVIGATION_ITEMS} homeHref="/#home" />
+    <PublicI18nProvider>
+      <div className="site-shell min-h-screen">
+        <PublicHeader
+          siteName={shell.siteName}
+          items={NAVIGATION_ITEMS}
+          homeHref="/#home"
+          contactEmail={shell.email}
+        />
 
-      <main id="case-study-top">
-        <ProjectCaseStudyHero project={project} />
+        <main id="case-study-top">
+          <ProjectCaseStudyHero project={project} />
 
-        <ProjectCaseStudyContent project={project} />
-      </main>
+          <ProjectCaseStudyContent project={project} />
+        </main>
 
-      <PublicFooter
-        siteName={shell.siteName}
-        siteTagline={shell.siteTagline}
-        socialLinks={shell.socialLinks}
-        backToTopHref="#case-study-top"
-      />
-    </div>
+        <PublicFooter
+          siteName={shell.siteName}
+          siteTagline={shell.siteTagline}
+          socialLinks={shell.socialLinks}
+          backToTopHref="#case-study-top"
+        />
+      </div>
     </PublicI18nProvider>
   );
 }

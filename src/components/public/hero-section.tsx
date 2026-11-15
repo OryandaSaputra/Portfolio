@@ -7,6 +7,7 @@ import { usePublicI18n } from "@/components/public/public-i18n-provider";
 import { getInitials } from "@/features/public/home/utils";
 import type { PublicProfile, PublicSocialLink } from "@/features/public/home/types";
 import type { LandingPageContent } from "@/features/public/site/landing-content";
+import { getEmailComposeHref } from "@/lib/contact-links";
 
 type HeroSectionProps = {
   profile: PublicProfile;
@@ -92,8 +93,10 @@ export function HeroSection({ profile, socialLinks, content }: HeroSectionProps)
             ) : (
               <div className="max-w-56">
                 <a
-                  href={`mailto:${profile.email}`}
-                  title={t("Buka aplikasi email untuk mengirim pesan.")}
+                  href={getEmailComposeHref(profile.email)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={t("Buka Gmail untuk menulis email.")}
                   aria-label={t("Kirim email untuk menghubungi saya")}
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border bg-card/50 px-5 text-sm font-semibold text-foreground transition-[color,background-color,border-color,transform] hover:-translate-y-0.5 hover:border-primary/50 hover:bg-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 >

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
 
 import { PublicFooter } from "@/components/public/public-footer";
 import { PublicI18nProvider } from "@/components/public/public-i18n-provider";
@@ -12,16 +11,16 @@ import { getPublicSiteShellData } from "@/features/public/site/queries";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Projects & Work",
+  title: "Proyek & Karya",
   description:
-    "Explore Oryanda Saputra’s projects, including roles, technologies, development processes, and outcomes.",
+    "Jelajahi proyek Oryanda Saputra, termasuk peran, teknologi, proses pengembangan, dan hasil pekerjaan.",
   alternates: { canonical: "/projects" },
   openGraph: {
     type: "website",
-    locale: "en_US",
-    title: "Projects & Work | Oryanda Saputra",
+    locale: "id_ID",
+    title: "Proyek & Karya | Oryanda Saputra",
     description:
-      "Explore Oryanda Saputra’s projects, including roles, technologies, development processes, and outcomes.",
+      "Jelajahi proyek Oryanda Saputra, termasuk peran, teknologi, proses pengembangan, dan hasil pekerjaan.",
     url: "/projects",
   },
 };
@@ -37,40 +36,37 @@ const NAVIGATION_ITEMS = [
 ];
 
 export default async function ProjectsPage() {
-  const [projects, shell, cookieStore] = await Promise.all([
-    getPublicProjects(),
-    getPublicSiteShellData(),
-    cookies(),
-  ]);
-  const savedLanguage = cookieStore.get("oryanda-portfolio-language")?.value;
-  const initialLanguage = savedLanguage === "id" || savedLanguage === "en"
-    ? savedLanguage
-    : "en";
+  const [projects, shell] = await Promise.all([getPublicProjects(), getPublicSiteShellData()]);
 
   return (
-    <PublicI18nProvider initialLanguage={initialLanguage}>
-    <div className="site-shell min-h-screen">
-      <PublicHeader siteName={shell.siteName} items={NAVIGATION_ITEMS} homeHref="/#home" />
+    <PublicI18nProvider>
+      <div className="site-shell min-h-screen">
+        <PublicHeader
+          siteName={shell.siteName}
+          items={NAVIGATION_ITEMS}
+          homeHref="/#home"
+          contactEmail={shell.email}
+        />
 
-      <main id="projects-top" className="min-h-screen">
-        <ProjectCatalogIntro />
+        <main id="projects-top" className="min-h-screen">
+          <ProjectCatalogIntro />
 
-        <section className="editorial-container py-12 sm:py-16">
-          {projects.length > 0 ? (
-            <ProjectCatalog projects={projects} />
-          ) : (
-            <EmptyProjectCatalog />
-          )}
-        </section>
-      </main>
+          <section className="editorial-container py-12 sm:py-16">
+            {projects.length > 0 ? (
+              <ProjectCatalog projects={projects} />
+            ) : (
+              <EmptyProjectCatalog />
+            )}
+          </section>
+        </main>
 
-      <PublicFooter
-        siteName={shell.siteName}
-        siteTagline={shell.siteTagline}
-        socialLinks={shell.socialLinks}
-        backToTopHref="#projects-top"
-      />
-    </div>
+        <PublicFooter
+          siteName={shell.siteName}
+          siteTagline={shell.siteTagline}
+          socialLinks={shell.socialLinks}
+          backToTopHref="#projects-top"
+        />
+      </div>
     </PublicI18nProvider>
   );
 }

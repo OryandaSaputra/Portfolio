@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 
 import {
   translatePortfolioText,
@@ -9,75 +9,24 @@ import {
 
 type PublicI18nContextValue = {
   language: PublicLanguage;
-  setLanguage: (language: PublicLanguage) => void;
   t: (value: string | null | undefined) => string;
 };
 
 const PublicI18nContext = createContext<PublicI18nContextValue | null>(null);
 
-type PublicI18nProviderProps = {
-  children: ReactNode;
-  initialLanguage?: PublicLanguage;
+const INDONESIAN_I18N_VALUE: PublicI18nContextValue = {
+  language: "id",
+  t: (value) => translatePortfolioText(value, "id"),
 };
 
-export function PublicI18nProvider({
-  children,
-  initialLanguage = "en",
-}: PublicI18nProviderProps) {
-  const [language, setLanguageState] = useState<PublicLanguage>(initialLanguage);
+type PublicI18nProviderProps = {
+  children: ReactNode;
+};
 
-  const setLanguage = useCallback((nextLanguage: PublicLanguage) => {
-    setLanguageState(nextLanguage);
-
-    try {
-      window.localStorage.setItem("oryanda-portfolio-language", nextLanguage);
-    } catch {
-      // Cookie persistence below remains available if local storage is blocked.
-    }
-
-    try {
-      document.cookie = `oryanda-portfolio-language=${nextLanguage}; Path=/; Max-Age=31536000; SameSite=Lax`;
-      document.documentElement.lang = nextLanguage;
-    } catch {
-      // The UI language still changes even if browser persistence is unavailable.
-    }
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.lang = language;
-  }, [language]);
-
-  useEffect(() => {
-    try {
-      const hasLanguageCookie = document.cookie
-        .split(";")
-        .some((cookie) => cookie.trim().startsWith("oryanda-portfolio-language="));
-      const storedLanguage = window.localStorage.getItem("oryanda-portfolio-language");
-
-      if (
-        !hasLanguageCookie &&
-        (storedLanguage === "id" || storedLanguage === "en") &&
-        storedLanguage !== language
-      ) {
-        setLanguageState(storedLanguage);
-      }
-    } catch {
-      // The current UI language remains available without browser storage.
-    }
-  }, [language]);
-
-  const value = useMemo<PublicI18nContextValue>(
-    () => ({
-      language,
-      setLanguage,
-      t: (text) => translatePortfolioText(text, language),
-    }),
-    [language, setLanguage],
-  );
-
+export function PublicI18nProvider({ children }: PublicI18nProviderProps) {
   return (
-    <PublicI18nContext.Provider value={value}>
-      <div className="public-language-root" data-language={language}>
+    <PublicI18nContext.Provider value={INDONESIAN_I18N_VALUE}>
+      <div className="public-language-root" data-language="id">
         {children}
       </div>
     </PublicI18nContext.Provider>

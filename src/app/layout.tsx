@@ -12,29 +12,29 @@ const publicSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 export const metadata: Metadata = {
   metadataBase: publicSiteUrl ? new URL(publicSiteUrl) : undefined,
   title: {
-    default: "Oryanda Saputra | Professional Portfolio",
+    default: "Oryanda Saputra | Portofolio Profesional",
     template: "%s | Oryanda Saputra",
   },
   description:
-    "Professional portfolio of Oryanda Saputra, an Informatics Engineering graduate focused on web application development, information systems, and software engineering.",
-  applicationName: "Oryanda Saputra Portfolio",
+    "Portofolio profesional Oryanda Saputra, lulusan Teknik Informatika yang berfokus pada pengembangan aplikasi web, sistem informasi, dan rekayasa perangkat lunak.",
+  applicationName: "Portofolio Oryanda Saputra",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "id_ID",
     siteName: "Oryanda Saputra",
-    title: "Oryanda Saputra | Professional Portfolio",
+    title: "Oryanda Saputra | Portofolio Profesional",
     description:
-      "Explore Oryanda Saputra’s experience, skills, education, certifications, and selected projects.",
+      "Jelajahi pengalaman, keahlian, pendidikan, sertifikasi, dan proyek pilihan Oryanda Saputra.",
     url: "/",
   },
   twitter: {
     card: "summary",
-    title: "Oryanda Saputra | Professional Portfolio",
+    title: "Oryanda Saputra | Portofolio Profesional",
     description:
-      "Explore Oryanda Saputra’s experience, skills, education, certifications, and selected projects.",
+      "Jelajahi pengalaman, keahlian, pendidikan, sertifikasi, dan proyek pilihan Oryanda Saputra.",
   },
   robots: {
     index: true,
@@ -55,7 +55,7 @@ type RootLayoutProps = Readonly<{
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="id" suppressHydrationWarning>
       <body
         className={cn(
           inter.variable,

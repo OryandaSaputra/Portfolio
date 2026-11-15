@@ -8,6 +8,7 @@ import { profiles, siteSettings, socialLinks } from "@/server/db/schema";
 export type PublicSiteShellData = {
   siteName: string;
   siteTagline: string | null;
+  email: string | null;
   socialLinks: Array<{
     id: string;
     platform: string;
@@ -31,6 +32,7 @@ export async function getPublicSiteShellData(): Promise<PublicSiteShellData> {
         id: profiles.id,
         fullName: profiles.fullName,
         professionalTitle: profiles.professionalTitle,
+        email: profiles.email,
       })
       .from(profiles)
       .limit(1),
@@ -42,22 +44,24 @@ export async function getPublicSiteShellData(): Promise<PublicSiteShellData> {
 
   const links = profile
     ? await db
-        .select({
-          id: socialLinks.id,
-          platform: socialLinks.platform,
-          label: socialLinks.label,
-          url: socialLinks.url,
-          displayOrder: socialLinks.displayOrder,
-        })
-        .from(socialLinks)
-        .where(and(eq(socialLinks.profileId, profile.id), eq(socialLinks.isVisible, true)))
-        .orderBy(asc(socialLinks.displayOrder), asc(socialLinks.label))
+      .select({
+        id: socialLinks.id,
+        platform: socialLinks.platform,
+        label: socialLinks.label,
+        url: socialLinks.url,
+        displayOrder: socialLinks.displayOrder,
+      })
+      .from(socialLinks)
+      .where(and(eq(socialLinks.profileId, profile.id), eq(socialLinks.isVisible, true)))
+      .orderBy(asc(socialLinks.displayOrder), asc(socialLinks.label))
     : [];
 
   return {
     siteName: settings?.siteName ?? profile?.fullName ?? "Portfolio",
 
     siteTagline: settings?.siteTagline ?? profile?.professionalTitle ?? null,
+
+    email: profile?.email ?? null,
 
     socialLinks: links.map((link) => ({
       id: link.id,
@@ -81,9 +85,9 @@ export async function getPublicSiteSeoSettings() {
 
   return {
     siteName: settings?.siteName ?? "Oryanda Saputra",
-    title: settings?.defaultSeoTitle ?? "Oryanda Saputra | Professional Portfolio",
+    title: settings?.defaultSeoTitle ?? "Oryanda Saputra | Portofolio Profesional",
     description:
       settings?.defaultSeoDescription ??
-      "Explore Oryanda Saputra’s experience, skills, education, certifications, and selected projects.",
+      "Jelajahi pengalaman, keahlian, pendidikan, sertifikasi, dan proyek pilihan Oryanda Saputra.",
   };
 }

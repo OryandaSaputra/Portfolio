@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
 import { Fragment, type ReactNode } from "react";
 
 import { AboutSection } from "@/components/public/about-section";
@@ -34,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description: seo.description,
       siteName: seo.siteName,
       type: "website",
-      locale: "en_US",
+      locale: "id_ID",
       url: "/",
     },
     twitter: {
@@ -46,30 +45,28 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PublicHomePage() {
-  const [data, cookieStore] = await Promise.all([getPublicHomePageData(), cookies()]);
-  const savedLanguage = cookieStore.get("oryanda-portfolio-language")?.value;
-  const initialLanguage = savedLanguage === "id" || savedLanguage === "en" ? savedLanguage : "en";
+  const data = await getPublicHomePageData();
   const profile = data.profile;
   const landing = data.settings.landingContent;
 
   if (!profile) {
     return (
-      <PublicI18nProvider initialLanguage={initialLanguage}>
-      <div className="site-shell min-h-screen">
-        <PublicHeader
-          siteName={data.settings.siteName}
-          items={[{ label: "Beranda", href: "#home" }]}
-          showContactCta={false}
-        />
-        <main id="main-content">
-          <ProfileSetupNotice />
-        </main>
-        <PublicFooter
-          siteName={data.settings.siteName}
-          siteTagline={data.settings.siteTagline}
-          socialLinks={[]}
-        />
-      </div>
+      <PublicI18nProvider>
+        <div className="site-shell min-h-screen">
+          <PublicHeader
+            siteName={data.settings.siteName}
+            items={[{ label: "Beranda", href: "#home" }]}
+            showContactCta={false}
+          />
+          <main id="main-content">
+            <ProfileSetupNotice />
+          </main>
+          <PublicFooter
+            siteName={data.settings.siteName}
+            siteTagline={data.settings.siteTagline}
+            socialLinks={[]}
+          />
+        </div>
       </PublicI18nProvider>
     );
   }
@@ -183,58 +180,59 @@ export default async function PublicHomePage() {
   };
 
   return (
-    <PublicI18nProvider initialLanguage={initialLanguage}>
-    <div className="site-shell min-h-screen">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
-      />
-      <a
-        href="#main-content"
-        className="portfolio-primary-button fixed top-4 left-4 z-[100] -translate-y-24 rounded-full px-5 py-3 text-sm font-semibold transition-transform focus:translate-y-0 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none"
-      >
-        Skip to main content
-      </a>
-      <PublicHeader
-        siteName={data.settings.siteName}
-        items={navigationItems}
-        showContactCta={landing.contact.visible}
-        contactCtaLabel={landing.contact.buttonLabel}
-      />
-      <main id="main-content">
-        <HeroSection
-          profile={profile}
-          socialLinks={data.socialLinks}
-          content={{
-            ...landing.hero,
-            primaryCtaHref:
-              landing.hero.primaryCtaHref === "#projects" && !hasProjects
-                ? landing.contact.visible
-                  ? "#contact"
-                  : "#home"
-                : landing.hero.primaryCtaHref,
-          }}
+    <PublicI18nProvider>
+      <div className="site-shell min-h-screen">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
         />
-        {orderedSectionKeys.map((key) => {
-          const section = sectionElements[key];
-          if (!section) return null;
+        <a
+          href="#main-content"
+          className="portfolio-primary-button fixed top-4 left-4 z-[100] -translate-y-24 rounded-full px-5 py-3 text-sm font-semibold transition-transform focus:translate-y-0 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none"
+        >
+          Lewati ke konten utama
+        </a>
+        <PublicHeader
+          siteName={data.settings.siteName}
+          items={navigationItems}
+          showContactCta={landing.contact.visible}
+          contactCtaLabel={landing.contact.buttonLabel}
+          contactEmail={profile.email}
+        />
+        <main id="main-content">
+          <HeroSection
+            profile={profile}
+            socialLinks={data.socialLinks}
+            content={{
+              ...landing.hero,
+              primaryCtaHref:
+                landing.hero.primaryCtaHref === "#projects" && !hasProjects
+                  ? landing.contact.visible
+                    ? "#contact"
+                    : "#home"
+                  : landing.hero.primaryCtaHref,
+            }}
+          />
+          {orderedSectionKeys.map((key) => {
+            const section = sectionElements[key];
+            if (!section) return null;
 
-          return (
-            <Fragment key={key}>
-              {key === firstCredentialKey ? (
-                <div id="credentials" className="scroll-mt-24" aria-hidden="true" />
-              ) : null}
-              {section}
-            </Fragment>
-          );
-        })}
-      </main>
-      <PublicFooter
-        siteName={data.settings.siteName}
-        siteTagline={data.settings.siteTagline ?? profile.professionalTitle}
-        socialLinks={data.socialLinks}
-      />
-    </div>
+            return (
+              <Fragment key={key}>
+                {key === firstCredentialKey ? (
+                  <div id="credentials" className="scroll-mt-24" aria-hidden="true" />
+                ) : null}
+                {section}
+              </Fragment>
+            );
+          })}
+        </main>
+        <PublicFooter
+          siteName={data.settings.siteName}
+          siteTagline={data.settings.siteTagline ?? profile.professionalTitle}
+          socialLinks={data.socialLinks}
+        />
+      </div>
     </PublicI18nProvider>
   );
 }
