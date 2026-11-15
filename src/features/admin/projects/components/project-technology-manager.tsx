@@ -51,8 +51,8 @@ export function ProjectTechnologyManager({
   function addTechnology() {
     if (!selectedTechnologyId) {
       notifyWarning(
-        "Teknologi belum dipilih",
-        "Pilih satu teknologi sebelum menambahkannya ke proyek.",
+        "No technology selected",
+        "Select a technology before adding it to the project.",
       );
 
       return;
@@ -62,13 +62,13 @@ export function ProjectTechnologyManager({
       const result = await addProjectTechnologyAction(projectId, selectedTechnologyId);
 
       if (!result.ok) {
-        notifyError("Teknologi gagal ditambahkan", result.message);
+        notifyError("Failed to add technology", result.message);
 
         return;
       }
 
       setSelectedTechnologyId("");
-      notifySuccess("Teknologi berhasil ditambahkan", result.message);
+      notifySuccess("Technology added successfully", result.message);
 
       router.refresh();
     });
@@ -78,7 +78,7 @@ export function ProjectTechnologyManager({
     <div className="space-y-6">
       <div className="grid gap-3 md:grid-cols-[1fr_auto] md:items-end">
         <div className="space-y-2">
-          <Label htmlFor="technologyToAdd">Tambah teknologi</Label>
+          <Label htmlFor="technologyToAdd">Add Technology</Label>
 
           <select
             id="technologyToAdd"
@@ -88,7 +88,7 @@ export function ProjectTechnologyManager({
             className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground shadow-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50"
           >
             <option value="">
-              {available.length > 0 ? "Pilih teknologi" : "Semua teknologi sudah ditambahkan"}
+              {available.length > 0 ? "Select a technology" : "All technologies have already been added"}
             </option>
 
             {available.map((technology) => (
@@ -103,23 +103,23 @@ export function ProjectTechnologyManager({
           type="button"
           disabled={isPending || !selectedTechnologyId}
           onClick={addTechnology}
-          title="Tambahkan teknologi yang dipilih ke proyek ini."
+          title="Add the selected technology to this project."
         >
           {isPending ? (
             <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
           ) : (
             <Plus className="size-4" aria-hidden="true" />
           )}
-          Tambah
+          Add
         </Button>
       </div>
 
       {links.length === 0 ? (
         <div className="rounded-xl border border-dashed border-border p-6 text-center">
-          <p className="text-sm font-medium">Belum ada teknologi yang ditambahkan</p>
+          <p className="text-sm font-medium">No technologies have been added yet</p>
 
           <p className="mt-1 text-xs text-muted-foreground">
-            Tambahkan teknologi untuk menjelaskan perangkat yang digunakan pada proyek ini.
+            Add technologies to describe the tools used in this project.
           </p>
         </div>
       ) : (
@@ -153,19 +153,19 @@ function TechnologyRelationshipRow({ projectId, link }: TechnologyRelationshipRo
         displayOrder,
       );
       if (result.ok) {
-        notifySuccess("Urutan teknologi berhasil disimpan", result.message);
+        notifySuccess("Technology order saved successfully", result.message);
         router.refresh();
       } else {
-        notifyError("Urutan teknologi gagal disimpan", result.message);
+        notifyError("Failed to save technology order", result.message);
       }
     });
   }
 
   async function removeTechnology() {
     const confirmed = await confirmDestructiveAction({
-      title: "Lepaskan teknologi dari proyek?",
-      text: `Teknologi ${link.name} akan dilepaskan dari proyek ini. Data teknologinya tetap tersimpan.`,
-      confirmText: "Ya, lepaskan",
+      title: "Remove this technology from the project?",
+      text: `Technology ${link.name} will be removed from this project. Its record will remain.`,
+      confirmText: "Yes, Remove",
     });
 
     if (!confirmed) return;
@@ -174,10 +174,10 @@ function TechnologyRelationshipRow({ projectId, link }: TechnologyRelationshipRo
       const result = await removeProjectTechnologyAction(projectId, link.technologyId);
 
       if (result.ok) {
-        notifySuccess("Teknologi berhasil dilepaskan", result.message);
+        notifySuccess("Technology removed successfully", result.message);
         router.refresh();
       } else {
-        notifyError("Teknologi gagal dilepaskan", result.message);
+        notifyError("Failed to remove technology", result.message);
       }
     });
   }
@@ -193,7 +193,7 @@ function TechnologyRelationshipRow({ projectId, link }: TechnologyRelationshipRo
       <div className="flex flex-wrap items-end gap-2">
         <div className="space-y-1">
           <Label htmlFor={`technology-order-${link.technologyId}`} className="text-xs">
-            Urutan
+            Order
           </Label>
 
           <Input
@@ -212,14 +212,14 @@ function TechnologyRelationshipRow({ projectId, link }: TechnologyRelationshipRo
           variant="outline"
           disabled={isPending}
           onClick={saveOrder}
-          title="Simpan urutan tampilan teknologi pada proyek ini."
+          title="Save the technology display order for this project."
         >
           {isPending ? (
             <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
           ) : (
             <Save className="size-4" aria-hidden="true" />
           )}
-          Simpan
+          Save
         </Button>
 
         <Button
@@ -228,10 +228,10 @@ function TechnologyRelationshipRow({ projectId, link }: TechnologyRelationshipRo
           variant="destructive"
           disabled={isPending}
           onClick={removeTechnology}
-          title="Lepaskan teknologi ini dari proyek tanpa menghapus data teknologinya."
+          title="Remove this technology from the project without deleting its record."
         >
           <Trash2 className="size-4" aria-hidden="true" />
-          Lepaskan
+          Remove
         </Button>
       </div>
     </div>

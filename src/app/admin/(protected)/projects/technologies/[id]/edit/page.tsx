@@ -27,11 +27,11 @@ export default async function EditTechnologyPage({ params }: EditTechnologyPageP
 
   return (
     <div className="space-y-8">
-      <AdminPageHeader eyebrow="Proyek" title="Ubah teknologi" description={technology.name} />
+      <AdminPageHeader eyebrow="Projects" title="Edit Technology" description={technology.name} />
 
       <Card>
         <CardHeader>
-          <CardTitle>Detail teknologi</CardTitle>
+          <CardTitle>Technology Details</CardTitle>
         </CardHeader>
 
         <CardContent>

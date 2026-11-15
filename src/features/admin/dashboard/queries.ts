@@ -6,8 +6,8 @@ import { cache } from "react";
 import { db } from "@/server/db/client";
 import {
   certifications,
-  contactMessages,
   experiences,
+  organizationExperiences,
   profiles,
   projects,
   skills,
@@ -19,7 +19,7 @@ export type AdminDashboardSummary = {
   totalExperiences: number;
   totalSkills: number;
   totalCertifications: number;
-  unreadMessages: number;
+  totalOrganizations: number;
   profileConfigured: boolean;
 };
 
@@ -38,7 +38,7 @@ export const getAdminDashboardSummary = cache(async (): Promise<AdminDashboardSu
     totalExperiencesResult,
     totalSkillsResult,
     totalCertificationsResult,
-    unreadMessagesResult,
+    totalOrganizationsResult,
     profileResult,
   ] = await Promise.all([
     db
@@ -76,8 +76,7 @@ export const getAdminDashboardSummary = cache(async (): Promise<AdminDashboardSu
       .select({
         value: count(),
       })
-      .from(contactMessages)
-      .where(eq(contactMessages.status, "unread")),
+      .from(organizationExperiences),
 
     db
       .select({
@@ -93,7 +92,7 @@ export const getAdminDashboardSummary = cache(async (): Promise<AdminDashboardSu
     totalExperiences: readCount(totalExperiencesResult),
     totalSkills: readCount(totalSkillsResult),
     totalCertifications: readCount(totalCertificationsResult),
-    unreadMessages: readCount(unreadMessagesResult),
+    totalOrganizations: readCount(totalOrganizationsResult),
     profileConfigured: profileResult.length > 0,
   };
 });

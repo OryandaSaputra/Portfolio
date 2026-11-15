@@ -9,7 +9,7 @@ import { LoginForm } from "@/features/auth/components/login-form";
 import { getCurrentAdmin } from "@/server/auth/session";
 
 export const metadata: Metadata = {
-  title: "Masuk Administrasi",
+  title: "Admin Sign In",
   robots: { index: false, follow: false },
 };
 
@@ -32,7 +32,7 @@ export default async function AdminLoginPage() {
           className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
-          Kembali ke portofolio
+          Back to portfolio
         </Link>
 
         <Card className="surface-elevated">
@@ -41,10 +41,10 @@ export default async function AdminLoginPage() {
               <ShieldCheck className="size-5" aria-hidden="true" />
             </div>
 
-            <CardTitle className="text-2xl">Administrasi Pribadi</CardTitle>
+            <CardTitle className="text-2xl">Private Admin Portal</CardTitle>
 
             <CardDescription>
-              Masuk menggunakan akun admin pribadi untuk mengelola portofolio.
+              Sign in with your private administrator account to manage your portfolio.
             </CardDescription>
           </CardHeader>
 
@@ -54,7 +54,7 @@ export default async function AdminLoginPage() {
         </Card>
 
         <p className="mt-6 text-center text-xs leading-5 text-muted-foreground">
-          Area ini hanya dapat diakses oleh pemilik portofolio.
+          This area is restricted to the portfolio owner.
         </p>
       </div>
     </main>

@@ -38,18 +38,18 @@ export async function generateMetadata({ params }: ProjectCaseStudyPageProps): P
 
   if (!project) {
     return {
-      title: "Proyek Tidak Ditemukan",
+      title: "Project Not Found",
       robots: { index: false, follow: false },
     };
   }
 
   return {
-    title: `${project.name} | Studi Proyek`,
+    title: `${project.name} | Project Case Study`,
     description: project.shortDescription,
     alternates: { canonical: `/projects/${slug}` },
     openGraph: {
       type: "article",
-      locale: "id_ID",
+      locale: "en_US",
       title: `${project.name} | Oryanda Saputra`,
       description: project.shortDescription,
       url: `/projects/${slug}`,
@@ -65,7 +65,10 @@ export default async function ProjectCaseStudyPage({ params }: ProjectCaseStudyP
     getPublicSiteShellData(),
     cookies(),
   ]);
-  const initialLanguage = cookieStore.get("oryanda-portfolio-language")?.value === "en" ? "en" : "id";
+  const savedLanguage = cookieStore.get("oryanda-portfolio-language")?.value;
+  const initialLanguage = savedLanguage === "id" || savedLanguage === "en"
+    ? savedLanguage
+    : "en";
 
   if (!project) {
     notFound();

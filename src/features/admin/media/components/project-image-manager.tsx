@@ -66,21 +66,21 @@ export function ProjectImageManager({ projectId, images }: ProjectImageManagerPr
     const file = fileInputRef.current?.files?.[0];
 
     if (!file) {
-      notifyWarning("Gambar belum dipilih", "Pilih gambar sebelum memulai pengunggahan.");
+      notifyWarning("No image selected", "Select an image before starting the upload.");
 
       return;
     }
 
     if (!rules.allowedContentTypes.some((type) => type === file.type)) {
-      notifyWarning("Format gambar tidak didukung", "Pilih gambar dengan format yang diizinkan.");
+      notifyWarning("Unsupported image format", "Choose an image in an allowed format.");
 
       return;
     }
 
     if (file.size > rules.maximumSizeInBytes) {
       notifyWarning(
-        "Ukuran gambar terlalu besar",
-        `Ukuran maksimum yang diizinkan adalah ${formatFileSize(rules.maximumSizeInBytes)}.`,
+        "Image is too large",
+        `The maximum allowed size is ${formatFileSize(rules.maximumSizeInBytes)}.`,
       );
 
       return;
@@ -88,8 +88,8 @@ export function ProjectImageManager({ projectId, images }: ProjectImageManagerPr
 
     if (altText.trim().length < 3) {
       notifyWarning(
-        "Teks alternatif belum lengkap",
-        "Tuliskan deskripsi gambar minimal tiga karakter agar dapat diakses pembaca layar.",
+        "Alternative text is incomplete",
+        "Enter an image description of at least three characters for screen reader accessibility.",
       );
 
       return;
@@ -133,7 +133,7 @@ export function ProjectImageManager({ projectId, images }: ProjectImageManagerPr
         });
 
         if (!result.ok) {
-          notifyError("Gambar proyek gagal diunggah", result.message);
+          notifyError("Project image upload failed", result.message);
 
           return;
         }
@@ -147,14 +147,14 @@ export function ProjectImageManager({ projectId, images }: ProjectImageManagerPr
         setCaption("");
         setDisplayOrder(images.length + 1);
         setProgress(0);
-        notifySuccess("Gambar proyek berhasil diunggah", result.message);
+        notifySuccess("Project image uploaded successfully", result.message);
 
         router.refresh();
       } catch (error) {
-        console.error("Pengunggahan gambar proyek gagal.", error);
+        console.error("Project image upload failed.", error);
         notifyError(
-          "Gambar proyek gagal diunggah",
-          "Periksa konfigurasi penyimpanan media lalu coba kembali.",
+          "Project image upload failed",
+          "Check the media storage configuration and try again.",
         );
       }
     });
@@ -168,18 +168,18 @@ export function ProjectImageManager({ projectId, images }: ProjectImageManagerPr
       >
         <div>
           <h2 id="project-image-upload-heading" className="font-display font-semibold">
-            Unggah gambar proyek
+            Upload Project Images
           </h2>
 
           <p className="mt-1 text-sm text-muted-foreground">
-            Unggah satu gambar sampul atau beberapa tangkapan layar. Jika sampul baru dipilih,
-            sampul sebelumnya otomatis diubah menjadi tangkapan layar.
+            Upload one cover image or multiple screenshots. When a new cover is selected,
+            the previous cover is automatically converted into a screenshot.
           </p>
         </div>
 
         <div className="grid gap-5 md:grid-cols-2">
           <div className="space-y-2 md:col-span-2">
-            <Label htmlFor="projectImageFile">Gambar</Label>
+            <Label htmlFor="projectImageFile">Image</Label>
 
             <input
               ref={fileInputRef}
@@ -191,12 +191,12 @@ export function ProjectImageManager({ projectId, images }: ProjectImageManagerPr
             />
 
             <p className="text-xs text-muted-foreground">
-              Ukuran maksimal: {formatFileSize(rules.maximumSizeInBytes)}
+              Maximum size: {formatFileSize(rules.maximumSizeInBytes)}
             </p>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="projectImageType">Jenis gambar</Label>
+            <Label htmlFor="projectImageType">Image Type</Label>
 
             <select
               id="projectImageType"
@@ -206,14 +206,14 @@ export function ProjectImageManager({ projectId, images }: ProjectImageManagerPr
             >
               {PROJECT_IMAGE_TYPES.map((type) => (
                 <option key={type} value={type}>
-                  {type === "cover" ? "Sampul" : "Tangkapan layar"}
+                  {type === "cover" ? "Cover" : "Screenshot"}
                 </option>
               ))}
             </select>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="projectImageOrder">Urutan tampilan</Label>
+            <Label htmlFor="projectImageOrder">Display Order</Label>
 
             <Input
               id="projectImageOrder"
@@ -225,18 +225,18 @@ export function ProjectImageManager({ projectId, images }: ProjectImageManagerPr
           </div>
 
           <div className="space-y-2 md:col-span-2">
-            <Label htmlFor="projectImageAlt">Teks alternatif gambar</Label>
+            <Label htmlFor="projectImageAlt">Image Alt Text</Label>
 
             <Input
               id="projectImageAlt"
               value={altText}
               onChange={(event) => setAltText(event.target.value)}
-              placeholder="Jelaskan hal yang terlihat pada gambar atau tangkapan layar."
+              placeholder="Describe what is visible in the image or screenshot."
             />
           </div>
 
           <div className="space-y-2 md:col-span-2">
-            <Label htmlFor="projectImageCaption">Keterangan gambar</Label>
+            <Label htmlFor="projectImageCaption">Image Caption</Label>
 
             <Textarea
               id="projectImageCaption"
@@ -252,7 +252,7 @@ export function ProjectImageManager({ projectId, images }: ProjectImageManagerPr
             <progress className="h-2 w-full" value={progress} max={100} />
 
             <p className="text-xs text-muted-foreground">
-              Sedang mengunggah: {Math.round(progress)}%
+              Uploading: {Math.round(progress)}%
             </p>
           </div>
         ) : null}
@@ -261,7 +261,7 @@ export function ProjectImageManager({ projectId, images }: ProjectImageManagerPr
           type="button"
           disabled={isPending}
           onClick={uploadImage}
-          title="Unggah gambar ke galeri proyek ini."
+          title="Upload an image to this project gallery."
         >
           {isPending ? (
             <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
@@ -269,24 +269,24 @@ export function ProjectImageManager({ projectId, images }: ProjectImageManagerPr
             <ImagePlus className="size-4" aria-hidden="true" />
           )}
 
-          {isPending ? "Sedang mengunggah..." : "Unggah gambar"}
+          {isPending ? "Uploading..." : "Upload Image"}
         </Button>
       </section>
 
       <section aria-labelledby="project-gallery-heading" className="space-y-4">
         <div>
           <h2 id="project-gallery-heading" className="font-display text-lg font-semibold">
-            Galeri proyek
+            Project Gallery
           </h2>
 
           <p className="mt-1 text-sm text-muted-foreground">
-            Ubah keterangan, tetapkan gambar sampul, atur urutan, atau hapus gambar.
+            Edit captions, set the cover image, change the order, or delete images.
           </p>
         </div>
 
         {images.length === 0 ? (
           <div className="rounded-xl border border-dashed border-border p-8 text-center">
-            <p className="text-sm font-medium">Belum ada gambar proyek</p>
+            <p className="text-sm font-medium">No project images yet</p>
           </div>
         ) : (
           <div className="grid gap-5 xl:grid-cols-2">
@@ -326,19 +326,19 @@ function ProjectImageCard({ image }: ProjectImageCardProps) {
         displayOrder,
       });
       if (result.ok) {
-        notifySuccess("Informasi gambar berhasil disimpan", result.message);
+        notifySuccess("Image details saved successfully", result.message);
         router.refresh();
       } else {
-        notifyError("Informasi gambar gagal disimpan", result.message);
+        notifyError("Failed to save image details", result.message);
       }
     });
   }
 
   async function remove() {
     const confirmed = await confirmDestructiveAction({
-      title: "Hapus gambar proyek?",
-      text: `Gambar “${image.altText}” akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.`,
-      confirmText: "Ya, hapus gambar",
+      title: "Delete this project image?",
+      text: `The image “${image.altText}” will be permanently deleted. This action cannot be undone.`,
+      confirmText: "Yes, delete image",
     });
 
     if (!confirmed) return;
@@ -346,10 +346,10 @@ function ProjectImageCard({ image }: ProjectImageCardProps) {
     startTransition(async () => {
       const result = await deleteProjectImageAction(image.id);
       if (result.ok) {
-        notifySuccess("Gambar proyek berhasil dihapus", result.message);
+        notifySuccess("Project image deleted successfully", result.message);
         router.refresh();
       } else {
-        notifyError("Gambar proyek gagal dihapus", result.message);
+        notifyError("Failed to delete project image", result.message);
       }
     });
   }
@@ -369,7 +369,7 @@ function ProjectImageCard({ image }: ProjectImageCardProps) {
       <div className="space-y-4 p-5">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant={image.imageType === "cover" ? "success" : "secondary"}>
-            {image.imageType === "cover" ? "Sampul" : "Tangkapan layar"}
+            {image.imageType === "cover" ? "Cover" : "Screenshot"}
           </Badge>
 
           <span className="text-xs text-muted-foreground">{formatFileSize(image.sizeBytes)}</span>
@@ -379,7 +379,7 @@ function ProjectImageCard({ image }: ProjectImageCardProps) {
 
         <div className="grid gap-4 md:grid-cols-2">
           <div className="space-y-2">
-            <Label htmlFor={`type-${image.id}`}>Jenis gambar</Label>
+            <Label htmlFor={`type-${image.id}`}>Image Type</Label>
 
             <select
               id={`type-${image.id}`}
@@ -387,13 +387,13 @@ function ProjectImageCard({ image }: ProjectImageCardProps) {
               onChange={(event) => setImageType(event.target.value as ProjectImageType)}
               className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
             >
-              <option value="cover">Sampul</option>
-              <option value="screenshot">Tangkapan layar</option>
+              <option value="cover">Cover</option>
+              <option value="screenshot">Screenshot</option>
             </select>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor={`order-${image.id}`}>Urutan tampilan</Label>
+            <Label htmlFor={`order-${image.id}`}>Display Order</Label>
 
             <Input
               id={`order-${image.id}`}
@@ -405,7 +405,7 @@ function ProjectImageCard({ image }: ProjectImageCardProps) {
           </div>
 
           <div className="space-y-2 md:col-span-2">
-            <Label htmlFor={`alt-${image.id}`}>Teks alternatif gambar</Label>
+            <Label htmlFor={`alt-${image.id}`}>Image Alt Text</Label>
 
             <Input
               id={`alt-${image.id}`}
@@ -415,7 +415,7 @@ function ProjectImageCard({ image }: ProjectImageCardProps) {
           </div>
 
           <div className="space-y-2 md:col-span-2">
-            <Label htmlFor={`caption-${image.id}`}>Keterangan gambar</Label>
+            <Label htmlFor={`caption-${image.id}`}>Image Caption</Label>
 
             <Textarea
               id={`caption-${image.id}`}
@@ -432,14 +432,14 @@ function ProjectImageCard({ image }: ProjectImageCardProps) {
             size="sm"
             disabled={isPending}
             onClick={save}
-            title="Simpan jenis, teks alternatif, keterangan, dan urutan gambar."
+            title="Save the image type, alt text, caption, and display order."
           >
             {isPending ? (
               <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
             ) : (
               <Save className="size-4" aria-hidden="true" />
             )}
-            Simpan
+            Save
           </Button>
 
           <Button
@@ -448,10 +448,10 @@ function ProjectImageCard({ image }: ProjectImageCardProps) {
             variant="destructive"
             disabled={isPending}
             onClick={remove}
-            title="Hapus gambar ini dari galeri proyek setelah konfirmasi."
+            title="Remove this image from the project gallery after confirmation."
           >
             <Trash2 className="size-4" aria-hidden="true" />
-            Hapus
+            Delete
           </Button>
         </div>
       </div>

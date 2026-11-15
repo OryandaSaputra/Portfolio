@@ -46,15 +46,15 @@ export function TechnologyForm({ mode, technologyId, defaultValues }: Technology
             ? await updateTechnologyAction(technologyId, values)
             : {
                 ok: false as const,
-                message: "Identitas teknologi tidak ditemukan.",
+                message: "Technology ID was not found.",
               };
 
       if (!result.ok) {
-        notifyError("Gagal menyimpan teknologi", result.message);
+        notifyError("Failed to save technology", result.message);
         return;
       }
 
-      notifySuccess("Teknologi berhasil disimpan", result.message);
+      notifySuccess("Technology saved successfully", result.message);
 
       router.push("/admin/projects/technologies");
 
@@ -62,8 +62,8 @@ export function TechnologyForm({ mode, technologyId, defaultValues }: Technology
     },
     () => {
       notifyWarning(
-        "Periksa kembali formulir",
-        "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
+        "Review the form",
+        "Complete or correct the highlighted fields before saving your changes.",
       );
     },
   );
@@ -71,12 +71,12 @@ export function TechnologyForm({ mode, technologyId, defaultValues }: Technology
   return (
     <form onSubmit={onSubmit} className="space-y-6" noValidate>
       <div className="space-y-2">
-        <Label htmlFor="name">Nama teknologi</Label>
+        <Label htmlFor="name">Technology Name</Label>
 
         <Input id="name" placeholder="Next.js" {...register("name")} />
 
         <p className="text-xs leading-5 text-muted-foreground">
-          Alamat singkat dibuat secara otomatis berdasarkan nama teknologi.
+          The slug is generated automatically from the technology name.
         </p>
 
         {errors.name?.message ? (
@@ -90,7 +90,7 @@ export function TechnologyForm({ mode, technologyId, defaultValues }: Technology
         <Button asChild variant="outline">
           <Link href="/admin/projects/technologies">
             <ArrowLeft className="size-4" aria-hidden="true" />
-            Batal
+            Cancel
           </Link>
         </Button>
 
@@ -101,7 +101,7 @@ export function TechnologyForm({ mode, technologyId, defaultValues }: Technology
             <Save className="size-4" aria-hidden="true" />
           )}
 
-          {isSubmitting ? "Menyimpan..." : "Simpan teknologi"}
+          {isSubmitting ? "Saving..." : "Save Technology"}
         </Button>
       </div>
     </form>

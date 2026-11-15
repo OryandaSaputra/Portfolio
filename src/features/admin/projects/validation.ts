@@ -34,25 +34,25 @@ function isHttpUrl(value: string): boolean {
 
 const optionalDateSchema = z
   .string()
-  .refine((value) => value === "" || isValidIsoDate(value), "Masukkan tanggal yang valid.");
+  .refine((value) => value === "" || isValidIsoDate(value), "Enter a valid date.");
 
 const optionalUrlSchema = z
   .string()
   .trim()
-  .max(2048, "Tautan terlalu panjang.")
+  .max(2048, "URL is too long.")
   .refine((value) => value === "" || isHttpUrl(value), "Enter a valid HTTP or HTTPS URL.");
 
 const optionalShortText = (maximum: number) =>
   z.string().trim().max(maximum, `Maximum ${maximum} characters.`);
 
-const optionalLongText = z.string().trim().max(20000, "Konten terlalu panjang.");
+const optionalLongText = z.string().trim().max(20000, "Content is too long.");
 
 export const technologyFormSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(1, "Nama teknologi wajib diisi.")
-    .max(120, "Nama teknologi terlalu panjang."),
+    .min(1, "Technology name is required.")
+    .max(120, "Technology name is too long."),
 });
 
 export const projectFormSchema = z
@@ -60,10 +60,10 @@ export const projectFormSchema = z
     name: z
       .string()
       .trim()
-      .min(2, "Nama proyek wajib diisi.")
-      .max(200, "Nama proyek terlalu panjang."),
+      .min(2, "Project name is required.")
+      .max(200, "Project name is too long."),
 
-    slug: z.string().trim().max(160, "Alamat singkat terlalu panjang."),
+    slug: z.string().trim().max(160, "Slug is too long."),
 
     projectType: optionalShortText(120),
 
@@ -72,8 +72,8 @@ export const projectFormSchema = z
     shortDescription: z
       .string()
       .trim()
-      .min(20, "Deskripsi singkat minimal terdiri dari 20 karakter.")
-      .max(500, "Deskripsi singkat terlalu panjang."),
+      .min(20, "The short description must contain at least 20 characters.")
+      .max(500, "The short description is too long."),
 
     fullDescription: optionalLongText,
 
@@ -85,7 +85,7 @@ export const projectFormSchema = z
 
     role: optionalLongText,
 
-    keyFeaturesText: z.string().trim().max(8000, "Daftar fitur utama terlalu panjang."),
+    keyFeaturesText: z.string().trim().max(8000, "The key features list is too long."),
 
     challenges: optionalLongText,
 
@@ -109,16 +109,16 @@ export const projectFormSchema = z
 
     displayOrder: z
       .number()
-      .int("Urutan tampilan harus berupa bilangan bulat.")
-      .min(0, "Urutan tampilan tidak boleh negatif.")
-      .max(10000, "Urutan tampilan terlalu besar."),
+      .int("Display order must be an integer.")
+      .min(0, "Display order cannot be negative.")
+      .max(10000, "Display order is too large."),
   })
   .superRefine((values, context) => {
     if (values.startDate && values.endDate && values.endDate < values.startDate) {
       context.addIssue({
         code: "custom",
         path: ["endDate"],
-        message: "Tanggal selesai tidak boleh lebih awal daripada tanggal mulai.",
+        message: "The end date cannot be earlier than the start date.",
       });
     }
   });
@@ -126,9 +126,9 @@ export const projectFormSchema = z
 export const projectTechnologyOrderSchema = z.object({
   displayOrder: z
     .number()
-    .int("Urutan tampilan harus berupa bilangan bulat.")
-    .min(0, "Urutan tampilan tidak boleh negatif.")
-    .max(10000, "Urutan tampilan terlalu besar."),
+    .int("Display order must be an integer.")
+    .min(0, "Display order cannot be negative.")
+    .max(10000, "Display order is too large."),
 });
 
 export type TechnologyFormValues = z.infer<typeof technologyFormSchema>;

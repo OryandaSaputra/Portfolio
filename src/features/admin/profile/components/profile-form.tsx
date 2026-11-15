@@ -26,16 +26,16 @@ export function ProfileForm({ defaultValues }: ProfileFormProps) {
       const result = await saveProfileAction(values);
 
       if (!result.ok) {
-        notifyError("Gagal menyimpan profil", result.message);
+        notifyError("Failed to save profile", result.message);
         return;
       }
 
-      notifySuccess("Profil berhasil disimpan", result.message);
+      notifySuccess("Profile saved successfully", result.message);
     },
     () => {
       notifyWarning(
-        "Periksa kembali formulir",
-        "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
+        "Review the form",
+        "Complete or correct the highlighted fields before saving your changes.",
       );
     },
   );
@@ -43,31 +43,31 @@ export function ProfileForm({ defaultValues }: ProfileFormProps) {
   return (
     <form onSubmit={onSubmit} className="space-y-8" noValidate>
       <div className="grid gap-5 md:grid-cols-2">
-        <Field label="Nama lengkap" htmlFor="fullName" error={errors.fullName?.message}>
+        <Field label="Full Name" htmlFor="fullName" error={errors.fullName?.message}>
           <Input id="fullName" autoComplete="name" {...register("fullName")} />
         </Field>
         <Field
-          label="Jabatan profesional"
+          label="Professional Title"
           htmlFor="professionalTitle"
           error={errors.professionalTitle?.message}
         >
           <Input id="professionalTitle" {...register("professionalTitle")} />
         </Field>
-        <Field label="Lokasi" htmlFor="location" error={errors.location?.message}>
+        <Field label="Location" htmlFor="location" error={errors.location?.message}>
           <Input id="location" {...register("location")} />
         </Field>
-        <Field label="Alamat email" htmlFor="email" error={errors.email?.message}>
+        <Field label="Email Address" htmlFor="email" error={errors.email?.message}>
           <Input id="email" type="email" autoComplete="email" {...register("email")} />
         </Field>
-        <Field label="Nomor telepon" htmlFor="phone" error={errors.phone?.message}>
+        <Field label="Phone Number" htmlFor="phone" error={errors.phone?.message}>
           <Input id="phone" type="tel" {...register("phone")} />
         </Field>
-        <Field label="Fokus karier" htmlFor="careerFocus" error={errors.careerFocus?.message}>
+        <Field label="Career Focus" htmlFor="careerFocus" error={errors.careerFocus?.message}>
           <Input id="careerFocus" {...register("careerFocus")} />
         </Field>
         <div className="md:col-span-2">
           <Field
-            label="Perkenalan singkat"
+            label="Short Introduction"
             htmlFor="shortIntroduction"
             error={errors.shortIntroduction?.message}
           >
@@ -76,20 +76,20 @@ export function ProfileForm({ defaultValues }: ProfileFormProps) {
         </div>
         <div className="md:col-span-2">
           <Field
-            label="Tentang"
+            label="About"
             htmlFor="about"
             error={errors.about?.message}
-            hint="Opsional. Kosongkan jika uraian profil yang lebih lengkap belum disiapkan."
+            hint="Optional. Leave blank if a longer profile summary is not available yet."
           >
             <Textarea id="about" rows={8} {...register("about")} />
           </Field>
         </div>
         <div className="md:col-span-2">
           <Field
-            label="Kalimat utama bagian pembuka"
+            label="Hero Tagline"
             htmlFor="heroTagline"
             error={errors.heroTagline?.message}
-            hint="Opsional. Tidak diisi otomatis karena informasi tersebut tidak tercantum secara jelas dalam CV."
+            hint="Optional. This is not filled automatically because the information is not clearly stated in the résumé."
           >
             <Input id="heroTagline" {...register("heroTagline")} />
           </Field>
@@ -104,7 +104,7 @@ export function ProfileForm({ defaultValues }: ProfileFormProps) {
         />
         <span>
           <span className="block text-sm font-medium">
-            Tampilkan nomor telepon pada halaman publik
+            Show phone number on the public website
           </span>
           <span className="mt-1 block text-sm leading-6 text-muted-foreground">
             Disabled by default to avoid publishing personal contact information unintentionally.
@@ -119,7 +119,7 @@ export function ProfileForm({ defaultValues }: ProfileFormProps) {
           ) : (
             <Save className="size-4" aria-hidden="true" />
           )}
-          {isSubmitting ? "Menyimpan..." : "Simpan profil"}
+          {isSubmitting ? "Saving..." : "Save Profile"}
         </Button>
       </div>
     </form>

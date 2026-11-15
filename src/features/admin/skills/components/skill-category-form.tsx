@@ -46,23 +46,23 @@ export function SkillCategoryForm({ mode, categoryId, defaultValues }: SkillCate
             ? await updateSkillCategoryAction(categoryId, values)
             : {
                 ok: false as const,
-                message: "Identitas kategori keahlian tidak ditemukan.",
+                message: "Skill category ID was not found.",
               };
 
       if (!result.ok) {
-        notifyError("Gagal menyimpan kategori", result.message);
+        notifyError("Failed to save category", result.message);
         return;
       }
 
-      notifySuccess("Kategori keahlian berhasil disimpan", result.message);
+      notifySuccess("Skill category saved successfully", result.message);
 
       router.push("/admin/skills");
       router.refresh();
     },
     () => {
       notifyWarning(
-        "Periksa kembali formulir",
-        "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
+        "Review the form",
+        "Complete or correct the highlighted fields before saving your changes.",
       );
     },
   );
@@ -71,9 +71,9 @@ export function SkillCategoryForm({ mode, categoryId, defaultValues }: SkillCate
     <form onSubmit={onSubmit} className="space-y-6" noValidate>
       <div className="grid gap-5 md:grid-cols-2">
         <div className="space-y-2 md:col-span-2">
-          <Label htmlFor="name">Nama kategori</Label>
+          <Label htmlFor="name">Category Name</Label>
 
-          <Input id="name" placeholder="Kerangka Kerja & Pustaka" {...register("name")} />
+          <Input id="name" placeholder="Frameworks & Libraries" {...register("name")} />
 
           {errors.name?.message ? (
             <p className="text-sm text-destructive" role="alert">
@@ -83,7 +83,7 @@ export function SkillCategoryForm({ mode, categoryId, defaultValues }: SkillCate
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="displayOrder">Urutan tampilan</Label>
+          <Label htmlFor="displayOrder">Display Order</Label>
 
           <Input
             id="displayOrder"
@@ -104,7 +104,7 @@ export function SkillCategoryForm({ mode, categoryId, defaultValues }: SkillCate
         <label className="flex items-center gap-3 rounded-xl border border-border px-4 py-3 md:self-end">
           <input type="checkbox" className="size-4 accent-primary" {...register("isVisible")} />
 
-          <span className="text-sm font-medium">Tampilkan pada halaman publik</span>
+          <span className="text-sm font-medium">Show on Public Website</span>
         </label>
       </div>
 
@@ -112,7 +112,7 @@ export function SkillCategoryForm({ mode, categoryId, defaultValues }: SkillCate
         <Button asChild variant="outline">
           <Link href="/admin/skills">
             <ArrowLeft className="size-4" aria-hidden="true" />
-            Batal
+            Cancel
           </Link>
         </Button>
 
@@ -123,7 +123,7 @@ export function SkillCategoryForm({ mode, categoryId, defaultValues }: SkillCate
             <Save className="size-4" aria-hidden="true" />
           )}
 
-          {isSubmitting ? "Menyimpan..." : "Simpan kategori"}
+          {isSubmitting ? "Saving..." : "Save Category"}
         </Button>
       </div>
     </form>

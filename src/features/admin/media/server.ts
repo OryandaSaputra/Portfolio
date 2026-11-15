@@ -67,7 +67,7 @@ async function readBlobPrefix(url: string): Promise<Uint8Array> {
   });
 
   if (!result || result.statusCode !== 200 || !result.stream) {
-    throw new Error("Berkas yang diunggah tidak dapat dibaca.");
+    throw new Error("The uploaded file could not be read.");
   }
 
   const reader = result.stream.getReader();
@@ -102,17 +102,17 @@ export async function verifyUploadedBlob(
   intent: MediaUploadIntent,
 ): Promise<VerifiedUploadedBlob> {
   if (!isPublicBlobUrl(upload.url)) {
-    throw new Error("Berkas tidak berasal dari penyimpanan Vercel Blob publik.");
+    throw new Error("The file is not stored in the public Vercel Blob store.");
   }
 
   const metadata = await head(upload.url);
 
   if (metadata.url !== upload.url) {
-    throw new Error("Tautan Blob yang diunggah tidak sesuai format resmi.");
+    throw new Error("The uploaded Blob URL does not match the expected format.");
   }
 
   if (metadata.pathname !== upload.pathname) {
-    throw new Error("Lokasi berkas Blob yang diunggah tidak valid.");
+    throw new Error("The uploaded Blob file path is invalid.");
   }
 
   const targetId = "targetId" in intent ? intent.targetId : undefined;
@@ -120,7 +120,7 @@ export async function verifyUploadedBlob(
   const expectedPrefix = getUploadPathPrefix(intent.kind, targetId);
 
   if (!metadata.pathname.startsWith(expectedPrefix)) {
-    throw new Error("Lokasi berkas Blob tidak sesuai dengan tujuan unggah.");
+    throw new Error("The Blob file path does not match the upload destination.");
   }
 
   const rules = getMediaUploadRules(intent.kind);
@@ -130,17 +130,17 @@ export async function verifyUploadedBlob(
   );
 
   if (!allowed) {
-    throw new Error("Jenis berkas yang diunggah tidak diizinkan.");
+    throw new Error("The uploaded file type is not allowed.");
   }
 
   if (metadata.size > rules.maximumSizeInBytes) {
-    throw new Error("Ukuran berkas yang diunggah melebihi batas.");
+    throw new Error("The uploaded file exceeds the size limit.");
   }
 
   const prefixBytes = await readBlobPrefix(metadata.url);
 
   if (!hasValidMagicBytes(metadata.contentType, prefixBytes)) {
-    throw new Error("Isi berkas tidak sesuai dengan jenis berkas yang dinyatakan.");
+    throw new Error("The file contents do not match the declared file type.");
   }
 
   return {

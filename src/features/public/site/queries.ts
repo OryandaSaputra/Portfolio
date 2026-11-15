@@ -55,7 +55,7 @@ export async function getPublicSiteShellData(): Promise<PublicSiteShellData> {
     : [];
 
   return {
-    siteName: settings?.siteName ?? profile?.fullName ?? "Portofolio",
+    siteName: settings?.siteName ?? profile?.fullName ?? "Portfolio",
 
     siteTagline: settings?.siteTagline ?? profile?.professionalTitle ?? null,
 
@@ -81,9 +81,9 @@ export async function getPublicSiteSeoSettings() {
 
   return {
     siteName: settings?.siteName ?? "Oryanda Saputra",
-    title: settings?.defaultSeoTitle ?? "Oryanda Saputra | Portofolio Profesional",
+    title: settings?.defaultSeoTitle ?? "Oryanda Saputra | Professional Portfolio",
     description:
       settings?.defaultSeoDescription ??
-      "Portofolio profesional Oryanda Saputra. Jelajahi pengalaman, keahlian, pendidikan, sertifikasi, dan proyek yang pernah dikerjakan.",
+      "Explore Oryanda Saputra’s experience, skills, education, certifications, and selected projects.",
   };
 }

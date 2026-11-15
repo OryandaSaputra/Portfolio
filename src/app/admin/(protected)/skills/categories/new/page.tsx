@@ -6,14 +6,14 @@ export default function NewSkillCategoryPage() {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Keahlian"
-        title="Tambah kategori keahlian"
-        description="Buat kategori untuk mengelompokkan keahlian teknis."
+        eyebrow="Skills"
+        title="Add Skill Category"
+        description="Create a category to organize technical skills."
       />
 
       <Card>
         <CardHeader>
-          <CardTitle>Detail kategori</CardTitle>
+          <CardTitle>Category Details</CardTitle>
         </CardHeader>
 
         <CardContent>

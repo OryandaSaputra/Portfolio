@@ -6,13 +6,13 @@ export default function NewEducationPage() {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Pendidikan"
-        title="Tambah pendidikan"
-        description="Tambahkan riwayat pendidikan formal."
+        eyebrow="Education"
+        title="Add Education"
+        description="Add a formal education record."
       />
       <Card>
         <CardHeader>
-          <CardTitle>Detail pendidikan</CardTitle>
+          <CardTitle>Education Details</CardTitle>
         </CardHeader>
         <CardContent>
           <EducationForm

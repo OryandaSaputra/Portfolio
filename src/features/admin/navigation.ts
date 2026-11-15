@@ -29,10 +29,10 @@ export type AdminNavigationGroup = {
 
 export const ADMIN_NAVIGATION_GROUPS: AdminNavigationGroup[] = [
   {
-    label: "Ringkasan",
+    label: "Overview",
     items: [
       {
-        label: "Dasbor",
+        label: "Dashboard",
         href: "/admin/dashboard",
         icon: LayoutDashboard,
         available: true,
@@ -40,52 +40,52 @@ export const ADMIN_NAVIGATION_GROUPS: AdminNavigationGroup[] = [
     ],
   },
   {
-    label: "Konten Portofolio",
+    label: "Portfolio Content",
     items: [
       {
-        label: "Profil",
+        label: "Profile",
         href: "/admin/profile",
         icon: UserRound,
         available: true,
       },
       {
-        label: "Konten Landing Page",
+        label: "Landing Page Content",
         href: "/admin/landing-page",
         icon: PanelsTopLeft,
         available: true,
       },
       {
-        label: "Pengalaman",
+        label: "Experience",
         href: "/admin/experience",
         icon: BriefcaseBusiness,
         available: true,
       },
       {
-        label: "Organisasi",
+        label: "Organizations",
         href: "/admin/organizations",
         icon: UsersRound,
         available: true,
       },
       {
-        label: "Pendidikan",
+        label: "Education",
         href: "/admin/education",
         icon: GraduationCap,
         available: true,
       },
       {
-        label: "Keahlian",
+        label: "Skills",
         href: "/admin/skills",
         icon: Sparkles,
         available: true,
       },
       {
-        label: "Proyek",
+        label: "Projects",
         href: "/admin/projects",
         icon: FolderKanban,
         available: true,
       },
       {
-        label: "Sertifikasi",
+        label: "Certifications",
         href: "/admin/certifications",
         icon: Award,
         available: true,
@@ -93,19 +93,19 @@ export const ADMIN_NAVIGATION_GROUPS: AdminNavigationGroup[] = [
     ],
   },
   {
-    label: "Komunikasi",
+    label: "Communication",
     items: [
       {
-        label: "Pesan",
+        label: "Messages",
         href: "/admin/messages",
         icon: Mail,
         available: false,
-        availabilityLabel: "Tahap 12",
+        availabilityLabel: "Stage 12",
       },
     ],
   },
   {
-    label: "Sistem",
+    label: "System",
     items: [
       {
         label: "Media",
@@ -114,7 +114,7 @@ export const ADMIN_NAVIGATION_GROUPS: AdminNavigationGroup[] = [
         available: true,
       },
       {
-        label: "Pengaturan",
+        label: "Settings",
         href: "/admin/settings",
         icon: Settings,
         available: true,
@@ -126,43 +126,43 @@ export const ADMIN_NAVIGATION_GROUPS: AdminNavigationGroup[] = [
 const ADMIN_PAGE_TITLES = [
   {
     prefix: "/admin/dashboard",
-    title: "Dasbor",
+    title: "Dashboard",
   },
   {
     prefix: "/admin/profile",
-    title: "Profil",
+    title: "Profile",
   },
   {
     prefix: "/admin/landing-page",
-    title: "Konten Landing Page",
+    title: "Landing Page Content",
   },
   {
     prefix: "/admin/experience",
-    title: "Pengalaman",
+    title: "Experience",
   },
   {
     prefix: "/admin/organizations",
-    title: "Organisasi",
+    title: "Organizations",
   },
   {
     prefix: "/admin/education",
-    title: "Pendidikan",
+    title: "Education",
   },
   {
     prefix: "/admin/skills",
-    title: "Keahlian",
+    title: "Skills",
   },
   {
     prefix: "/admin/projects",
-    title: "Proyek",
+    title: "Projects",
   },
   {
     prefix: "/admin/certifications",
-    title: "Sertifikasi",
+    title: "Certifications",
   },
   {
     prefix: "/admin/messages",
-    title: "Pesan",
+    title: "Messages",
   },
   {
     prefix: "/admin/media",
@@ -170,7 +170,7 @@ const ADMIN_PAGE_TITLES = [
   },
   {
     prefix: "/admin/settings",
-    title: "Pengaturan",
+    title: "Settings",
   },
 ] as const;
 
@@ -179,5 +179,5 @@ export function getAdminPageTitle(pathname: string): string {
     ({ prefix }) => pathname === prefix || pathname.startsWith(`${prefix}/`),
   );
 
-  return match?.title ?? "Administrasi";
+  return match?.title ?? "Administration";
 }

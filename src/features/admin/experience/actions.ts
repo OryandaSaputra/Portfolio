@@ -42,15 +42,15 @@ export async function createExperienceAction(
 ): Promise<AdminMutationResult> {
   await requireAdmin();
   const validation = experienceFormSchema.safeParse(input);
-  if (!validation.success) return { ok: false, message: "Data pengalaman kerja tidak valid." };
+  if (!validation.success) return { ok: false, message: "Invalid work experience data." };
 
   try {
     await db.insert(experiences).values(buildValues(validation.data));
     revalidateExperiencePaths();
-    return { ok: true, message: "Pengalaman kerja berhasil ditambahkan." };
+    return { ok: true, message: "Work experience added successfully." };
   } catch (error) {
     console.error("Failed to create experience.", error);
-    return { ok: false, message: "Pengalaman kerja gagal ditambahkan." };
+    return { ok: false, message: "Failed to add work experience." };
   }
 }
 
@@ -60,10 +60,10 @@ export async function updateExperienceAction(
 ): Promise<AdminMutationResult> {
   await requireAdmin();
   if (!z.string().uuid().safeParse(id).success)
-    return { ok: false, message: "Identitas pengalaman kerja tidak valid." };
+    return { ok: false, message: "Invalid work experience ID." };
 
   const validation = experienceFormSchema.safeParse(input);
-  if (!validation.success) return { ok: false, message: "Data pengalaman kerja tidak valid." };
+  if (!validation.success) return { ok: false, message: "Invalid work experience data." };
 
   try {
     const updated = await db
@@ -72,30 +72,30 @@ export async function updateExperienceAction(
       .where(eq(experiences.id, id))
       .returning({ id: experiences.id });
 
-    if (updated.length === 0) return { ok: false, message: "Pengalaman kerja tidak ditemukan." };
+    if (updated.length === 0) return { ok: false, message: "Work experience not found." };
     revalidateExperiencePaths();
-    return { ok: true, message: "Pengalaman kerja berhasil diperbarui." };
+    return { ok: true, message: "Work experience updated successfully." };
   } catch (error) {
     console.error("Failed to update experience.", error);
-    return { ok: false, message: "Pengalaman kerja gagal diperbarui." };
+    return { ok: false, message: "Failed to update work experience." };
   }
 }
 
 export async function deleteExperienceAction(id: string): Promise<AdminMutationResult> {
   await requireAdmin();
   if (!z.string().uuid().safeParse(id).success)
-    return { ok: false, message: "Identitas pengalaman kerja tidak valid." };
+    return { ok: false, message: "Invalid work experience ID." };
 
   try {
     const deleted = await db
       .delete(experiences)
       .where(eq(experiences.id, id))
       .returning({ id: experiences.id });
-    if (deleted.length === 0) return { ok: false, message: "Pengalaman kerja tidak ditemukan." };
+    if (deleted.length === 0) return { ok: false, message: "Work experience not found." };
     revalidateExperiencePaths();
-    return { ok: true, message: "Pengalaman kerja berhasil dihapus." };
+    return { ok: true, message: "Work experience deleted successfully." };
   } catch (error) {
     console.error("Failed to delete experience.", error);
-    return { ok: false, message: "Pengalaman kerja gagal dihapus." };
+    return { ok: false, message: "Failed to delete work experience." };
   }
 }

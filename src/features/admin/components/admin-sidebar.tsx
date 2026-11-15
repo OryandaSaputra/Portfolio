@@ -22,10 +22,10 @@ export function AdminSidebar({ adminEmail }: AdminSidebarProps) {
 
           <span className="min-w-0">
             <span className="block truncate font-display text-sm font-semibold">
-              Portofolio Oryanda
+              Oryanda Portfolio
             </span>
 
-            <span className="mt-0.5 block text-xs text-muted-foreground">Panel Administrasi</span>
+            <span className="mt-0.5 block text-xs text-muted-foreground">Admin Dashboard</span>
           </span>
         </Link>
       </div>
@@ -42,7 +42,7 @@ export function AdminSidebar({ adminEmail }: AdminSidebarProps) {
             </span>
 
             <div className="min-w-0">
-              <p className="text-xs font-semibold text-foreground">Akses Admin Pribadi</p>
+              <p className="text-xs font-semibold text-foreground">Private Admin Access</p>
 
               <p className="mt-1 truncate text-xs text-muted-foreground" title={adminEmail}>
                 {adminEmail}

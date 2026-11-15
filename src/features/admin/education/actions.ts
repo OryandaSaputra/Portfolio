@@ -39,15 +39,15 @@ export async function createEducationAction(
 ): Promise<AdminMutationResult> {
   await requireAdmin();
   const validation = educationFormSchema.safeParse(input);
-  if (!validation.success) return { ok: false, message: "Data pendidikan tidak valid." };
+  if (!validation.success) return { ok: false, message: "Invalid education data." };
 
   try {
     await db.insert(educations).values(buildValues(validation.data));
     revalidateEducationPaths();
-    return { ok: true, message: "Data pendidikan berhasil ditambahkan." };
+    return { ok: true, message: "Education data added successfully." };
   } catch (error) {
     console.error("Failed to create education.", error);
-    return { ok: false, message: "Data pendidikan gagal ditambahkan." };
+    return { ok: false, message: "Failed to add education data." };
   }
 }
 
@@ -57,10 +57,10 @@ export async function updateEducationAction(
 ): Promise<AdminMutationResult> {
   await requireAdmin();
   if (!z.string().uuid().safeParse(id).success)
-    return { ok: false, message: "Identitas data pendidikan tidak valid." };
+    return { ok: false, message: "Invalid education data ID." };
 
   const validation = educationFormSchema.safeParse(input);
-  if (!validation.success) return { ok: false, message: "Data pendidikan tidak valid." };
+  if (!validation.success) return { ok: false, message: "Invalid education data." };
 
   try {
     const updated = await db
@@ -69,30 +69,30 @@ export async function updateEducationAction(
       .where(eq(educations.id, id))
       .returning({ id: educations.id });
 
-    if (updated.length === 0) return { ok: false, message: "Data pendidikan tidak ditemukan." };
+    if (updated.length === 0) return { ok: false, message: "Education data not found." };
     revalidateEducationPaths();
-    return { ok: true, message: "Data pendidikan berhasil diperbarui." };
+    return { ok: true, message: "Education data updated successfully." };
   } catch (error) {
     console.error("Failed to update education.", error);
-    return { ok: false, message: "Data pendidikan gagal diperbarui." };
+    return { ok: false, message: "Failed to update education data." };
   }
 }
 
 export async function deleteEducationAction(id: string): Promise<AdminMutationResult> {
   await requireAdmin();
   if (!z.string().uuid().safeParse(id).success)
-    return { ok: false, message: "Identitas data pendidikan tidak valid." };
+    return { ok: false, message: "Invalid education data ID." };
 
   try {
     const deleted = await db
       .delete(educations)
       .where(eq(educations.id, id))
       .returning({ id: educations.id });
-    if (deleted.length === 0) return { ok: false, message: "Data pendidikan tidak ditemukan." };
+    if (deleted.length === 0) return { ok: false, message: "Education data not found." };
     revalidateEducationPaths();
-    return { ok: true, message: "Data pendidikan berhasil dihapus." };
+    return { ok: true, message: "Education data deleted successfully." };
   } catch (error) {
     console.error("Failed to delete education.", error);
-    return { ok: false, message: "Data pendidikan gagal dihapus." };
+    return { ok: false, message: "Failed to delete education data." };
   }
 }

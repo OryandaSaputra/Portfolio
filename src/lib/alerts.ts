@@ -38,7 +38,7 @@ export function notifyWarning(title: string, text?: string) {
 export async function confirmDestructiveAction({
   title,
   text,
-  confirmText = "Ya, lanjutkan",
+  confirmText = "Yes, Continue",
 }: ConfirmationOptions): Promise<boolean> {
   const result = await Swal.fire({
     icon: "warning",
@@ -46,7 +46,7 @@ export async function confirmDestructiveAction({
     text,
     showCancelButton: true,
     confirmButtonText: confirmText,
-    cancelButtonText: "Batal",
+    cancelButtonText: "Cancel",
     reverseButtons: true,
     focusCancel: true,
     allowOutsideClick: false,

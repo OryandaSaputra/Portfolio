@@ -6,13 +6,13 @@ export default function NewOrganizationPage() {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Organisasi"
-        title="Tambah pengalaman organisasi"
-        description="Tambahkan pengalaman organisasi atau kepemimpinan."
+        eyebrow="Organization"
+        title="Add Organization Experience"
+        description="Add organizational or leadership experience."
       />
       <Card>
         <CardHeader>
-          <CardTitle>Detail organisasi</CardTitle>
+          <CardTitle>Organization Details</CardTitle>
         </CardHeader>
         <CardContent>
           <OrganizationForm

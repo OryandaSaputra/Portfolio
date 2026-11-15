@@ -19,7 +19,7 @@ export function DashboardQuickAction({
   availabilityLabel,
   icon: Icon,
   href,
-  actionLabel = "Buka berkas",
+  actionLabel = "Open File",
 }: DashboardQuickActionProps) {
   return (
     <Card className="gap-0 py-0">
@@ -32,9 +32,9 @@ export function DashboardQuickAction({
 
         {href ? (
           <Button asChild variant="outline" className="mt-5 w-full justify-between">
-            <Link href={href} title={`Buka modul ${title.toLowerCase()} untuk mengelola datanya.`}>
+            <Link href={href} title={`Open the ${title.toLowerCase()} module to manage its records.`}>
               <span>{actionLabel}</span>
-              <span className="text-xs font-normal">Tersedia</span>
+              <span className="text-xs font-normal">Available</span>
             </Link>
           </Button>
         ) : (
@@ -43,9 +43,9 @@ export function DashboardQuickAction({
             variant="outline"
             className="mt-5 w-full justify-between"
             disabled
-            title="Modul ini belum diaktifkan sehingga belum dapat digunakan."
+            title="This module is not enabled yet."
           >
-            <span>Segera tersedia</span>
+            <span>Coming soon</span>
             <span className="text-xs font-normal">{availabilityLabel}</span>
           </Button>
         )}

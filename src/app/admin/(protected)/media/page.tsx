@@ -17,17 +17,17 @@ export default async function AdminMediaPage() {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Sistem"
+        eyebrow="System"
         title="Media"
-        description="Kelola berkas portofolio yang tersimpan di Vercel Blob dan tinjau penggunaannya."
+        description="Manage portfolio files stored in Vercel Blob and review where they are used."
       />
 
       {!data.profile ? (
         <Alert variant="destructive">
-          <AlertTitle>Profil wajib diatur terlebih dahulu</AlertTitle>
+          <AlertTitle>Set Up Your Profile First</AlertTitle>
 
           <AlertDescription>
-            Buat dan simpan profil terlebih dahulu sebelum mengunggah foto profil atau CV.
+            Create and save your profile before uploading a profile photo or résumé.
           </AlertDescription>
         </Alert>
       ) : (
@@ -36,8 +36,8 @@ export default async function AdminMediaPage() {
             <CardContent className="p-6">
               <SingleMediaManager
                 kind="profile-image"
-                title="Foto profil"
-                description="Foto profesional yang digunakan sebagai visual utama pada bagian pembuka."
+                title="Profile Photo"
+                description="The professional photo displayed as the main visual in the hero section."
                 current={data.profileImage}
               />
             </CardContent>
@@ -47,8 +47,8 @@ export default async function AdminMediaPage() {
             <CardContent className="p-6">
               <SingleMediaManager
                 kind="cv"
-                title="Berkas CV (PDF)"
-                description="Berkas CV yang dapat dibuka atau diunduh oleh pengunjung portofolio."
+                title="Résumé File (PDF)"
+                description="The résumé file that portfolio visitors can view or download."
                 current={data.cv}
               />
             </CardContent>
@@ -58,7 +58,7 @@ export default async function AdminMediaPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Daftar media</CardTitle>
+          <CardTitle>Media Library</CardTitle>
         </CardHeader>
 
         <CardContent>
@@ -66,7 +66,7 @@ export default async function AdminMediaPage() {
             <div className="rounded-xl border border-dashed border-border p-8 text-center">
               <FileImage className="mx-auto size-7 text-muted-foreground" />
 
-              <p className="mt-3 text-sm font-medium">Belum ada berkas media</p>
+              <p className="mt-3 text-sm font-medium">No media files yet</p>
             </div>
           ) : (
             <div className="space-y-3">
@@ -87,7 +87,7 @@ export default async function AdminMediaPage() {
 
                       <div className="mt-3 flex flex-wrap gap-2">
                         <Badge variant="outline">
-                          {asset.visibility === "public" ? "Publik" : "Pribadi"}
+                          {asset.visibility === "public" ? "Public" : "Private"}
                         </Badge>
 
                         {asset.usages.length > 0 ? (
@@ -97,7 +97,7 @@ export default async function AdminMediaPage() {
                             </Badge>
                           ))
                         ) : (
-                          <Badge variant="outline">Tidak digunakan</Badge>
+                          <Badge variant="outline">Unused</Badge>
                         )}
                       </div>
                     </div>
@@ -106,7 +106,7 @@ export default async function AdminMediaPage() {
                       <Button asChild size="sm" variant="outline">
                         <a href={asset.storageKey} target="_blank" rel="noreferrer">
                           <ExternalLink className="size-4" aria-hidden="true" />
-                          Buka berkas
+                          Open File
                         </a>
                       </Button>
 

@@ -77,7 +77,6 @@ export async function getPublicHomePageData(): Promise<PublicHomePageData> {
 
         siteTagline: siteSettings.siteTagline,
 
-        defaultLanguage: siteSettings.defaultLanguage,
 
         contactFormEnabled: siteSettings.contactFormEnabled,
 
@@ -481,11 +480,11 @@ export async function getPublicHomePageData(): Promise<PublicHomePageData> {
     : null;
 
   const settings: PublicSiteSettings = {
-    siteName: settingsRow?.siteName ?? profile?.fullName ?? "Portofolio",
+    siteName: settingsRow?.siteName ?? profile?.fullName ?? "Portfolio",
 
     siteTagline: settingsRow?.siteTagline ?? null,
 
-    defaultLanguage: settingsRow?.defaultLanguage ?? "id",
+    defaultLanguage: "en",
 
     contactFormEnabled: settingsRow?.contactFormEnabled ?? false,
 

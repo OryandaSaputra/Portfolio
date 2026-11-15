@@ -18,13 +18,13 @@ export default async function EditOrganizationPage({ params }: Props) {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Organisasi"
-        title="Ubah pengalaman organisasi"
+        eyebrow="Organization"
+        title="Edit Organization Experience"
         description={`${record.position} — ${record.organization}`}
       />
       <Card>
         <CardHeader>
-          <CardTitle>Detail organisasi</CardTitle>
+          <CardTitle>Organization Details</CardTitle>
         </CardHeader>
         <CardContent>
           <OrganizationForm

@@ -15,14 +15,14 @@ export default async function AdminOrganizationsPage() {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Konten Portofolio"
-        title="Organisasi"
-        description="Kelola pengalaman organisasi dan kepemimpinan."
+        eyebrow="Portfolio Content"
+        title="Organization"
+        description="Manage organizational and leadership experience."
         actions={
           <Button asChild>
             <Link href="/admin/organizations/new">
               <Plus className="size-4" aria-hidden="true" />
-              Tambah organisasi
+              Add Organization
             </Link>
           </Button>
         }
@@ -32,10 +32,10 @@ export default async function AdminOrganizationsPage() {
         <div className="rounded-2xl border border-dashed border-border bg-card p-10 text-center">
           <UsersRound className="mx-auto size-6 text-muted-foreground" />
           <h2 className="mt-4 font-display text-lg font-semibold">
-            Belum ada pengalaman organisasi
+            No organization experience records yet
           </h2>
           <Button asChild className="mt-5">
-            <Link href="/admin/organizations/new">Tambah organisasi</Link>
+            <Link href="/admin/organizations/new">Add Organization</Link>
           </Button>
         </div>
       ) : (
@@ -49,22 +49,22 @@ export default async function AdminOrganizationsPage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <h2 className="font-display text-lg font-semibold">{record.position}</h2>
                       <Badge variant={record.isVisible ? "success" : "secondary"}>
-                        {record.isVisible ? "Ditampilkan" : "Disembunyikan"}
+                        {record.isVisible ? "Visible" : "Hidden"}
                       </Badge>
                     </div>
                     <p className="mt-1 text-sm font-medium text-primary">{record.organization}</p>
                     <p className="mt-3 text-sm text-muted-foreground">
                       {record.startDate} —{" "}
-                      {record.isCurrent ? "Sekarang" : (record.endDate ?? "Tidak disebutkan")}
+                      {record.isCurrent ? "Sekarang" : (record.endDate ?? "Not specified")}
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <Button asChild variant="outline" size="sm">
                       <Link
                         href={`/admin/organizations/${record.id}/edit`}
-                        title={`Ubah pengalaman organisasi ${record.position} di ${record.organization}.`}
+                        title={`Edit ${record.position} at ${record.organization}.`}
                       >
-                        Ubah
+                        Edit
                       </Link>
                     </Button>
                     <DeleteRecordButton

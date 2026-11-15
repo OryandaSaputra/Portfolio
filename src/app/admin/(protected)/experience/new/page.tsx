@@ -6,13 +6,13 @@ export default function NewExperiencePage() {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Pengalaman"
-        title="Tambah pengalaman kerja"
-        description="Tambahkan pengalaman kerja atau magang."
+        eyebrow="Experience"
+        title="Add Work Experience"
+        description="Add work or internship experience."
       />
       <Card>
         <CardHeader>
-          <CardTitle>Detail pengalaman kerja</CardTitle>
+          <CardTitle>Work Experience Details</CardTitle>
         </CardHeader>
         <CardContent>
           <ExperienceForm

@@ -1,6 +1,7 @@
 import "server-only";
 
 import { createHmac } from "node:crypto";
+import { isIP } from "node:net";
 
 import { and, count, eq, gte, lt, or } from "drizzle-orm";
 
@@ -17,25 +18,31 @@ function hashIdentifier(scope: "email" | "ip", value: string): string {
   return createHmac("sha256", getAuthSessionSecret()).update(`${scope}:${value}`).digest("hex");
 }
 
-function normalizeIp(value: string): string {
-  return value.trim().toLowerCase();
+function normalizeIp(value: string | null): string | null {
+  const candidate = value?.trim().toLowerCase();
+
+  return candidate && isIP(candidate) ? candidate : null;
 }
 
 export function getClientIp(requestHeaders: Headers): string {
-  const forwardedFor = requestHeaders.get("x-forwarded-for");
+  // Prefer the address supplied by the trusted deployment proxy. On custom
+  // deployments, configure the reverse proxy to overwrite x-real-ip.
+  const realIp = normalizeIp(requestHeaders.get("x-real-ip"));
 
-  if (forwardedFor) {
-    const firstAddress = forwardedFor.split(",")[0]?.trim();
-
-    if (firstAddress) {
-      return normalizeIp(firstAddress);
-    }
+  if (realIp) {
+    return realIp;
   }
 
-  const realIp = requestHeaders.get("x-real-ip");
+  // Proxies commonly append the client address to x-forwarded-for. Using the
+  // last valid hop avoids trusting an arbitrary client-supplied first entry.
+  const forwardedAddresses = requestHeaders.get("x-forwarded-for")?.split(",") ?? [];
 
-  if (realIp?.trim()) {
-    return normalizeIp(realIp);
+  for (const address of forwardedAddresses.reverse()) {
+    const normalized = normalizeIp(address);
+
+    if (normalized) {
+      return normalized;
+    }
   }
 
   return "unknown";

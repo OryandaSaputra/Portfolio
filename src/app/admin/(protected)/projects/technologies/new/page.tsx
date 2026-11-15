@@ -6,14 +6,14 @@ export default function NewTechnologyPage() {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Proyek"
-        title="Tambah teknologi"
-        description="Tambahkan teknologi yang dapat digunakan pada daftar teknologi proyek."
+        eyebrow="Projects"
+        title="Add Technology"
+        description="Add a technology that can be reused across portfolio projects."
       />
 
       <Card>
         <CardHeader>
-          <CardTitle>Detail teknologi</CardTitle>
+          <CardTitle>Technology Details</CardTitle>
         </CardHeader>
 
         <CardContent>

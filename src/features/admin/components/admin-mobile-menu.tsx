@@ -30,8 +30,8 @@ export function AdminMobileMenu({ adminEmail }: AdminMobileMenuProps) {
           variant="outline"
           size="icon"
           className="lg:hidden"
-          aria-label="Buka navigasi administrasi"
-          title="Buka menu administrasi."
+          aria-label="Open admin navigation"
+          title="Open the admin menu."
         >
           <Menu className="size-5" aria-hidden="true" />
         </Button>
@@ -48,9 +48,9 @@ export function AdminMobileMenu({ adminEmail }: AdminMobileMenuProps) {
             </span>
 
             <div className="min-w-0">
-              <DialogTitle className="truncate text-sm">Portofolio Oryanda</DialogTitle>
+              <DialogTitle className="truncate text-sm">Oryanda Portfolio</DialogTitle>
 
-              <DialogDescription className="mt-0.5 text-xs">Panel Administrasi</DialogDescription>
+              <DialogDescription className="mt-0.5 text-xs">Admin Dashboard</DialogDescription>
             </div>
           </div>
 
@@ -58,8 +58,8 @@ export function AdminMobileMenu({ adminEmail }: AdminMobileMenuProps) {
             <Button
               variant="ghost"
               size="icon"
-              aria-label="Tutup navigasi administrasi"
-              title="Tutup menu administrasi."
+              aria-label="Close admin navigation"
+              title="Close the admin menu."
             >
               <X className="size-5" aria-hidden="true" />
             </Button>
@@ -78,7 +78,7 @@ export function AdminMobileMenu({ adminEmail }: AdminMobileMenuProps) {
               </span>
 
               <div className="min-w-0">
-                <p className="text-xs font-semibold">Akses Admin Pribadi</p>
+                <p className="text-xs font-semibold">Private Admin Access</p>
 
                 <p className="mt-1 truncate text-xs text-muted-foreground" title={adminEmail}>
                   {adminEmail}

@@ -17,13 +17,13 @@ export default async function EditEducationPage({ params }: Props) {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Pendidikan"
-        title="Ubah pendidikan"
+        eyebrow="Education"
+        title="Edit Education"
         description={record.institution}
       />
       <Card>
         <CardHeader>
-          <CardTitle>Detail pendidikan</CardTitle>
+          <CardTitle>Education Details</CardTitle>
         </CardHeader>
         <CardContent>
           <EducationForm

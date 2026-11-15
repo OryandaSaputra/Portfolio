@@ -6,9 +6,9 @@ export default function ProtectedAdminLoading() {
       className="space-y-10"
       role="status"
       aria-live="polite"
-      aria-label="Memuat konten panel administrasi"
+      aria-label="Loading admin content"
     >
-      <span className="sr-only">Memuat konten panel administrasi</span>
+      <span className="sr-only">Loading admin content</span>
 
       <div className="space-y-3" aria-hidden="true">
         <Skeleton className="h-3 w-32" />

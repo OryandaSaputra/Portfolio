@@ -15,14 +15,14 @@ export default async function NewSkillPage() {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Keahlian"
-        title="Tambah keahlian"
-        description="Tambahkan keahlian teknis ke kategori yang sudah tersedia."
+        eyebrow="Skills"
+        title="Add Skill"
+        description="Add a technical skill to an existing category."
       />
 
       <Card>
         <CardHeader>
-          <CardTitle>Detail keahlian</CardTitle>
+          <CardTitle>Skill Details</CardTitle>
         </CardHeader>
 
         <CardContent>

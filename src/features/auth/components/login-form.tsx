@@ -19,14 +19,14 @@ export function LoginForm() {
 
   useEffect(() => {
     if (state.formError) {
-      notifyError("Gagal masuk ke panel administrasi", state.formError);
+      notifyError("Admin sign-in failed", state.formError);
     }
   }, [state.formError]);
 
   return (
     <form action={formAction} className="space-y-5" noValidate>
       <div className="space-y-2">
-        <Label htmlFor="admin-email">Alamat email</Label>
+        <Label htmlFor="admin-email">Email Address</Label>
 
         <div className="relative">
           <Mail
@@ -56,7 +56,7 @@ export function LoginForm() {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="admin-password">Kata sandi</Label>
+        <Label htmlFor="admin-password">Password</Label>
 
         <div className="relative">
           <LockKeyhole
@@ -86,7 +86,7 @@ export function LoginForm() {
       <Button type="submit" size="lg" className="w-full" disabled={isPending}>
         <LogIn className="size-4" aria-hidden="true" />
 
-        {isPending ? "Sedang masuk..." : "Masuk"}
+        {isPending ? "Signing in..." : "Sign In"}
       </Button>
     </form>
   );

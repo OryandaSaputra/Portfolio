@@ -15,14 +15,14 @@ export default async function AdminEducationPage() {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Konten Portofolio"
-        title="Pendidikan"
-        description="Kelola riwayat pendidikan formal."
+        eyebrow="Portfolio Content"
+        title="Education"
+        description="Manage formal education records."
         actions={
           <Button asChild>
             <Link href="/admin/education/new">
               <Plus className="size-4" aria-hidden="true" />
-              Tambah pendidikan
+              Add Education
             </Link>
           </Button>
         }
@@ -31,9 +31,9 @@ export default async function AdminEducationPage() {
       {records.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border bg-card p-10 text-center">
           <GraduationCap className="mx-auto size-6 text-muted-foreground" />
-          <h2 className="mt-4 font-display text-lg font-semibold">Belum ada riwayat pendidikan</h2>
+          <h2 className="mt-4 font-display text-lg font-semibold">No education records yet</h2>
           <Button asChild className="mt-5">
-            <Link href="/admin/education/new">Tambah pendidikan</Link>
+            <Link href="/admin/education/new">Add Education</Link>
           </Button>
         </div>
       ) : (
@@ -47,7 +47,7 @@ export default async function AdminEducationPage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <h2 className="font-display text-lg font-semibold">{record.institution}</h2>
                       <Badge variant={record.isVisible ? "success" : "secondary"}>
-                        {record.isVisible ? "Ditampilkan" : "Disembunyikan"}
+                        {record.isVisible ? "Visible" : "Hidden"}
                       </Badge>
                     </div>
                     <p className="mt-2 text-sm font-medium text-primary">
@@ -58,7 +58,7 @@ export default async function AdminEducationPage() {
                     </p>
                     {record.gpa !== null ? (
                       <p className="mt-1 text-sm text-muted-foreground">
-                        IPK {record.gpa} / {record.gpaScale}
+                        GPA {record.gpa} / {record.gpaScale}
                       </p>
                     ) : null}
                   </div>
@@ -66,9 +66,9 @@ export default async function AdminEducationPage() {
                     <Button asChild variant="outline" size="sm">
                       <Link
                         href={`/admin/education/${record.id}/edit`}
-                        title={`Ubah riwayat pendidikan ${record.institution}.`}
+                        title={`Edit education history for ${record.institution}.`}
                       >
-                        Ubah
+                        Edit
                       </Link>
                     </Button>
                     <DeleteRecordButton itemLabel={record.institution} action={deleteAction} />

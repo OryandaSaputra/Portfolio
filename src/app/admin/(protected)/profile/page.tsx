@@ -31,16 +31,16 @@ export default async function AdminProfilePage() {
   return (
     <div className="space-y-10">
       <AdminPageHeader
-        eyebrow="Konten Portofolio"
-        title="Profil"
-        description="Kelola identitas profesional utama yang ditampilkan pada halaman portofolio publik."
+        eyebrow="Portfolio Content"
+        title="Profile"
+        description="Manage the primary professional identity displayed on the public portfolio."
       />
 
       <Card>
         <CardHeader>
-          <CardTitle>Profil profesional</CardTitle>
+          <CardTitle>Professional Profile</CardTitle>
           <CardDescription>
-            Pengelolaan foto profil dan berkas CV tersedia pada bagian Media.
+            Manage the profile photo and résumé file in the Media section.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -53,31 +53,31 @@ export default async function AdminProfilePage() {
       <section className="space-y-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h2 className="font-display text-lg font-semibold">Tautan media sosial</h2>
+            <h2 className="font-display text-lg font-semibold">Social Media URL</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Kelola tautan ke profil profesional seperti LinkedIn dan GitHub.
+              Manage links to professional profiles such as LinkedIn and GitHub.
             </p>
           </div>
           {profile ? (
             <Button asChild>
               <Link href="/admin/profile/social-links/new">
                 <Plus className="size-4" aria-hidden="true" />
-                Tambah tautan media sosial
+                Add Social Media Link
               </Link>
             </Button>
           ) : (
             <Button
               disabled
-              title="Lengkapi dan simpan profil utama terlebih dahulu untuk mengelola tautan publik."
+              title="Complete and save the primary profile before managing public links."
             >
-              Simpan profil terlebih dahulu
+              Save Profile First
             </Button>
           )}
         </div>
 
         {links.length === 0 ? (
           <div className="rounded-xl border border-dashed border-border bg-card p-8 text-center">
-            <p className="font-medium">Belum ada tautan media sosial</p>
+            <p className="font-medium">No social media links yet</p>
           </div>
         ) : (
           <div className="grid gap-4">
@@ -90,7 +90,7 @@ export default async function AdminProfilePage() {
                       <div className="flex flex-wrap items-center gap-2">
                         <p className="font-medium">{link.label}</p>
                         <Badge variant={link.isVisible ? "success" : "secondary"}>
-                          {link.isVisible ? "Ditampilkan" : "Disembunyikan"}
+                          {link.isVisible ? "Visible" : "Hidden"}
                         </Badge>
                       </div>
                       <a
@@ -107,9 +107,9 @@ export default async function AdminProfilePage() {
                       <Button asChild variant="outline" size="sm">
                         <Link
                           href={`/admin/profile/social-links/${link.id}/edit`}
-                          title={`Ubah tautan ${link.label}.`}
+                          title={`Edit the ${link.label} link.`}
                         >
-                          Ubah
+                          Edit
                         </Link>
                       </Button>
                       <DeleteRecordButton itemLabel={link.label} action={deleteAction} />

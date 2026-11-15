@@ -5,11 +5,11 @@ import {
   CircleDashed,
   FileUp,
   FolderKanban,
-  Mail,
   PencilLine,
   Plus,
   Sparkles,
   UserRound,
+  UsersRound,
 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -25,56 +25,64 @@ export default async function AdminDashboardPage() {
 
   const readinessItems = [
     {
-      label: "Profil profesional",
+      label: "Professional Profile",
       ready: summary.profileConfigured,
       detail: summary.profileConfigured
-        ? "Informasi profil tersedia dan dapat diubah."
-        : "Informasi profil belum ditambahkan.",
+        ? "Profile information is available and can be edited."
+        : "Profile information has not been added yet.",
     },
     {
-      label: "Pengalaman profesional",
+      label: "Professional Experience",
       ready: summary.totalExperiences > 0,
       detail:
         summary.totalExperiences > 0
-          ? `${summary.totalExperiences} data pengalaman tersedia.`
-          : "Belum ada data pengalaman kerja.",
+          ? `${summary.totalExperiences} work experience records available.`
+          : "No work experience records yet.",
     },
     {
-      label: "Keahlian",
+      label: "Skills",
       ready: summary.totalSkills > 0,
       detail:
         summary.totalSkills > 0
-          ? `${summary.totalSkills} data keahlian tersedia dan dapat diubah.`
-          : "Belum ada data keahlian.",
+          ? `${summary.totalSkills} skills available for editing.`
+          : "No skills have been added yet.",
     },
     {
-      label: "Proyek yang diterbitkan",
+      label: "Organizations",
+      ready: summary.totalOrganizations > 0,
+      detail:
+        summary.totalOrganizations > 0
+          ? `${summary.totalOrganizations} organization experience records available.`
+          : "No organization experience records yet.",
+    },
+    {
+      label: "Published Projects",
       ready: summary.publishedProjects > 0,
       detail:
         summary.publishedProjects > 0
-          ? `${summary.publishedProjects} proyek telah diterbitkan.`
-          : "Pengelolaan proyek tersedia mulai tahap 8.",
+          ? `${summary.publishedProjects} projects published.`
+          : "No projects have been published yet.",
     },
     {
-      label: "Sertifikasi",
+      label: "Certifications",
       ready: summary.totalCertifications > 0,
       detail:
         summary.totalCertifications > 0
-          ? `${summary.totalCertifications} data sertifikasi tersedia dan dapat diubah.`
-          : "Belum ada data sertifikasi.",
+          ? `${summary.totalCertifications} certifications available for editing.`
+          : "No certifications have been added yet.",
     },
   ];
 
   return (
     <div className="space-y-10">
       <AdminPageHeader
-        eyebrow="Ringkasan Portofolio"
-        title="Dasbor"
-        description="Tinjau kelengkapan konten portofolio dan kelola informasi profesional yang tersedia di sistem."
+        eyebrow="Portfolio Overview"
+        title="Dashboard"
+        description="Review portfolio completeness and manage the professional information stored in the system."
         actions={
           <Badge variant="success">
             <CircleCheck className="size-3.5" aria-hidden="true" />
-            Panel Administrasi Terlindungi
+            Protected Admin Dashboard
           </Badge>
         }
       />
@@ -85,48 +93,48 @@ export default async function AdminDashboardPage() {
             id="dashboard-summary-heading"
             className="font-display text-lg font-semibold tracking-tight"
           >
-            Ringkasan Konten
+            Content Overview
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Jumlah data yang saat ini tersimpan di Neon PostgreSQL.
+            Records currently stored in Neon PostgreSQL.
           </p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           <DashboardStatCard
-            label="Proyek"
+            label="Projects"
             value={summary.totalProjects}
-            description={`${summary.publishedProjects} diterbitkan`}
+            description={`${summary.publishedProjects} published`}
             icon={FolderKanban}
           />
           <DashboardStatCard
-            label="Pengalaman"
+            label="Experience"
             value={summary.totalExperiences}
-            description="Data pengalaman profesional"
+            description="Professional experience records"
             icon={BriefcaseBusiness}
           />
           <DashboardStatCard
-            label="Keahlian"
+            label="Skills"
             value={summary.totalSkills}
-            description="Data keahlian teknis"
+            description="Technical skill records"
             icon={Sparkles}
           />
           <DashboardStatCard
-            label="Sertifikasi"
+            label="Certifications"
             value={summary.totalCertifications}
-            description="Kredensial profesional"
+            description="Professional credentials"
             icon={Award}
           />
           <DashboardStatCard
-            label="Pesan belum dibaca"
-            value={summary.unreadMessages}
-            description="Pesan kontak yang menunggu ditinjau"
-            icon={Mail}
+            label="Organizations"
+            value={summary.totalOrganizations}
+            description="Organization and leadership experience records"
+            icon={UsersRound}
           />
           <DashboardStatCard
-            label="Profil"
-            value={summary.profileConfigured ? "Sudah diatur" : "Belum diatur"}
-            description="Profil profesional utama"
+            label="Profile"
+            value={summary.profileConfigured ? "Configured" : "Not configured"}
+            description="Primary professional profile"
             icon={UserRound}
           />
         </div>
@@ -140,8 +148,8 @@ export default async function AdminDashboardPage() {
       >
         <Card>
           <CardHeader>
-            <CardTitle id="content-readiness-heading">Kesiapan Konten</CardTitle>
-            <CardDescription>Ringkasan ketersediaan data portofolio.</CardDescription>
+            <CardTitle id="content-readiness-heading">Content Readiness</CardTitle>
+            <CardDescription>Portfolio data availability at a glance.</CardDescription>
           </CardHeader>
           <CardContent>
             <ul className="divide-y divide-border">
@@ -170,27 +178,26 @@ export default async function AdminDashboardPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Ketersediaan CMS</CardTitle>
+            <CardTitle>CMS Availability</CardTitle>
             <CardDescription>
-              Modul konten diaktifkan setelah alur tambah, baca, ubah, hapus, dan otorisasinya siap
-              digunakan.
+              Manage the portfolio modules that are currently available in this dashboard.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="rounded-xl border border-success/25 bg-success/5 p-4">
-              <p className="text-sm font-medium">Tersedia saat ini</p>
+              <p className="text-sm font-medium">Available Now</p>
 
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                Profil, tautan media sosial, pengalaman kerja, organisasi, pendidikan, keahlian,
-                proyek, teknologi, media, dan sertifikasi.
+                Profile, social links, work experience, organizations, education, skills, projects,
+                technologies, media, certifications, landing page content, and website settings.
               </p>
             </div>
 
             <div className="rounded-xl border border-border p-4">
-              <p className="text-sm font-medium">Tahap berikutnya</p>
+              <p className="text-sm font-medium">Coming Next</p>
 
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                Modul Pesan dan Pengaturan masih dalam tahap pengembangan.
+                The Messages inbox is not enabled yet. Public contact links currently open the visitor’s email application.
               </p>
             </div>
           </CardContent>
@@ -205,37 +212,37 @@ export default async function AdminDashboardPage() {
             id="quick-actions-heading"
             className="font-display text-lg font-semibold tracking-tight"
           >
-            Aksi Cepat
+            Quick Actions
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Aksi yang sering digunakan akan aktif ketika modul pengelolaannya sudah tersedia.
+            Use these shortcuts to manage the most common portfolio tasks.
           </p>
         </div>
 
         <div className="grid gap-4 md:grid-cols-3">
           <DashboardQuickAction
-            title="Ubah Profil"
-            description="Kelola identitas profesional, perkenalan, lokasi, informasi kontak, dan tautan media sosial."
-            availabilityLabel="Tersedia"
+            title="Edit Profile"
+            description="Manage your professional identity, introduction, location, contact details, and social media links."
+            availabilityLabel="Available"
             icon={PencilLine}
             href="/admin/profile"
-            actionLabel="Ubah profil"
+            actionLabel="Edit profile"
           />
           <DashboardQuickAction
-            title="Tambah Proyek"
-            description="Buat detail proyek profesional yang mencakup status publikasi, peran, solusi, teknologi, dan informasi proyek."
-            availabilityLabel="Tersedia"
+            title="Add Project"
+            description="Create a project with its publication status, role, solution, technologies, and supporting details."
+            availabilityLabel="Available"
             icon={Plus}
             href="/admin/projects/new"
-            actionLabel="Tambah proyek"
+            actionLabel="Add Project"
           />
           <DashboardQuickAction
-            title="Unggah CV"
-            description="Ganti berkas CV yang tersedia untuk pengunjung melalui pengelolaan media."
-            availabilityLabel="Tersedia"
+            title="Upload Résumé"
+            description="Replace the résumé file available to portfolio visitors through Media Management."
+            availabilityLabel="Available"
             icon={FileUp}
             href="/admin/media"
-            actionLabel="Kelola berkas CV"
+            actionLabel="Manage Résumé File"
           />
         </div>
       </section>

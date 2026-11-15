@@ -11,12 +11,12 @@ import { getAdminCertifications } from "@/features/admin/certifications/queries"
 
 function certificationStatusLabel(status: string): string {
   const labels: Record<string, string> = {
-    active: "Aktif",
+    active: "Active",
     valid: "Valid",
-    verified: "Terverifikasi",
-    expired: "Kedaluwarsa",
-    pending: "Menunggu",
-    in_progress: "Dalam proses",
+    verified: "Verified",
+    expired: "Expired",
+    pending: "Pending",
+    in_progress: "In Progress",
   };
   return labels[status.toLowerCase()] ?? status;
 }
@@ -27,14 +27,14 @@ export default async function AdminCertificationsPage() {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Konten Portofolio"
-        title="Sertifikasi"
-        description="Kelola sertifikasi profesional dan informasi kredensial."
+        eyebrow="Portfolio Content"
+        title="Certifications"
+        description="Manage professional certifications and credential details."
         actions={
           <Button asChild>
             <Link href="/admin/certifications/new">
               <Plus className="size-4" aria-hidden="true" />
-              Tambah sertifikasi
+              Add Certification
             </Link>
           </Button>
         }
@@ -44,14 +44,14 @@ export default async function AdminCertificationsPage() {
         <div className="rounded-2xl border border-dashed border-border bg-card p-10 text-center">
           <Award className="mx-auto size-7 text-muted-foreground" />
 
-          <h2 className="mt-4 font-display text-lg font-semibold">Belum ada sertifikasi</h2>
+          <h2 className="mt-4 font-display text-lg font-semibold">No certifications yet</h2>
 
           <p className="mt-2 text-sm text-muted-foreground">
-            Tambahkan sertifikasi profesional pertama.
+            Add your first professional certification.
           </p>
 
           <Button asChild className="mt-5">
-            <Link href="/admin/certifications/new">Tambah sertifikasi</Link>
+            <Link href="/admin/certifications/new">Add Certification</Link>
           </Button>
         </div>
       ) : (
@@ -67,7 +67,7 @@ export default async function AdminCertificationsPage() {
                       <h2 className="font-display text-lg font-semibold">{certification.name}</h2>
 
                       <Badge variant={certification.isVisible ? "success" : "secondary"}>
-                        {certification.isVisible ? "Ditampilkan" : "Disembunyikan"}
+                        {certification.isVisible ? "Visible" : "Hidden"}
                       </Badge>
 
                       {certification.status ? (
@@ -80,12 +80,12 @@ export default async function AdminCertificationsPage() {
                     <p className="mt-1 text-sm font-medium text-primary">{certification.issuer}</p>
 
                     <div className="mt-3 space-y-1 text-sm text-muted-foreground">
-                      <p>Diterbitkan: {certification.issueDate ?? "Tidak disebutkan"}</p>
+                      <p>Issued: {certification.issueDate ?? "Not specified"}</p>
 
-                      <p>Berakhir: {certification.expirationDate ?? "Tidak disebutkan"}</p>
+                      <p>Expires: {certification.expirationDate ?? "Not specified"}</p>
 
                       {certification.credentialId ? (
-                        <p>ID sertifikat: {certification.credentialId}</p>
+                        <p>Credential ID: {certification.credentialId}</p>
                       ) : null}
 
                       {certification.credentialUrl ? (
@@ -95,7 +95,7 @@ export default async function AdminCertificationsPage() {
                           rel="noreferrer"
                           className="inline-flex max-w-full items-center gap-1 text-primary hover:underline"
                         >
-                          <span className="truncate">Lihat sertifikat</span>
+                          <span className="truncate">View Certificate</span>
 
                           <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
                         </a>
@@ -107,9 +107,9 @@ export default async function AdminCertificationsPage() {
                     <Button asChild variant="outline" size="sm">
                       <Link
                         href={`/admin/certifications/${certification.id}/edit`}
-                        title={`Ubah informasi sertifikasi ${certification.name}.`}
+                        title={`Edit certification details for ${certification.name}.`}
                       >
-                        Ubah
+                        Edit
                       </Link>
                     </Button>
 

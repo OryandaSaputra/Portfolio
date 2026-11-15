@@ -3,18 +3,18 @@ import { z } from "zod";
 const safeHrefSchema = z
   .string()
   .trim()
-  .min(1, "Tautan wajib diisi.")
-  .max(2048, "Tautan terlalu panjang.")
+  .min(1, "URL is required.")
+  .max(2048, "URL is too long.")
   .refine(
     (value) =>
       value.startsWith("#") ||
       (value.startsWith("/") && !value.startsWith("//")) ||
       /^https?:\/\//i.test(value) ||
       /^mailto:/i.test(value),
-    "Gunakan tautan internal, HTTPS, atau alamat email.",
+    "Use an internal link, an HTTPS URL, or an email address.",
   );
 
-const copyField = (max: number) => z.string().trim().max(max, `Maksimal ${max} karakter.`);
+const copyField = (max: number) => z.string().trim().max(max, `Maximum ${max} characters.`);
 
 export const landingPageContentSchema = z.object({
   sectionOrder: z
@@ -29,7 +29,7 @@ export const landingPageContentSchema = z.object({
     })
     .refine(
       (order) => new Set(Object.values(order)).size === 7,
-      "Setiap section harus memiliki nomor urutan yang berbeda.",
+      "Each section must have a unique order number.",
     ),
   hero: z.object({
     primaryCtaLabel: z.string().trim().min(1).max(80),

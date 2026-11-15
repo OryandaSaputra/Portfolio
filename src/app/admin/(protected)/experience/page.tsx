@@ -15,14 +15,14 @@ export default async function AdminExperiencePage() {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Konten Portofolio"
-        title="Pengalaman"
-        description="Kelola pengalaman kerja dan magang."
+        eyebrow="Portfolio Content"
+        title="Experience"
+        description="Manage work and internship experience."
         actions={
           <Button asChild>
             <Link href="/admin/experience/new">
               <Plus className="size-4" aria-hidden="true" />
-              Tambah pengalaman kerja
+              Add Work Experience
             </Link>
           </Button>
         }
@@ -30,9 +30,9 @@ export default async function AdminExperiencePage() {
 
       {records.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border bg-card p-10 text-center">
-          <p className="font-display text-lg font-semibold">Belum ada data pengalaman kerja</p>
+          <p className="font-display text-lg font-semibold">No work experience records yet</p>
           <Button asChild className="mt-5">
-            <Link href="/admin/experience/new">Tambah pengalaman kerja</Link>
+            <Link href="/admin/experience/new">Add Work Experience</Link>
           </Button>
         </div>
       ) : (
@@ -46,23 +46,23 @@ export default async function AdminExperiencePage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <h2 className="font-display text-lg font-semibold">{record.position}</h2>
                       <Badge variant={record.isVisible ? "success" : "secondary"}>
-                        {record.isVisible ? "Ditampilkan" : "Disembunyikan"}
+                        {record.isVisible ? "Visible" : "Hidden"}
                       </Badge>
                     </div>
                     <p className="mt-1 text-sm font-medium text-primary">{record.company}</p>
                     <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
                       <CalendarDays className="size-4" aria-hidden="true" />
                       {record.startDate} —{" "}
-                      {record.isCurrent ? "Sekarang" : (record.endDate ?? "Tidak disebutkan")}
+                      {record.isCurrent ? "Sekarang" : (record.endDate ?? "Not specified")}
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <Button asChild variant="outline" size="sm">
                       <Link
                         href={`/admin/experience/${record.id}/edit`}
-                        title={`Ubah pengalaman kerja ${record.position} di ${record.company}.`}
+                        title={`Edit ${record.position} at ${record.company}.`}
                       >
-                        Ubah
+                        Edit
                       </Link>
                     </Button>
                     <DeleteRecordButton

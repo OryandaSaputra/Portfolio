@@ -6,14 +6,14 @@ export default function NewProjectPage() {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Proyek"
-        title="Tambah proyek"
-        description="Tambahkan informasi proyek dan isi detail proyek. Teknologi dapat ditambahkan setelah proyek dibuat."
+        eyebrow="Projects"
+        title="Add Project"
+        description="Add the project information and details. Technologies can be added after the project is created."
       />
 
       <Card>
         <CardHeader>
-          <CardTitle>Detail proyek</CardTitle>
+          <CardTitle>Project Details</CardTitle>
         </CardHeader>
 
         <CardContent>

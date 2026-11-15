@@ -6,14 +6,14 @@ export default function NewCertificationPage() {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Sertifikasi"
-        title="Tambah sertifikasi"
-        description="Tambahkan informasi sertifikasi profesional."
+        eyebrow="Certifications"
+        title="Add Certification"
+        description="Add professional certification details."
       />
 
       <Card>
         <CardHeader>
-          <CardTitle>Detail sertifikasi</CardTitle>
+          <CardTitle>Certification Details</CardTitle>
         </CardHeader>
 
         <CardContent>

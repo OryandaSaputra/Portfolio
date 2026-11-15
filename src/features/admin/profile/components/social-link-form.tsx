@@ -37,22 +37,22 @@ export function SocialLinkForm({ mode, socialLinkId, defaultValues }: SocialLink
           ? await createSocialLinkAction(values)
           : socialLinkId
             ? await updateSocialLinkAction(socialLinkId, values)
-            : { ok: false as const, message: "Identitas tautan media sosial tidak ditemukan." };
+            : { ok: false as const, message: "Social media link ID was not found." };
 
       if (!result.ok) {
-        notifyError("Gagal menyimpan tautan media sosial", result.message);
+        notifyError("Failed to save social media link", result.message);
         return;
       }
 
-      notifySuccess("Tautan media sosial berhasil disimpan", result.message);
+      notifySuccess("Social media link saved successfully", result.message);
 
       router.push("/admin/profile");
       router.refresh();
     },
     () => {
       notifyWarning(
-        "Periksa kembali formulir",
-        "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
+        "Review the form",
+        "Complete or correct the highlighted fields before saving your changes.",
       );
     },
   );
@@ -67,11 +67,11 @@ export function SocialLinkForm({ mode, socialLinkId, defaultValues }: SocialLink
           <Input id="label" placeholder="LinkedIn" {...register("label")} />
         </Field>
         <div className="md:col-span-2">
-          <Field label="Tautan" id="url" error={errors.url?.message}>
+          <Field label="URL" id="url" error={errors.url?.message}>
             <Input id="url" type="url" placeholder="https://..." {...register("url")} />
           </Field>
         </div>
-        <Field label="Urutan tampilan" id="displayOrder" error={errors.displayOrder?.message}>
+        <Field label="Display Order" id="displayOrder" error={errors.displayOrder?.message}>
           <Input
             id="displayOrder"
             type="number"
@@ -81,7 +81,7 @@ export function SocialLinkForm({ mode, socialLinkId, defaultValues }: SocialLink
         </Field>
         <label className="flex items-center gap-3 rounded-xl border border-border px-4 py-3 md:self-end">
           <input type="checkbox" className="size-4 accent-primary" {...register("isVisible")} />
-          <span className="text-sm font-medium">Tampilkan pada halaman publik</span>
+          <span className="text-sm font-medium">Show on Public Website</span>
         </label>
       </div>
 
@@ -89,7 +89,7 @@ export function SocialLinkForm({ mode, socialLinkId, defaultValues }: SocialLink
         <Button asChild variant="outline">
           <Link href="/admin/profile">
             <ArrowLeft className="size-4" aria-hidden="true" />
-            Batal
+            Cancel
           </Link>
         </Button>
         <Button type="submit" disabled={isSubmitting}>
@@ -98,7 +98,7 @@ export function SocialLinkForm({ mode, socialLinkId, defaultValues }: SocialLink
           ) : (
             <Save className="size-4" aria-hidden="true" />
           )}
-          {isSubmitting ? "Menyimpan..." : "Simpan tautan media sosial"}
+          {isSubmitting ? "Saving..." : "Save Social Media Link"}
         </Button>
       </div>
     </form>

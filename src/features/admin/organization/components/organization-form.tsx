@@ -53,23 +53,23 @@ export function OrganizationForm({ mode, organizationId, defaultValues }: Organi
             ? await updateOrganizationAction(organizationId, values)
             : {
                 ok: false as const,
-                message: "Identitas organisasi tidak ditemukan.",
+                message: "Organization ID was not found.",
               };
 
       if (!result.ok) {
-        notifyError("Gagal menyimpan pengalaman organisasi", result.message);
+        notifyError("Failed to save organization experience", result.message);
         return;
       }
 
-      notifySuccess("Pengalaman organisasi berhasil disimpan", result.message);
+      notifySuccess("Organization experience saved successfully", result.message);
 
       router.push("/admin/organizations");
       router.refresh();
     },
     () => {
       notifyWarning(
-        "Periksa kembali formulir",
-        "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
+        "Review the form",
+        "Complete or correct the highlighted fields before saving your changes.",
       );
     },
   );
@@ -77,19 +77,19 @@ export function OrganizationForm({ mode, organizationId, defaultValues }: Organi
   return (
     <form onSubmit={onSubmit} className="space-y-7" noValidate>
       <div className="grid gap-5 md:grid-cols-2">
-        <Field label="Organisasi" htmlFor="organization" error={errors.organization?.message}>
+        <Field label="Organization" htmlFor="organization" error={errors.organization?.message}>
           <Input id="organization" {...register("organization")} />
         </Field>
 
-        <Field label="Posisi atau jabatan" htmlFor="position" error={errors.position?.message}>
+        <Field label="Position or Title" htmlFor="position" error={errors.position?.message}>
           <Input id="position" {...register("position")} />
         </Field>
 
-        <Field label="Tanggal mulai" htmlFor="startDate" error={errors.startDate?.message}>
+        <Field label="Start Date" htmlFor="startDate" error={errors.startDate?.message}>
           <Input id="startDate" type="date" {...register("startDate")} />
         </Field>
 
-        <Field label="Tanggal selesai" htmlFor="endDate" error={errors.endDate?.message}>
+        <Field label="End Date" htmlFor="endDate" error={errors.endDate?.message}>
           <Input id="endDate" type="date" disabled={isCurrent} {...register("endDate")} />
         </Field>
 
@@ -103,34 +103,34 @@ export function OrganizationForm({ mode, organizationId, defaultValues }: Organi
 
             <span>
               <span className="block text-sm font-medium">
-                Jabatan organisasi masih berlangsung
+                This organization role is ongoing
               </span>
 
               <span className="mt-1 block text-xs text-muted-foreground">
-                Jabatan yang masih berlangsung tidak boleh memiliki tanggal selesai.
+                An ongoing position cannot have an end date.
               </span>
             </span>
           </label>
         </div>
 
         <div className="md:col-span-2">
-          <Field label="Deskripsi" htmlFor="description" error={errors.description?.message}>
+          <Field label="Description" htmlFor="description" error={errors.description?.message}>
             <Textarea id="description" rows={5} {...register("description")} />
           </Field>
         </div>
 
         <div className="md:col-span-2">
           <Field
-            label="Tanggung jawab"
+            label="Responsibilities"
             htmlFor="responsibilitiesText"
             error={errors.responsibilitiesText?.message}
-            hint="Masukkan satu tanggung jawab pada setiap baris."
+            hint="Enter one responsibility per line."
           >
             <Textarea id="responsibilitiesText" rows={7} {...register("responsibilitiesText")} />
           </Field>
         </div>
 
-        <Field label="Urutan tampilan" htmlFor="displayOrder" error={errors.displayOrder?.message}>
+        <Field label="Display Order" htmlFor="displayOrder" error={errors.displayOrder?.message}>
           <Input
             id="displayOrder"
             type="number"
@@ -144,7 +144,7 @@ export function OrganizationForm({ mode, organizationId, defaultValues }: Organi
         <label className="flex items-center gap-3 rounded-xl border border-border px-4 py-3 md:self-end">
           <input type="checkbox" className="size-4 accent-primary" {...register("isVisible")} />
 
-          <span className="text-sm font-medium">Tampilkan pada halaman publik</span>
+          <span className="text-sm font-medium">Show on Public Website</span>
         </label>
       </div>
 
@@ -152,7 +152,7 @@ export function OrganizationForm({ mode, organizationId, defaultValues }: Organi
         <Button asChild variant="outline">
           <Link href="/admin/organizations">
             <ArrowLeft className="size-4" aria-hidden="true" />
-            Batal
+            Cancel
           </Link>
         </Button>
 
@@ -163,7 +163,7 @@ export function OrganizationForm({ mode, organizationId, defaultValues }: Organi
             <Save className="size-4" aria-hidden="true" />
           )}
 
-          {isSubmitting ? "Menyimpan..." : "Simpan pengalaman organisasi"}
+          {isSubmitting ? "Saving..." : "Save Organization Experience"}
         </Button>
       </div>
     </form>

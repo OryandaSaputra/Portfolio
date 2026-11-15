@@ -46,23 +46,23 @@ export function SkillForm({ mode, skillId, categories, defaultValues }: SkillFor
             ? await updateSkillAction(skillId, values)
             : {
                 ok: false as const,
-                message: "Identitas keahlian tidak ditemukan.",
+                message: "Skill ID was not found.",
               };
 
       if (!result.ok) {
-        notifyError("Gagal menyimpan keahlian", result.message);
+        notifyError("Failed to save skill", result.message);
         return;
       }
 
-      notifySuccess("Keahlian berhasil disimpan", result.message);
+      notifySuccess("Skill saved successfully", result.message);
 
       router.push("/admin/skills");
       router.refresh();
     },
     () => {
       notifyWarning(
-        "Periksa kembali formulir",
-        "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
+        "Review the form",
+        "Complete or correct the highlighted fields before saving your changes.",
       );
     },
   );
@@ -71,14 +71,14 @@ export function SkillForm({ mode, skillId, categories, defaultValues }: SkillFor
     <form onSubmit={onSubmit} className="space-y-7" noValidate>
       <div className="grid gap-5 md:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="categoryId">Kategori</Label>
+          <Label htmlFor="categoryId">Category</Label>
 
           <select
             id="categoryId"
             className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground shadow-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50"
             {...register("categoryId")}
           >
-            <option value="">Pilih kategori</option>
+            <option value="">Select a category</option>
 
             {categories.map((category) => (
               <option key={category.id} value={category.id}>
@@ -95,7 +95,7 @@ export function SkillForm({ mode, skillId, categories, defaultValues }: SkillFor
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="name">Nama keahlian</Label>
+          <Label htmlFor="name">Skill Name</Label>
 
           <Input id="name" placeholder="TypeScript" {...register("name")} />
 
@@ -107,12 +107,12 @@ export function SkillForm({ mode, skillId, categories, defaultValues }: SkillFor
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="icon">Nama ikon</Label>
+          <Label htmlFor="icon">Icon Name</Label>
 
-          <Input id="icon" placeholder="Opsional" {...register("icon")} />
+          <Input id="icon" placeholder="Optional" {...register("icon")} />
 
           <p className="text-xs leading-5 text-muted-foreground">
-            Opsional. Isi nama ikon hanya jika ingin menampilkan ikon khusus untuk keahlian ini.
+            Optional. Enter an icon name only if you want to display a custom icon for this skill.
           </p>
 
           {errors.icon?.message ? (
@@ -123,7 +123,7 @@ export function SkillForm({ mode, skillId, categories, defaultValues }: SkillFor
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="displayOrder">Urutan tampilan</Label>
+          <Label htmlFor="displayOrder">Display Order</Label>
 
           <Input
             id="displayOrder"
@@ -144,7 +144,7 @@ export function SkillForm({ mode, skillId, categories, defaultValues }: SkillFor
         <label className="flex items-center gap-3 rounded-xl border border-border px-4 py-3 md:self-end">
           <input type="checkbox" className="size-4 accent-primary" {...register("isVisible")} />
 
-          <span className="text-sm font-medium">Tampilkan pada halaman publik</span>
+          <span className="text-sm font-medium">Show on Public Website</span>
         </label>
       </div>
 
@@ -152,7 +152,7 @@ export function SkillForm({ mode, skillId, categories, defaultValues }: SkillFor
         <Button asChild variant="outline">
           <Link href="/admin/skills">
             <ArrowLeft className="size-4" aria-hidden="true" />
-            Batal
+            Cancel
           </Link>
         </Button>
 
@@ -163,7 +163,7 @@ export function SkillForm({ mode, skillId, categories, defaultValues }: SkillFor
             <Save className="size-4" aria-hidden="true" />
           )}
 
-          {isSubmitting ? "Menyimpan..." : "Simpan keahlian"}
+          {isSubmitting ? "Saving..." : "Save Skill"}
         </Button>
       </div>
     </form>

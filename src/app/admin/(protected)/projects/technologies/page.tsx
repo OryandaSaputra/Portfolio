@@ -14,22 +14,22 @@ export default async function AdminTechnologiesPage() {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Proyek"
-        title="Teknologi"
-        description="Kelola daftar teknologi yang dapat digunakan kembali pada proyek portofolio."
+        eyebrow="Projects"
+        title="Technologies"
+        description="Manage the reusable technology list for portfolio projects."
         actions={
           <>
             <Button asChild variant="outline">
               <Link href="/admin/projects">
                 <ArrowLeft className="size-4" aria-hidden="true" />
-                Proyek
+                Projects
               </Link>
             </Button>
 
             <Button asChild>
               <Link href="/admin/projects/technologies/new">
                 <Plus className="size-4" aria-hidden="true" />
-                Tambah teknologi
+                Add Technology
               </Link>
             </Button>
           </>
@@ -40,14 +40,14 @@ export default async function AdminTechnologiesPage() {
         <div className="rounded-2xl border border-dashed border-border bg-card p-10 text-center">
           <Cpu className="mx-auto size-7 text-muted-foreground" />
 
-          <h2 className="mt-4 font-display text-lg font-semibold">Belum ada teknologi</h2>
+          <h2 className="mt-4 font-display text-lg font-semibold">No technologies yet</h2>
 
           <p className="mt-2 text-sm text-muted-foreground">
-            Tambahkan teknologi terlebih dahulu sebelum menghubungkannya dengan proyek.
+            Add technologies before linking them to projects.
           </p>
 
           <Button asChild className="mt-5">
-            <Link href="/admin/projects/technologies/new">Tambah teknologi</Link>
+            <Link href="/admin/projects/technologies/new">Add Technology</Link>
           </Button>
         </div>
       ) : (
@@ -66,9 +66,9 @@ export default async function AdminTechnologiesPage() {
                     <Button asChild size="sm" variant="outline">
                       <Link
                         href={`/admin/projects/technologies/${technology.id}/edit`}
-                        title={`Ubah informasi teknologi ${technology.name}.`}
+                        title={`Edit technology details for ${technology.name}.`}
                       >
-                        Ubah
+                        Edit
                       </Link>
                     </Button>
 

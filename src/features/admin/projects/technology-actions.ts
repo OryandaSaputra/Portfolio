@@ -32,7 +32,7 @@ export async function createTechnologyAction(
   if (!validation.success) {
     return {
       ok: false,
-      message: "Data teknologi tidak valid. Periksa kembali formulir lalu coba lagi.",
+      message: "Invalid technology data. Review the form and try again.",
     };
   }
 
@@ -43,7 +43,7 @@ export async function createTechnologyAction(
   if (!slug) {
     return {
       ok: false,
-      message: "Nama teknologi tidak dapat diubah menjadi alamat singkat yang valid.",
+      message: "The technology name could not be converted into a valid slug.",
     };
   }
 
@@ -59,7 +59,7 @@ export async function createTechnologyAction(
     if (duplicate) {
       return {
         ok: false,
-        message: "Teknologi dengan nama atau alamat singkat tersebut sudah tersedia.",
+        message: "A technology with this name or slug already exists.",
       };
     }
 
@@ -72,14 +72,14 @@ export async function createTechnologyAction(
 
     return {
       ok: true,
-      message: "Teknologi berhasil ditambahkan.",
+      message: "Technology added successfully.",
     };
   } catch (error) {
     console.error("Failed to create technology.", error);
 
     return {
       ok: false,
-      message: "Teknologi gagal ditambahkan. Silakan coba kembali.",
+      message: "Failed to add technology. Please try again.",
     };
   }
 }
@@ -93,7 +93,7 @@ export async function updateTechnologyAction(
   if (!z.string().uuid().safeParse(id).success) {
     return {
       ok: false,
-      message: "Identitas teknologi tidak valid.",
+      message: "Invalid technology ID.",
     };
   }
 
@@ -102,7 +102,7 @@ export async function updateTechnologyAction(
   if (!validation.success) {
     return {
       ok: false,
-      message: "Data teknologi tidak valid. Periksa kembali formulir lalu coba lagi.",
+      message: "Invalid technology data. Review the form and try again.",
     };
   }
 
@@ -113,7 +113,7 @@ export async function updateTechnologyAction(
   if (!slug) {
     return {
       ok: false,
-      message: "Nama teknologi tidak dapat diubah menjadi alamat singkat yang valid.",
+      message: "The technology name could not be converted into a valid slug.",
     };
   }
 
@@ -131,7 +131,7 @@ export async function updateTechnologyAction(
     if (duplicate) {
       return {
         ok: false,
-        message: "Teknologi dengan nama atau alamat singkat tersebut sudah tersedia.",
+        message: "A technology with this name or slug already exists.",
       };
     }
 
@@ -150,7 +150,7 @@ export async function updateTechnologyAction(
     if (updated.length === 0) {
       return {
         ok: false,
-        message: "Teknologi tidak ditemukan.",
+        message: "Technology not found.",
       };
     }
 
@@ -158,14 +158,14 @@ export async function updateTechnologyAction(
 
     return {
       ok: true,
-      message: "Teknologi berhasil diperbarui.",
+      message: "Technology updated successfully.",
     };
   } catch (error) {
     console.error("Failed to update technology.", error);
 
     return {
       ok: false,
-      message: "Teknologi gagal diperbarui. Silakan coba kembali.",
+      message: "Failed to update technology. Please try again.",
     };
   }
 }
@@ -176,7 +176,7 @@ export async function deleteTechnologyAction(id: string): Promise<AdminMutationR
   if (!z.string().uuid().safeParse(id).success) {
     return {
       ok: false,
-      message: "Identitas teknologi tidak valid.",
+      message: "Invalid technology ID.",
     };
   }
 
@@ -191,7 +191,7 @@ export async function deleteTechnologyAction(id: string): Promise<AdminMutationR
     if ((usage?.total ?? 0) > 0) {
       return {
         ok: false,
-        message: "Lepaskan teknologi ini dari seluruh proyek sebelum menghapusnya.",
+        message: "Remove this technology from all projects before deleting it.",
       };
     }
 
@@ -202,7 +202,7 @@ export async function deleteTechnologyAction(id: string): Promise<AdminMutationR
     if (deleted.length === 0) {
       return {
         ok: false,
-        message: "Teknologi tidak ditemukan.",
+        message: "Technology not found.",
       };
     }
 
@@ -210,14 +210,14 @@ export async function deleteTechnologyAction(id: string): Promise<AdminMutationR
 
     return {
       ok: true,
-      message: "Teknologi berhasil dihapus.",
+      message: "Technology deleted successfully.",
     };
   } catch (error) {
     console.error("Failed to delete technology.", error);
 
     return {
       ok: false,
-      message: "Teknologi gagal dihapus. Silakan coba kembali.",
+      message: "Failed to delete technology. Please try again.",
     };
   }
 }

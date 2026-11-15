@@ -1,53 +1,55 @@
-# Personal Web — Redesign MONOGRAPH × AETHER
+# Personal Website — Redesign Implementation Notes
 
-Arsip ini berisi pembaruan tampilan portofolio publik dengan arah visual MONOGRAPH × AETHER.
+This document records the design direction retained from the previous redesign and the updates made in the latest full audit.
 
-## Arah desain
+## Visual direction
 
-- MONOGRAPH menjadi fondasi visual: warna kertas hangat, tipografi serif editorial, garis pemisah yang halus, ruang yang lega, dan cerita proyek sebagai fokus.
-- AETHER menjadi inspirasi interaksi: cahaya ungu yang lembut, progres linimasa, animasi hover yang ringan, dan tema gelap.
-- Tema terang menjadi tampilan awal. Pengunjung dapat beralih ke tema terang atau gelap. Panel Admin tetap memiliki pilihan tema terang, gelap, dan mengikuti sistem.
-- Hero menggabungkan foto profil dari CMS dengan tipografi nama yang kuat.
+- Editorial portfolio layout with warm neutral surfaces, clear typography, restrained dividers, and generous whitespace.
+- Subtle violet accents and restrained interaction states.
+- Light theme as the public default, with a dark theme option.
+- Profile-led hero section using CMS-managed profile media.
+- Responsive navigation with a compact mobile menu.
 
-## Pembaruan halaman publik
+## Public website
 
-- Urutan halaman utama: Beranda, Proyek, Tentang, Pengalaman, Keahlian, Pendidikan, Sertifikasi, dan Kontak.
-- Navigasi editorial yang responsif dengan menu ringkas pada ponsel.
-- Bagian Proyek kini mengambil seluruh proyek berstatus Terbit. Proyek Unggulan diprioritaskan di urutan awal, tetapi tidak wajib agar proyek dapat tampil.
-- Katalog proyek menampilkan seluruh proyek yang telah dipublikasikan.
-- Pengalaman kerja dan organisasi digabung dalam satu linimasa kronologis yang dapat dibuka untuk melihat detail.
-- Keahlian dikelompokkan berdasarkan kategori tanpa persentase kemampuan yang tidak terukur.
-- Pendidikan dan sertifikasi menggunakan tampilan kredensial yang konsisten.
-- Halaman detail proyek mengikuti sistem visual yang sama.
-- Seluruh label antarmuka, navigasi, tombol, petunjuk, dan pesan sistem menggunakan bahasa Indonesia. Nama teknologi, merek, dan konten yang dimasukkan pemilik melalui CMS tetap mengikuti nama atau teks aslinya.
-- Token warna publik dan tipografi display dibatasi pada `.site-shell` agar panel Admin tetap menggunakan fondasi tema sebelumnya.
+- Main sections: Home, Projects, About, Experience, Skills, Education, Certifications, and Contact.
+- Project listing includes all Published projects; Featured only controls homepage priority.
+- Work and organization experience are presented in a shared timeline.
+- Skills are grouped by category without arbitrary proficiency percentages.
+- Education and certification records use a consistent credential layout.
+- Project case studies share the public design system.
+- Public interface defaults to English. The ID/EN language switcher remains available for visitors who explicitly prefer Indonesian.
+- Portfolio content entered through the CMS remains owner-managed content and is not silently rewritten.
 
-## Perbaikan tombol dan petunjuk
+## Latest project-cover update
 
-Tombol utama memiliki label yang menjelaskan tindakan, atribut aksesibilitas, serta keterangan singkat untuk menjelaskan hasil setelah diklik. Contohnya: membuka detail proyek, mengunjungi situs proyek, melihat kode sumber, membuka CV, dan mengirim email.
+- Featured project, project catalog, project case-study hero, and gallery use a consistent landscape 16:9 presentation.
+- `object-contain` preserves the full cover image and screenshot content.
+- A neutral background handles images whose source dimensions are not 16:9.
+- Contain-fit covers do not zoom on hover, avoiding edge clipping.
 
-## Bagian yang dipertahankan
+## Admin dashboard
 
-- Skema basis data Neon dan seluruh migrasi.
-- Query basis data dan pemuatan data di sisi server.
-- Login Admin, autentikasi, dan alur CRUD CMS.
-- Endpoint unggah media dan integrasi Vercel Blob.
-- Aturan visibilitas detail proyek serta pemisahan konten publik dan privat.
-- Rute publik, tautan sosial, dan kontak yang sudah tersedia.
+- Admin UI labels, form copy, validation, notifications, and confirmation dialogs use English.
+- Dashboard summary includes organization experience records.
+- The unread-message statistic was removed because the Messages inbox workflow is not implemented.
+- Messages remains disabled; public contact links currently open the visitor's email application.
 
-Tidak diperlukan migrasi basis data untuk pembaruan tampilan ini.
+## Preserved functionality
 
-## Cara menerapkan di komputer lokal
+- Neon PostgreSQL schema and existing migrations.
+- Server-side Drizzle queries and data loading.
+- Admin authentication, session management, and CRUD actions.
+- Vercel Blob upload and media cleanup.
+- Project publication and case-study visibility rules.
+- Public routes, social links, and contact links.
 
-1. Cadangkan folder `PersonalWeb-main` yang saat ini digunakan.
-2. Ekstrak arsip ini ke folder baru.
-3. Salin `.env.local` dari proyek lama ke folder proyek baru. Berkas tersebut tidak disertakan karena berisi kredensial rahasia.
-4. Gunakan Node.js 24 sesuai `.nvmrc` dan `package.json`.
-5. Jalankan `npm ci`.
-6. Jalankan `npm run dev`, lalu periksa halaman utama, `/projects`, dan setidaknya satu halaman detail proyek.
-7. Uji login Admin, pengelolaan proyek, dan unggah media sebelum mengganti folder proyek lama.
+No schema migration or dependency change was introduced by this audit.
 
-## Pemeriksaan
+## Apply locally
 
-- Pemeriksaan sintaks TypeScript/TSX tidak menemukan kesalahan parsing.
-- Pemeriksaan penuh lint, typecheck, dan build belum dapat diselesaikan pada lingkungan persiapan karena instalasi dependensi tidak tuntas dan runtime yang tersedia adalah Node.js 22, sedangkan proyek mensyaratkan Node.js 24. Jalankan pemeriksaan normal setelah `npm ci` pada Node.js 24.
+See [INSTALLATION.md](./INSTALLATION.md) for Node.js 24 setup, environment variables, safe database migration, local execution, and Vercel deployment.
+
+## Verification status
+
+TypeScript/TSX syntax parsing completed for 187 files with zero syntax diagnostics. Full lint, typecheck, production build, browser testing, live database verification, and deployment remain pending because the audit runtime used Node.js 22.16.0 (the project requires 24.x), npm registry access failed with `EAI_AGAIN`, and no production service credentials were supplied. Run `npm run check` in the target Node.js 24 environment before production release.

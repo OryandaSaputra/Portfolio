@@ -12,9 +12,9 @@ export default async function AdminLandingPageContentPage() {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Konten Portofolio"
-        title="Konten Landing Page"
-        description="Kelola teks pembuka, judul, deskripsi, tombol, dan visibilitas setiap bagian halaman utama tanpa mengubah kode."
+        eyebrow="Portfolio Content"
+        title="Landing Page Content"
+        description="Manage the homepage introduction, headings, descriptions, buttons, and section visibility without editing code."
         actions={
           <Button asChild variant="outline">
             <Link href="/" target="_blank" rel="noreferrer">
@@ -25,10 +25,10 @@ export default async function AdminLandingPageContentPage() {
         }
       />
       <div className="rounded-xl border border-border bg-muted/30 p-4 text-sm leading-6 text-muted-foreground">
-        Perubahan akan diterapkan pada halaman publik setelah disimpan. Data profil, pengalaman,
-        proyek, pendidikan, keahlian, sertifikasi, foto, dan CV tetap dikelola dari menu
-        masing-masing. Menonaktifkan sebuah bagian hanya menyembunyikannya dari website publik,
-        tidak menghapus datanya.
+        Changes will appear on the public website after saving. Profile, experience,
+        projects, education, skills, certifications, photos, and résumé files are managed in their respective sections. Disabling a section only hides it from the public website;
+        
+        it does not delete its data.
       </div>
       <LandingPageForm defaultValues={content} />
     </div>

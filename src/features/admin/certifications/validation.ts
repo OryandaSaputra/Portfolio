@@ -20,15 +20,15 @@ function isValidIsoDate(value: string): boolean {
 
 const optionalDateSchema = z
   .string()
-  .refine((value) => value === "" || isValidIsoDate(value), "Masukkan tanggal yang valid.");
+  .refine((value) => value === "" || isValidIsoDate(value), "Enter a valid date.");
 
 const optionalUrlSchema = z
   .string()
   .trim()
-  .max(2048, "Tautan sertifikat terlalu panjang.")
+  .max(2048, "Certificate URL is too long.")
   .refine(
     (value) => value === "" || z.string().url().safeParse(value).success,
-    "Masukkan tautan sertifikat yang valid.",
+    "Enter a valid certificate URL.",
   );
 
 export const certificationFormSchema = z
@@ -36,28 +36,28 @@ export const certificationFormSchema = z
     name: z
       .string()
       .trim()
-      .min(2, "Nama sertifikasi wajib diisi.")
-      .max(220, "Nama sertifikasi terlalu panjang."),
+      .min(2, "Certification name is required.")
+      .max(220, "Certification name is too long."),
 
     issuer: z
       .string()
       .trim()
-      .min(2, "Lembaga penerbit wajib diisi.")
-      .max(220, "Nama lembaga penerbit terlalu panjang."),
+      .min(2, "The issuing organization is required.")
+      .max(220, "The issuing organization name is too long."),
 
     issueDate: optionalDateSchema,
 
     expirationDate: optionalDateSchema,
 
-    credentialId: z.string().trim().max(240, "ID sertifikat terlalu panjang."),
+    credentialId: z.string().trim().max(240, "The credential ID is too long."),
 
     credentialUrl: optionalUrlSchema,
 
     displayOrder: z
       .number()
-      .int("Urutan tampilan harus berupa bilangan bulat.")
-      .min(0, "Urutan tampilan tidak boleh negatif.")
-      .max(10000, "Urutan tampilan terlalu besar."),
+      .int("Display order must be an integer.")
+      .min(0, "Display order cannot be negative.")
+      .max(10000, "Display order is too large."),
 
     isVisible: z.boolean(),
   })
@@ -66,7 +66,7 @@ export const certificationFormSchema = z
       context.addIssue({
         code: "custom",
         path: ["expirationDate"],
-        message: "Tanggal kedaluwarsa tidak boleh lebih awal daripada tanggal terbit.",
+        message: "The expiration date cannot be earlier than the issue date.",
       });
     }
   });

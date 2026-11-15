@@ -24,9 +24,9 @@ export function DeleteRecordButton({ itemLabel, action }: DeleteRecordButtonProp
 
     try {
       const confirmed = await confirmDestructiveAction({
-        title: "Hapus data ini?",
-        text: `Data “${itemLabel}” akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.`,
-        confirmText: "Ya, hapus data",
+        title: "Delete this record?",
+        text: `“${itemLabel}” will be permanently deleted. This action cannot be undone.`,
+        confirmText: "Yes, Delete Record",
       });
 
       if (!confirmed) return;
@@ -35,16 +35,16 @@ export function DeleteRecordButton({ itemLabel, action }: DeleteRecordButtonProp
         try {
           const result = await action();
           if (!result.ok) {
-            notifyError("Data gagal dihapus", result.message);
+            notifyError("Failed to delete record", result.message);
             return;
           }
 
-          notifySuccess("Data berhasil dihapus", result.message);
+          notifySuccess("Record deleted successfully", result.message);
           router.refresh();
         } catch {
           notifyError(
-            "Data gagal dihapus",
-            "Terjadi kendala saat menghubungi server. Coba kembali.",
+            "Failed to delete record",
+            "A problem occurred while contacting the server. Please try again.",
           );
         }
       });
@@ -60,15 +60,15 @@ export function DeleteRecordButton({ itemLabel, action }: DeleteRecordButtonProp
       size="sm"
       onClick={handleDelete}
       disabled={isPending || confirming}
-      title={`Hapus data ${itemLabel}. Sistem akan meminta konfirmasi sebelum menghapusnya.`}
-      aria-label={`Hapus data ${itemLabel}`}
+      title={`Delete ${itemLabel}. You will be asked to confirm before it is removed.`}
+      aria-label={`Delete ${itemLabel}`}
     >
       {isPending || confirming ? (
         <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
       ) : (
         <Trash2 className="size-4" aria-hidden="true" />
       )}
-      {isPending ? "Menghapus..." : confirming ? "Menunggu konfirmasi..." : "Hapus"}
+      {isPending ? "Deleting..." : confirming ? "Waiting for confirmation..." : "Delete"}
     </Button>
   );
 }

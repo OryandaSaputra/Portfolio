@@ -43,7 +43,7 @@ export async function createSkillCategoryAction(
   if (!validation.success) {
     return {
       ok: false,
-      message: "Data kategori keahlian tidak valid. Periksa kembali formulir lalu coba lagi.",
+      message: "Invalid skill category data. Review the form and try again.",
     };
   }
 
@@ -53,7 +53,7 @@ export async function createSkillCategoryAction(
   if (!slug) {
     return {
       ok: false,
-      message: "Nama kategori tidak dapat diubah menjadi alamat singkat yang valid.",
+      message: "The category name could not be converted into a valid slug.",
     };
   }
 
@@ -69,7 +69,7 @@ export async function createSkillCategoryAction(
     if (duplicate) {
       return {
         ok: false,
-        message: "Kategori keahlian dengan nama atau alamat singkat tersebut sudah tersedia.",
+        message: "A skill category with this name or slug already exists.",
       };
     }
 
@@ -84,14 +84,14 @@ export async function createSkillCategoryAction(
 
     return {
       ok: true,
-      message: "Kategori keahlian berhasil ditambahkan.",
+      message: "Skill category added successfully.",
     };
   } catch (error) {
     console.error("Failed to create skill category.", error);
 
     return {
       ok: false,
-      message: "Kategori keahlian gagal ditambahkan. Silakan coba kembali.",
+      message: "Failed to add skill category. Please try again.",
     };
   }
 }
@@ -105,7 +105,7 @@ export async function updateSkillCategoryAction(
   if (!z.string().uuid().safeParse(id).success) {
     return {
       ok: false,
-      message: "Identitas kategori keahlian tidak valid.",
+      message: "Invalid skill category ID.",
     };
   }
 
@@ -114,7 +114,7 @@ export async function updateSkillCategoryAction(
   if (!validation.success) {
     return {
       ok: false,
-      message: "Data kategori keahlian tidak valid. Periksa kembali formulir lalu coba lagi.",
+      message: "Invalid skill category data. Review the form and try again.",
     };
   }
 
@@ -124,7 +124,7 @@ export async function updateSkillCategoryAction(
   if (!slug) {
     return {
       ok: false,
-      message: "Nama kategori tidak dapat diubah menjadi alamat singkat yang valid.",
+      message: "The category name could not be converted into a valid slug.",
     };
   }
 
@@ -142,7 +142,7 @@ export async function updateSkillCategoryAction(
     if (duplicate) {
       return {
         ok: false,
-        message: "Kategori keahlian dengan nama atau alamat singkat tersebut sudah tersedia.",
+        message: "A skill category with this name or slug already exists.",
       };
     }
 
@@ -163,7 +163,7 @@ export async function updateSkillCategoryAction(
     if (updated.length === 0) {
       return {
         ok: false,
-        message: "Kategori keahlian tidak ditemukan.",
+        message: "Skill category not found.",
       };
     }
 
@@ -171,14 +171,14 @@ export async function updateSkillCategoryAction(
 
     return {
       ok: true,
-      message: "Kategori keahlian berhasil diperbarui.",
+      message: "Skill category updated successfully.",
     };
   } catch (error) {
     console.error("Failed to update skill category.", error);
 
     return {
       ok: false,
-      message: "Kategori keahlian gagal diperbarui. Silakan coba kembali.",
+      message: "Failed to update skill category. Please try again.",
     };
   }
 }
@@ -189,7 +189,7 @@ export async function deleteSkillCategoryAction(id: string): Promise<AdminMutati
   if (!z.string().uuid().safeParse(id).success) {
     return {
       ok: false,
-      message: "Identitas kategori keahlian tidak valid.",
+      message: "Invalid skill category ID.",
     };
   }
 
@@ -205,7 +205,7 @@ export async function deleteSkillCategoryAction(id: string): Promise<AdminMutati
       return {
         ok: false,
         message:
-          "Pindahkan atau hapus seluruh keahlian dalam kategori ini sebelum menghapus kategorinya.",
+          "Move or delete all skills in this category before deleting the category.",
       };
     }
 
@@ -216,7 +216,7 @@ export async function deleteSkillCategoryAction(id: string): Promise<AdminMutati
     if (deleted.length === 0) {
       return {
         ok: false,
-        message: "Kategori keahlian tidak ditemukan.",
+        message: "Skill category not found.",
       };
     }
 
@@ -224,14 +224,14 @@ export async function deleteSkillCategoryAction(id: string): Promise<AdminMutati
 
     return {
       ok: true,
-      message: "Kategori keahlian berhasil dihapus.",
+      message: "Skill category deleted successfully.",
     };
   } catch (error) {
     console.error("Failed to delete skill category.", error);
 
     return {
       ok: false,
-      message: "Kategori keahlian gagal dihapus. Silakan coba kembali.",
+      message: "Failed to delete skill category. Please try again.",
     };
   }
 }
@@ -244,7 +244,7 @@ export async function createSkillAction(input: SkillFormValues): Promise<AdminMu
   if (!validation.success) {
     return {
       ok: false,
-      message: "Data keahlian tidak valid. Periksa kembali formulir lalu coba lagi.",
+      message: "Invalid skill data. Review the form and try again.",
     };
   }
 
@@ -262,7 +262,7 @@ export async function createSkillAction(input: SkillFormValues): Promise<AdminMu
     if (!category) {
       return {
         ok: false,
-        message: "Kategori keahlian yang dipilih tidak tersedia.",
+        message: "The selected skill category is not available.",
       };
     }
 
@@ -277,7 +277,7 @@ export async function createSkillAction(input: SkillFormValues): Promise<AdminMu
     if (duplicate) {
       return {
         ok: false,
-        message: "Keahlian ini sudah tersedia dalam kategori yang dipilih.",
+        message: "This skill already exists in the selected category.",
       };
     }
 
@@ -293,14 +293,14 @@ export async function createSkillAction(input: SkillFormValues): Promise<AdminMu
 
     return {
       ok: true,
-      message: "Keahlian berhasil ditambahkan.",
+      message: "Skill added successfully.",
     };
   } catch (error) {
     console.error("Failed to create skill.", error);
 
     return {
       ok: false,
-      message: "Keahlian gagal ditambahkan. Silakan coba kembali.",
+      message: "Failed to add skill. Please try again.",
     };
   }
 }
@@ -314,7 +314,7 @@ export async function updateSkillAction(
   if (!z.string().uuid().safeParse(id).success) {
     return {
       ok: false,
-      message: "Identitas keahlian tidak valid.",
+      message: "Invalid skill ID.",
     };
   }
 
@@ -323,7 +323,7 @@ export async function updateSkillAction(
   if (!validation.success) {
     return {
       ok: false,
-      message: "Data keahlian tidak valid. Periksa kembali formulir lalu coba lagi.",
+      message: "Invalid skill data. Review the form and try again.",
     };
   }
 
@@ -341,7 +341,7 @@ export async function updateSkillAction(
     if (!category) {
       return {
         ok: false,
-        message: "Kategori keahlian yang dipilih tidak tersedia.",
+        message: "The selected skill category is not available.",
       };
     }
 
@@ -358,7 +358,7 @@ export async function updateSkillAction(
     if (duplicate) {
       return {
         ok: false,
-        message: "Keahlian ini sudah tersedia dalam kategori yang dipilih.",
+        message: "This skill already exists in the selected category.",
       };
     }
 
@@ -380,7 +380,7 @@ export async function updateSkillAction(
     if (updated.length === 0) {
       return {
         ok: false,
-        message: "Keahlian tidak ditemukan.",
+        message: "Skill not found.",
       };
     }
 
@@ -388,14 +388,14 @@ export async function updateSkillAction(
 
     return {
       ok: true,
-      message: "Keahlian berhasil diperbarui.",
+      message: "Skill updated successfully.",
     };
   } catch (error) {
     console.error("Failed to update skill.", error);
 
     return {
       ok: false,
-      message: "Keahlian gagal diperbarui. Silakan coba kembali.",
+      message: "Failed to update skill. Please try again.",
     };
   }
 }
@@ -406,7 +406,7 @@ export async function deleteSkillAction(id: string): Promise<AdminMutationResult
   if (!z.string().uuid().safeParse(id).success) {
     return {
       ok: false,
-      message: "Identitas keahlian tidak valid.",
+      message: "Invalid skill ID.",
     };
   }
 
@@ -418,7 +418,7 @@ export async function deleteSkillAction(id: string): Promise<AdminMutationResult
     if (deleted.length === 0) {
       return {
         ok: false,
-        message: "Keahlian tidak ditemukan.",
+        message: "Skill not found.",
       };
     }
 
@@ -426,14 +426,14 @@ export async function deleteSkillAction(id: string): Promise<AdminMutationResult
 
     return {
       ok: true,
-      message: "Keahlian berhasil dihapus.",
+      message: "Skill deleted successfully.",
     };
   } catch (error) {
     console.error("Failed to delete skill.", error);
 
     return {
       ok: false,
-      message: "Keahlian gagal dihapus. Silakan coba kembali.",
+      message: "Failed to delete skill. Please try again.",
     };
   }
 }

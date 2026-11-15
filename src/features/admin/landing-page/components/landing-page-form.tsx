@@ -36,16 +36,16 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
       const result = await saveLandingPageContentAction(values);
 
       if (!result.ok) {
-        notifyError("Gagal menyimpan konten", result.message);
+        notifyError("Failed to save content", result.message);
         return;
       }
 
-      notifySuccess("Konten landing page diperbarui", result.message);
+      notifySuccess("Landing page content updated", result.message);
     },
     () => {
       notifyWarning(
-        "Periksa kembali formulir",
-        "Lengkapi atau perbaiki kolom yang ditandai sebelum menyimpan perubahan.",
+        "Review the form",
+        "Complete or correct the highlighted fields before saving your changes.",
       );
     },
   );
@@ -54,31 +54,31 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
     <form onSubmit={onSubmit} className="space-y-6" noValidate>
       <Card>
         <CardHeader>
-          <CardTitle>Hero dan tombol pembuka</CardTitle>
+          <CardTitle>Hero & Primary Actions</CardTitle>
           <CardDescription>
-            Atur teks tombol dan keterangan yang tampil di bagian pertama halaman utama. Nama,
-            jabatan, foto, dan perkenalan tetap dikelola dari menu Profil dan Media.
+            Configure the button labels and descriptions shown in the homepage hero. Manage the
+            name, title, photo, and introduction in the Profile and Media sections.
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-5 md:grid-cols-2">
           <Field
-            label="Label tombol utama"
+            label="Primary Button Label"
             htmlFor="hero-primary-label"
             error={errors.hero?.primaryCtaLabel?.message}
           >
             <Input id="hero-primary-label" {...register("hero.primaryCtaLabel")} />
           </Field>
           <Field
-            label="Tujuan tombol utama"
+            label="Primary Button Destination"
             htmlFor="hero-primary-href"
             error={errors.hero?.primaryCtaHref?.message}
-            hint="Contoh: #projects, #contact, /projects, atau https://contoh.com"
+            hint="Example: #projects, #contact, /projects, or https://example.com"
           >
             <Input id="hero-primary-href" {...register("hero.primaryCtaHref")} />
           </Field>
           <div className="md:col-span-2">
             <Field
-              label="Keterangan tombol utama"
+              label="Primary Button Description"
               htmlFor="hero-primary-description"
               error={errors.hero?.primaryCtaDescription?.message}
             >
@@ -90,28 +90,28 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
             </Field>
           </div>
           <Field
-            label="Label tombol CV"
+            label="Résumé Button Label"
             htmlFor="hero-cv-label"
             error={errors.hero?.cvCtaLabel?.message}
           >
             <Input id="hero-cv-label" {...register("hero.cvCtaLabel")} />
           </Field>
           <Field
-            label="Label tombol email"
+            label="Email Button Label"
             htmlFor="hero-email-label"
             error={errors.hero?.emailCtaLabel?.message}
           >
             <Input id="hero-email-label" {...register("hero.emailCtaLabel")} />
           </Field>
           <Field
-            label="Keterangan tombol CV"
+            label="Résumé Button Description"
             htmlFor="hero-cv-description"
             error={errors.hero?.cvCtaDescription?.message}
           >
             <Textarea id="hero-cv-description" rows={2} {...register("hero.cvCtaDescription")} />
           </Field>
           <Field
-            label="Keterangan tombol email"
+            label="Email Button Description"
             htmlFor="hero-email-description"
             error={errors.hero?.emailCtaDescription?.message}
           >
@@ -122,7 +122,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
             />
           </Field>
           <Field
-            label="Label fokus pada foto profil"
+            label="Profile Photo Focus Label"
             htmlFor="hero-focus-label"
             error={errors.hero?.focusLabel?.message}
           >
@@ -133,16 +133,16 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
 
       <Card>
         <CardHeader>
-          <CardTitle>Urutan section landing page</CardTitle>
+          <CardTitle>Landing Page Section Order</CardTitle>
           <CardDescription>
-            Tentukan posisi setiap bagian setelah Hero. Gunakan angka 1 sampai 7 dan pastikan setiap
-            angka hanya dipakai satu kali.
+            Set the order of each section after the hero. Use numbers 1 through 7, and make sure
+            each number is used only once.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <Field
-              label="Urutan Proyek"
+              label="Projects Order"
               htmlFor="order-projects"
               error={errors.sectionOrder?.projects?.message}
             >
@@ -155,7 +155,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
               />
             </Field>
             <Field
-              label="Urutan Tentang Saya"
+              label="About Section Order"
               htmlFor="order-about"
               error={errors.sectionOrder?.about?.message}
             >
@@ -168,7 +168,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
               />
             </Field>
             <Field
-              label="Urutan Pengalaman"
+              label="Experience Section Order"
               htmlFor="order-experience"
               error={errors.sectionOrder?.experience?.message}
             >
@@ -181,7 +181,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
               />
             </Field>
             <Field
-              label="Urutan Keahlian"
+              label="Skills Section Order"
               htmlFor="order-skills"
               error={errors.sectionOrder?.skills?.message}
             >
@@ -194,7 +194,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
               />
             </Field>
             <Field
-              label="Urutan Pendidikan"
+              label="Education Section Order"
               htmlFor="order-education"
               error={errors.sectionOrder?.education?.message}
             >
@@ -207,7 +207,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
               />
             </Field>
             <Field
-              label="Urutan Sertifikasi"
+              label="Certifications Section Order"
               htmlFor="order-certifications"
               error={errors.sectionOrder?.certifications?.message}
             >
@@ -220,7 +220,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
               />
             </Field>
             <Field
-              label="Urutan Kontak"
+              label="Contact Section Order"
               htmlFor="order-contact"
               error={errors.sectionOrder?.contact?.message}
             >
@@ -242,30 +242,30 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
       </Card>
 
       <SectionCard
-        title="Tentang Saya"
-        description="Judul, deskripsi pengantar, dan tautan menuju bagian perjalanan profesional."
+        title="About Me"
+        description="Heading, introductory description, and link to the professional journey section."
         visible={register("about.visible")}
-        visibleLabel="Tampilkan section Tentang Saya"
+        visibleLabel="Show About Section"
       >
         <div className="grid gap-5 md:grid-cols-2">
-          <Field label="Label kecil" htmlFor="about-eyebrow" error={errors.about?.eyebrow?.message}>
+          <Field label="Eyebrow Label" htmlFor="about-eyebrow" error={errors.about?.eyebrow?.message}>
             <Input id="about-eyebrow" {...register("about.eyebrow")} />
           </Field>
           <Field
-            label="Nomor/index section"
+            label="Section Index"
             htmlFor="about-index"
             error={errors.about?.index?.message}
           >
             <Input id="about-index" {...register("about.index")} />
           </Field>
           <div className="md:col-span-2">
-            <Field label="Judul section" htmlFor="about-title" error={errors.about?.title?.message}>
+            <Field label="Section title" htmlFor="about-title" error={errors.about?.title?.message}>
               <Input id="about-title" {...register("about.title")} />
             </Field>
           </div>
           <div className="md:col-span-2">
             <Field
-              label="Deskripsi pengantar"
+              label="Introductory description"
               htmlFor="about-description"
               error={errors.about?.description?.message}
             >
@@ -273,14 +273,14 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
             </Field>
           </div>
           <Field
-            label="Teks tautan"
+            label="Link Text"
             htmlFor="about-link-label"
             error={errors.about?.linkLabel?.message}
           >
             <Input id="about-link-label" {...register("about.linkLabel")} />
           </Field>
           <Field
-            label="Tujuan tautan"
+            label="Link Destination"
             htmlFor="about-link-href"
             error={errors.about?.linkHref?.message}
           >
@@ -290,21 +290,21 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
       </SectionCard>
 
       <SectionCard
-        title="Proyek"
-        description="Kontrol judul, deskripsi, teks katalog, dan pesan saat belum ada proyek terbit."
+        title="Projects"
+        description="Manage the title, description, catalog text, and empty-state message for unpublished projects."
         visible={register("projects.visible")}
-        visibleLabel="Tampilkan section Proyek"
+        visibleLabel="Show Projects Section"
       >
         <div className="grid gap-5 md:grid-cols-2">
           <Field
-            label="Label kecil"
+            label="Eyebrow Label"
             htmlFor="projects-eyebrow"
             error={errors.projects?.eyebrow?.message}
           >
             <Input id="projects-eyebrow" {...register("projects.eyebrow")} />
           </Field>
           <Field
-            label="Nomor/index section"
+            label="Section Index"
             htmlFor="projects-index"
             error={errors.projects?.index?.message}
           >
@@ -312,7 +312,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
           </Field>
           <div className="md:col-span-2">
             <Field
-              label="Judul section"
+              label="Section title"
               htmlFor="projects-title"
               error={errors.projects?.title?.message}
             >
@@ -321,7 +321,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
           </div>
           <div className="md:col-span-2">
             <Field
-              label="Deskripsi section"
+              label="Section description"
               htmlFor="projects-description"
               error={errors.projects?.description?.message}
             >
@@ -329,21 +329,21 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
             </Field>
           </div>
           <Field
-            label="Judul saat belum ada proyek"
+            label="Empty-state title"
             htmlFor="projects-empty-title"
             error={errors.projects?.emptyTitle?.message}
           >
             <Input id="projects-empty-title" {...register("projects.emptyTitle")} />
           </Field>
           <Field
-            label="Teks tombol katalog"
+            label="Project Catalog Button Text"
             htmlFor="projects-all-label"
             error={errors.projects?.allProjectsLabel?.message}
           >
             <Input id="projects-all-label" {...register("projects.allProjectsLabel")} />
           </Field>
           <Field
-            label="Deskripsi saat belum ada proyek"
+            label="Empty-state description"
             htmlFor="projects-empty-description"
             error={errors.projects?.emptyDescription?.message}
           >
@@ -354,7 +354,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
             />
           </Field>
           <Field
-            label="Keterangan tombol katalog"
+            label="Project Catalog Button Description"
             htmlFor="projects-all-description"
             error={errors.projects?.allProjectsDescription?.message}
           >
@@ -366,7 +366,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
           </Field>
           <div className="md:col-span-2">
             <Field
-              label="Catatan status proyek kosong"
+              label="Empty project state note"
               htmlFor="projects-empty-note"
               error={errors.projects?.emptyNote?.message}
             >
@@ -377,21 +377,21 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
       </SectionCard>
 
       <SectionCard
-        title="Pengalaman dan Organisasi"
-        description="Teks pengantar untuk linimasa pengalaman kerja dan organisasi."
+        title="Experience & Organizations"
+        description="Introductory text for the work and organizational experience timeline."
         visible={register("experience.visible")}
-        visibleLabel="Tampilkan section Pengalaman"
+        visibleLabel="Show Experience Section"
       >
         <div className="grid gap-5 md:grid-cols-2">
           <Field
-            label="Label kecil"
+            label="Eyebrow Label"
             htmlFor="experience-eyebrow"
             error={errors.experience?.eyebrow?.message}
           >
             <Input id="experience-eyebrow" {...register("experience.eyebrow")} />
           </Field>
           <Field
-            label="Nomor/index section"
+            label="Section Index"
             htmlFor="experience-index"
             error={errors.experience?.index?.message}
           >
@@ -399,7 +399,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
           </Field>
           <div className="md:col-span-2">
             <Field
-              label="Judul section"
+              label="Section title"
               htmlFor="experience-title"
               error={errors.experience?.title?.message}
             >
@@ -408,7 +408,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
           </div>
           <div className="md:col-span-2">
             <Field
-              label="Deskripsi section"
+              label="Section description"
               htmlFor="experience-description"
               error={errors.experience?.description?.message}
             >
@@ -423,21 +423,21 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
       </SectionCard>
 
       <SectionCard
-        title="Keahlian"
-        description="Teks pengantar untuk daftar kategori keahlian dan perangkat."
+        title="Skills"
+        description="Introductory text for skill categories and tools."
         visible={register("skills.visible")}
-        visibleLabel="Tampilkan section Keahlian"
+        visibleLabel="Show Skills Section"
       >
         <div className="grid gap-5 md:grid-cols-2">
           <Field
-            label="Label kecil"
+            label="Eyebrow Label"
             htmlFor="skills-eyebrow"
             error={errors.skills?.eyebrow?.message}
           >
             <Input id="skills-eyebrow" {...register("skills.eyebrow")} />
           </Field>
           <Field
-            label="Nomor/index section"
+            label="Section Index"
             htmlFor="skills-index"
             error={errors.skills?.index?.message}
           >
@@ -445,7 +445,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
           </Field>
           <div className="md:col-span-2">
             <Field
-              label="Judul section"
+              label="Section title"
               htmlFor="skills-title"
               error={errors.skills?.title?.message}
             >
@@ -454,7 +454,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
           </div>
           <div className="md:col-span-2">
             <Field
-              label="Deskripsi section"
+              label="Section description"
               htmlFor="skills-description"
               error={errors.skills?.description?.message}
             >
@@ -465,21 +465,21 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
       </SectionCard>
 
       <SectionCard
-        title="Pendidikan"
-        description="Teks judul bagian riwayat pendidikan."
+        title="Education"
+        description="Heading text for the education history section."
         visible={register("education.visible")}
-        visibleLabel="Tampilkan section Pendidikan"
+        visibleLabel="Show Education Section"
       >
         <div className="grid gap-5 md:grid-cols-2">
           <Field
-            label="Label kecil"
+            label="Eyebrow Label"
             htmlFor="education-eyebrow"
             error={errors.education?.eyebrow?.message}
           >
             <Input id="education-eyebrow" {...register("education.eyebrow")} />
           </Field>
           <Field
-            label="Nomor/index section"
+            label="Section Index"
             htmlFor="education-index"
             error={errors.education?.index?.message}
           >
@@ -487,7 +487,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
           </Field>
           <div className="md:col-span-2">
             <Field
-              label="Judul section"
+              label="Section title"
               htmlFor="education-title"
               error={errors.education?.title?.message}
             >
@@ -498,21 +498,21 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
       </SectionCard>
 
       <SectionCard
-        title="Sertifikasi"
-        description="Teks judul dan deskripsi bagian sertifikasi profesional."
+        title="Certifications"
+        description="Heading and description for the professional certifications section."
         visible={register("certifications.visible")}
-        visibleLabel="Tampilkan section Sertifikasi"
+        visibleLabel="Show Certifications Section"
       >
         <div className="grid gap-5 md:grid-cols-2">
           <Field
-            label="Label kecil"
+            label="Eyebrow Label"
             htmlFor="certifications-eyebrow"
             error={errors.certifications?.eyebrow?.message}
           >
             <Input id="certifications-eyebrow" {...register("certifications.eyebrow")} />
           </Field>
           <Field
-            label="Nomor/index section"
+            label="Section Index"
             htmlFor="certifications-index"
             error={errors.certifications?.index?.message}
           >
@@ -520,7 +520,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
           </Field>
           <div className="md:col-span-2">
             <Field
-              label="Judul section"
+              label="Section title"
               htmlFor="certifications-title"
               error={errors.certifications?.title?.message}
             >
@@ -529,7 +529,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
           </div>
           <div className="md:col-span-2">
             <Field
-              label="Deskripsi section"
+              label="Section description"
               htmlFor="certifications-description"
               error={errors.certifications?.description?.message}
             >
@@ -544,21 +544,21 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
       </SectionCard>
 
       <SectionCard
-        title="Kontak"
-        description="Atur ajakan berkomunikasi yang tampil menjelang akhir halaman."
+        title="Contact"
+        description="Configure the contact call to action near the bottom of the page."
         visible={register("contact.visible")}
-        visibleLabel="Tampilkan section Kontak"
+        visibleLabel="Show Contact Section"
       >
         <div className="grid gap-5 md:grid-cols-2">
           <Field
-            label="Label kecil"
+            label="Eyebrow Label"
             htmlFor="contact-eyebrow"
             error={errors.contact?.eyebrow?.message}
           >
             <Input id="contact-eyebrow" {...register("contact.eyebrow")} />
           </Field>
           <Field
-            label="Label tombol"
+            label="Button Label"
             htmlFor="contact-button-label"
             error={errors.contact?.buttonLabel?.message}
           >
@@ -566,7 +566,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
           </Field>
           <div className="md:col-span-2">
             <Field
-              label="Judul section"
+              label="Section title"
               htmlFor="contact-title"
               error={errors.contact?.title?.message}
             >
@@ -575,7 +575,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
           </div>
           <div className="md:col-span-2">
             <Field
-              label="Deskripsi section"
+              label="Section description"
               htmlFor="contact-description"
               error={errors.contact?.description?.message}
             >
@@ -583,7 +583,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
             </Field>
           </div>
           <Field
-            label="Keterangan tombol"
+            label="Button Description"
             htmlFor="contact-button-description"
             error={errors.contact?.buttonDescription?.message}
           >
@@ -594,7 +594,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
             />
           </Field>
           <Field
-            label="Label media sosial"
+            label="Social Media Label"
             htmlFor="contact-social-label"
             error={errors.contact?.socialLabel?.message}
           >
@@ -610,7 +610,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
           ) : (
             <Save className="size-4" aria-hidden="true" />
           )}
-          {isSubmitting ? "Menyimpan..." : "Simpan seluruh konten landing page"}
+          {isSubmitting ? "Saving..." : "Save All Landing Page Content"}
         </Button>
       </div>
     </form>

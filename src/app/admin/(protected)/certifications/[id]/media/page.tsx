@@ -31,14 +31,14 @@ export default async function CertificationMediaPage({ params }: CertificationMe
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Sertifikasi"
-        title="Gambar sertifikat"
+        eyebrow="Certifications"
+        title="Certificate Image"
         description={data.certification.name}
         actions={
           <Button asChild variant="outline">
             <Link href={`/admin/certifications/${id}/edit`}>
               <ArrowLeft className="size-4" aria-hidden="true" />
-              Kembali ke sertifikasi
+              Back to Certifications
             </Link>
           </Button>
         }
@@ -49,8 +49,8 @@ export default async function CertificationMediaPage({ params }: CertificationMe
           <SingleMediaManager
             kind="certification-image"
             targetId={data.certification.id}
-            title="Gambar sertifikat"
-            description="Unggah gambar sertifikat yang jelas agar dapat ditampilkan pada bagian Sertifikasi."
+            title="Certificate Image"
+            description="Upload a clear certificate image to display in the Certifications section."
             current={data.media}
           />
         </CardContent>

@@ -16,12 +16,12 @@ function isValidIsoDate(value: string): boolean {
 
 export const organizationFormSchema = z
   .object({
-    organization: z.string().trim().min(2, "Nama organisasi wajib diisi.").max(200),
-    position: z.string().trim().min(2, "Posisi atau jabatan wajib diisi.").max(200),
-    startDate: z.string().refine(isValidIsoDate, "Masukkan tanggal yang valid."),
+    organization: z.string().trim().min(2, "Organization name is required.").max(200),
+    position: z.string().trim().min(2, "Position or Title is required.").max(200),
+    startDate: z.string().refine(isValidIsoDate, "Enter a valid date."),
     endDate: z
       .string()
-      .refine((value) => value === "" || isValidIsoDate(value), "Masukkan tanggal yang valid."),
+      .refine((value) => value === "" || isValidIsoDate(value), "Enter a valid date."),
     isCurrent: z.boolean(),
     description: z.string().trim().max(4000),
     responsibilitiesText: z.string().max(8000),
@@ -33,7 +33,7 @@ export const organizationFormSchema = z
       context.addIssue({
         code: "custom",
         path: ["endDate"],
-        message: "Jabatan organisasi yang masih berlangsung tidak boleh memiliki tanggal selesai.",
+        message: "An ongoing organization role cannot have an end date.",
       });
     }
 
@@ -41,7 +41,7 @@ export const organizationFormSchema = z
       context.addIssue({
         code: "custom",
         path: ["endDate"],
-        message: "Tanggal selesai tidak boleh lebih awal daripada tanggal mulai.",
+        message: "The end date cannot be earlier than the start date.",
       });
     }
   });

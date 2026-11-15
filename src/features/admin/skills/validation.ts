@@ -4,34 +4,34 @@ export const skillCategoryFormSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(2, "Nama kategori wajib diisi.")
-    .max(120, "Nama kategori terlalu panjang."),
+    .min(2, "Category name is required.")
+    .max(120, "Category name is too long."),
 
   displayOrder: z
     .number()
-    .int("Urutan tampilan harus berupa bilangan bulat.")
-    .min(0, "Urutan tampilan tidak boleh negatif.")
-    .max(10000, "Urutan tampilan terlalu besar."),
+    .int("Display order must be an integer.")
+    .min(0, "Display order cannot be negative.")
+    .max(10000, "Display order is too large."),
 
   isVisible: z.boolean(),
 });
 
 export const skillFormSchema = z.object({
-  categoryId: z.string().uuid("Pilih kategori keahlian yang valid."),
+  categoryId: z.string().uuid("Select a valid skill category."),
 
   name: z
     .string()
     .trim()
-    .min(1, "Nama keahlian wajib diisi.")
-    .max(160, "Nama keahlian terlalu panjang."),
+    .min(1, "Skill name is required.")
+    .max(160, "Skill name is too long."),
 
-  icon: z.string().trim().max(120, "Identitas ikon terlalu panjang."),
+  icon: z.string().trim().max(120, "Icon identifier is too long."),
 
   displayOrder: z
     .number()
-    .int("Urutan tampilan harus berupa bilangan bulat.")
-    .min(0, "Urutan tampilan tidak boleh negatif.")
-    .max(10000, "Urutan tampilan terlalu besar."),
+    .int("Display order must be an integer.")
+    .min(0, "Display order cannot be negative.")
+    .max(10000, "Display order is too large."),
 
   isVisible: z.boolean(),
 });

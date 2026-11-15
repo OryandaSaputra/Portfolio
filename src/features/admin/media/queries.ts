@@ -57,7 +57,7 @@ export async function getAdminMediaOverview() {
   }
 
   if (profile) {
-    addUsage(profile.profileImageMediaId, "Foto profil");
+    addUsage(profile.profileImageMediaId, "Profile Photo");
 
     addUsage(profile.cvMediaId, "CV");
   }
@@ -69,7 +69,7 @@ export async function getAdminMediaOverview() {
   for (const image of projectImageRefs) {
     addUsage(
       image.mediaAssetId,
-      `Proyek: ${image.projectName} (${image.imageType === "cover" ? "Sampul" : "Tangkapan layar"})`,
+      `Proyek: ${image.projectName} (${image.imageType === "cover" ? "Cover" : "Screenshot"})`,
     );
   }
 

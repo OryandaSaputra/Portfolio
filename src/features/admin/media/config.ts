@@ -54,14 +54,14 @@ export function getUploadPathPrefix(kind: MediaUploadKind, targetId?: string): s
 
     case "certification-image":
       if (!targetId) {
-        throw new Error("Data sertifikasi tujuan wajib tersedia.");
+        throw new Error("The target certification record must exist.");
       }
 
       return `portfolio/certifications/${targetId}/`;
 
     case "project-image":
       if (!targetId) {
-        throw new Error("Data proyek tujuan wajib tersedia.");
+        throw new Error("The target project record must exist.");
       }
 
       return `portfolio/projects/${targetId}/`;

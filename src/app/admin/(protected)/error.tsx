@@ -15,8 +15,8 @@ type ProtectedAdminErrorProps = {
 export default function ProtectedAdminError({ reset }: ProtectedAdminErrorProps) {
   return (
     <ErrorState
-      title="Gagal memuat konten panel administrasi"
-      description="Panel administrasi gagal memuat data yang diminta. Silakan coba kembali. Informasi internal basis data atau server tidak ditampilkan."
+      title="Unable to load admin content"
+      description="The admin dashboard could not load the requested data. Please try again. Internal database and server details are not exposed."
       action={
         <Button type="button" variant="outline" onClick={reset}>
           <RotateCcw className="size-4" aria-hidden="true" />

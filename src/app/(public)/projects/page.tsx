@@ -12,16 +12,16 @@ import { getPublicSiteShellData } from "@/features/public/site/queries";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Proyek dan Karya",
+  title: "Projects & Work",
   description:
-    "Jelajahi proyek Oryanda Saputra, termasuk peran, teknologi, proses pengerjaan, dan hasil yang dikembangkan.",
+    "Explore Oryanda Saputra’s projects, including roles, technologies, development processes, and outcomes.",
   alternates: { canonical: "/projects" },
   openGraph: {
     type: "website",
-    locale: "id_ID",
-    title: "Proyek dan Karya | Oryanda Saputra",
+    locale: "en_US",
+    title: "Projects & Work | Oryanda Saputra",
     description:
-      "Jelajahi proyek Oryanda Saputra, termasuk peran, teknologi, proses pengerjaan, dan hasil yang dikembangkan.",
+      "Explore Oryanda Saputra’s projects, including roles, technologies, development processes, and outcomes.",
     url: "/projects",
   },
 };
@@ -42,7 +42,10 @@ export default async function ProjectsPage() {
     getPublicSiteShellData(),
     cookies(),
   ]);
-  const initialLanguage = cookieStore.get("oryanda-portfolio-language")?.value === "en" ? "en" : "id";
+  const savedLanguage = cookieStore.get("oryanda-portfolio-language")?.value;
+  const initialLanguage = savedLanguage === "id" || savedLanguage === "en"
+    ? savedLanguage
+    : "en";
 
   return (
     <PublicI18nProvider initialLanguage={initialLanguage}>

@@ -62,7 +62,7 @@ export function FeaturedProjectsSection({ projects, content }: FeaturedProjectsS
         </div>
 
         <article className="project-card group mt-7 grid overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-card)] lg:grid-cols-[1.08fr_0.92fr]">
-          <div className="project-visual aspect-[16/10] min-h-[15rem] lg:aspect-auto lg:min-h-[23rem]">
+          <div className="project-visual aspect-video self-start bg-muted lg:aspect-video lg:min-h-0">
             {featured.cover ? (
               <Image
                 src={featured.cover.url}
@@ -70,7 +70,8 @@ export function FeaturedProjectsSection({ projects, content }: FeaturedProjectsS
                 fill
                 priority
                 sizes="(min-width: 1024px) 54vw, 100vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.035]"
+                quality={85}
+                className="object-contain transition-opacity duration-300 group-hover:opacity-95"
               />
             ) : (
               <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(ellipse_at_70%_20%,rgba(164,139,255,0.18),transparent_48%),linear-gradient(145deg,var(--muted),var(--card))]">
@@ -160,14 +161,15 @@ export function FeaturedProjectsSection({ projects, content }: FeaturedProjectsS
                   key={project.id}
                   className="project-card group min-w-0 overflow-hidden rounded-2xl border border-border bg-card transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[var(--shadow-card)]"
                 >
-                  <div className="project-visual aspect-[16/9]">
+                  <div className="project-visual aspect-video bg-muted">
                     {project.cover ? (
                       <Image
                         src={project.cover.url}
                         alt={t(project.cover.altText)}
                         fill
                         sizes="(min-width: 768px) 50vw, 100vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-[1.035]"
+                        quality={85}
+                        className="object-contain transition-opacity duration-300 group-hover:opacity-95"
                       />
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center bg-muted">

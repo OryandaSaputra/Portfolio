@@ -63,7 +63,7 @@ async function insertMediaAsset(
     });
 
   if (!created) {
-    throw new Error("Data media gagal dibuat.");
+    throw new Error("Failed to create the media record.");
   }
 
   return created.id;
@@ -201,7 +201,7 @@ export async function registerProfileImageAction(
   if (!parsed.success) {
     return {
       ok: false,
-      message: "Informasi gambar yang diunggah tidak valid.",
+      message: "The uploaded image information is invalid.",
     };
   }
 
@@ -220,7 +220,7 @@ export async function registerProfileImageAction(
 
     return {
       ok: false,
-      message: "Profil tidak ditemukan.",
+      message: "Profile not found.",
     };
   }
 
@@ -245,7 +245,7 @@ export async function registerProfileImageAction(
       });
 
     if (updated.length === 0) {
-      throw new Error("Pembaruan profil gagal.");
+      throw new Error("Failed to update the profile.");
     }
 
     const cleanup = await cleanupOrphanedMediaAsset(profile.oldMediaId);
@@ -258,7 +258,7 @@ export async function registerProfileImageAction(
 
     return {
       ok: true,
-      message: "Foto profil berhasil diperbarui.",
+      message: "Profile photo updated successfully.",
     };
   } catch (error) {
     console.error("Failed to register profile image.", error);
@@ -271,7 +271,7 @@ export async function registerProfileImageAction(
 
     return {
       ok: false,
-      message: "Foto profil gagal disimpan.",
+      message: "Failed to save profile photo.",
     };
   }
 }
@@ -290,14 +290,14 @@ export async function removeProfileImageAction(): Promise<AdminMutationResult> {
   if (!profile) {
     return {
       ok: false,
-      message: "Profil tidak ditemukan.",
+      message: "Profile not found.",
     };
   }
 
   if (!profile.mediaId) {
     return {
       ok: true,
-      message: "Foto profil memang belum tersedia.",
+      message: "No profile photo is currently set.",
     };
   }
 
@@ -317,8 +317,8 @@ export async function removeProfileImageAction(): Promise<AdminMutationResult> {
     ok: true,
     message:
       cleanup === "storage-failed"
-        ? "Foto profil berhasil dilepaskan. Catatan media yang tidak digunakan tetap disimpan agar dapat dibersihkan kemudian."
-        : "Foto profil berhasil dihapus.",
+        ? "The profile photo was detached. The unused media record was retained for later cleanup."
+        : "Profile photo deleted successfully.",
   };
 }
 
@@ -330,7 +330,7 @@ export async function registerCvAction(input: UploadedBlobInput): Promise<AdminM
   if (!parsed.success) {
     return {
       ok: false,
-      message: "Informasi CV yang diunggah tidak valid.",
+      message: "The uploaded résumé information is invalid.",
     };
   }
 
@@ -349,7 +349,7 @@ export async function registerCvAction(input: UploadedBlobInput): Promise<AdminM
 
     return {
       ok: false,
-      message: "Profil tidak ditemukan.",
+      message: "Profile not found.",
     };
   }
 
@@ -374,7 +374,7 @@ export async function registerCvAction(input: UploadedBlobInput): Promise<AdminM
       });
 
     if (updated.length === 0) {
-      throw new Error("Pembaruan CV profil gagal.");
+      throw new Error("Failed to update the profile résumé.");
     }
 
     await cleanupOrphanedMediaAsset(profile.oldMediaId);
@@ -383,10 +383,10 @@ export async function registerCvAction(input: UploadedBlobInput): Promise<AdminM
 
     return {
       ok: true,
-      message: "CV berhasil diperbarui.",
+      message: "Résumé updated successfully.",
     };
   } catch (error) {
-    console.error("Failed to register CV.", error);
+    console.error("Failed to register the résumé.", error);
 
     if (mediaId) {
       await rollbackNewMedia(mediaId, upload.url);
@@ -396,7 +396,7 @@ export async function registerCvAction(input: UploadedBlobInput): Promise<AdminM
 
     return {
       ok: false,
-      message: "CV gagal disimpan.",
+      message: "Failed to save the résumé.",
     };
   }
 }
@@ -415,14 +415,14 @@ export async function removeCvAction(): Promise<AdminMutationResult> {
   if (!profile) {
     return {
       ok: false,
-      message: "Profil tidak ditemukan.",
+      message: "Profile not found.",
     };
   }
 
   if (!profile.mediaId) {
     return {
       ok: true,
-      message: "Berkas CV memang belum tersedia.",
+      message: "No résumé file is currently set.",
     };
   }
 
@@ -442,8 +442,8 @@ export async function removeCvAction(): Promise<AdminMutationResult> {
     ok: true,
     message:
       cleanup === "storage-failed"
-        ? "CV was detached. The unused media record remains for cleanup."
-        : "CV berhasil dihapus.",
+        ? "The résumé was detached. The unused media record remains for cleanup."
+        : "Résumé deleted successfully.",
   };
 }
 
@@ -456,7 +456,7 @@ export async function registerCertificationImageAction(
   if (!z.string().uuid().safeParse(certificationId).success) {
     return {
       ok: false,
-      message: "Identitas sertifikasi tidak valid.",
+      message: "Invalid certification ID.",
     };
   }
 
@@ -465,7 +465,7 @@ export async function registerCertificationImageAction(
   if (!parsed.success) {
     return {
       ok: false,
-      message: "Informasi sertifikat yang diunggah tidak valid.",
+      message: "The uploaded certificate information is invalid.",
     };
   }
 
@@ -485,7 +485,7 @@ export async function registerCertificationImageAction(
 
     return {
       ok: false,
-      message: "Sertifikasi tidak ditemukan.",
+      message: "Certification not found.",
     };
   }
 
@@ -511,7 +511,7 @@ export async function registerCertificationImageAction(
       });
 
     if (updated.length === 0) {
-      throw new Error("Pembaruan gambar sertifikasi gagal.");
+      throw new Error("Failed to update the certification image.");
     }
 
     await cleanupOrphanedMediaAsset(certification.oldMediaId);
@@ -522,7 +522,7 @@ export async function registerCertificationImageAction(
 
     return {
       ok: true,
-      message: "Gambar sertifikat berhasil diperbarui.",
+      message: "Certificate image updated successfully.",
     };
   } catch (error) {
     console.error("Failed to register certificate image.", error);
@@ -535,7 +535,7 @@ export async function registerCertificationImageAction(
 
     return {
       ok: false,
-      message: "Gambar sertifikat gagal disimpan.",
+      message: "Failed to save certificate image.",
     };
   }
 }
@@ -548,7 +548,7 @@ export async function removeCertificationImageAction(
   if (!z.string().uuid().safeParse(certificationId).success) {
     return {
       ok: false,
-      message: "Identitas sertifikasi tidak valid.",
+      message: "Invalid certification ID.",
     };
   }
 
@@ -564,14 +564,14 @@ export async function removeCertificationImageAction(
   if (!certification) {
     return {
       ok: false,
-      message: "Sertifikasi tidak ditemukan.",
+      message: "Certification not found.",
     };
   }
 
   if (!certification.mediaId) {
     return {
       ok: true,
-      message: "Gambar sertifikat memang belum tersedia.",
+      message: "No certificate image is currently set.",
     };
   }
 
@@ -594,7 +594,7 @@ export async function removeCertificationImageAction(
     message:
       cleanup === "storage-failed"
         ? "Certificate image was detached. The unused media record remains for cleanup."
-        : "Gambar sertifikat berhasil dihapus.",
+        : "Certificate image deleted successfully.",
   };
 }
 
@@ -608,7 +608,7 @@ export async function registerProjectImageAction(
   if (!parsed.success) {
     return {
       ok: false,
-      message: "Data gambar proyek tidak valid.",
+      message: "Invalid project image data.",
     };
   }
 
@@ -627,7 +627,7 @@ export async function registerProjectImageAction(
 
     return {
       ok: false,
-      message: "Proyek tidak ditemukan.",
+      message: "Project not found.",
     };
   }
 
@@ -668,7 +668,7 @@ export async function registerProjectImageAction(
       });
 
     if (!created) {
-      throw new Error("Hubungan gambar dengan proyek gagal dibuat.");
+      throw new Error("Failed to link the image to the project.");
     }
 
     projectImageId = created.id;
@@ -714,7 +714,7 @@ export async function registerProjectImageAction(
           });
 
         if (promoted.length === 0) {
-          throw new Error("Gambar sampul baru gagal ditetapkan.");
+          throw new Error("Failed to set the new cover image.");
         }
       } catch (error) {
         const oldCoverIds = oldCovers.map((cover) => cover.id);
@@ -741,7 +741,7 @@ export async function registerProjectImageAction(
 
     return {
       ok: true,
-      message: "Gambar proyek berhasil ditambahkan.",
+      message: "Project image added successfully.",
     };
   } catch (error) {
     console.error("Failed to register project image.", error);
@@ -750,7 +750,7 @@ export async function registerProjectImageAction(
       try {
         await db.delete(projectImages).where(eq(projectImages.id, projectImageId));
       } catch (deleteError) {
-        console.error("Pemulihan gambar proyek gagal.", deleteError);
+        console.error("Failed to restore the project image.", deleteError);
       }
     }
 
@@ -762,7 +762,7 @@ export async function registerProjectImageAction(
 
     return {
       ok: false,
-      message: "Gambar proyek gagal disimpan.",
+      message: "Failed to save project image.",
     };
   }
 }
@@ -776,7 +776,7 @@ export async function updateProjectImageAction(
   if (!mediaIdSchema.safeParse(imageId).success) {
     return {
       ok: false,
-      message: "Identitas gambar proyek tidak valid.",
+      message: "Invalid project image ID.",
     };
   }
 
@@ -785,7 +785,7 @@ export async function updateProjectImageAction(
   if (!parsed.success) {
     return {
       ok: false,
-      message: "Informasi gambar proyek tidak valid.",
+      message: "Invalid project image information.",
     };
   }
 
@@ -803,7 +803,7 @@ export async function updateProjectImageAction(
   if (!current) {
     return {
       ok: false,
-      message: "Gambar proyek tidak ditemukan.",
+      message: "Project image not found.",
     };
   }
 
@@ -856,7 +856,7 @@ export async function updateProjectImageAction(
           });
 
         if (updated.length === 0) {
-          throw new Error("Pembaruan gambar proyek gagal.");
+          throw new Error("Failed to update the project image.");
         }
       } catch (error) {
         const ids = previousCovers.map((cover) => cover.id);
@@ -893,7 +893,7 @@ export async function updateProjectImageAction(
         });
 
       if (updated.length === 0) {
-        throw new Error("Pembaruan gambar proyek gagal.");
+        throw new Error("Failed to update the project image.");
       }
     }
 
@@ -905,14 +905,14 @@ export async function updateProjectImageAction(
 
     return {
       ok: true,
-      message: "Informasi gambar proyek berhasil diperbarui.",
+      message: "Project image information updated successfully.",
     };
   } catch (error) {
     console.error("Failed to update project image.", error);
 
     return {
       ok: false,
-      message: "Informasi gambar proyek gagal diperbarui.",
+      message: "Failed to update project image information.",
     };
   }
 }
@@ -923,7 +923,7 @@ export async function deleteProjectImageAction(imageId: string): Promise<AdminMu
   if (!mediaIdSchema.safeParse(imageId).success) {
     return {
       ok: false,
-      message: "Identitas gambar proyek tidak valid.",
+      message: "Invalid project image ID.",
     };
   }
 
@@ -940,7 +940,7 @@ export async function deleteProjectImageAction(imageId: string): Promise<AdminMu
   if (!image) {
     return {
       ok: false,
-      message: "Gambar proyek tidak ditemukan.",
+      message: "Project image not found.",
     };
   }
 
@@ -959,15 +959,15 @@ export async function deleteProjectImageAction(imageId: string): Promise<AdminMu
       ok: true,
       message:
         cleanup === "storage-failed"
-          ? "Gambar proyek berhasil dilepaskan. Berkas media yang tidak lagi digunakan tetap tersimpan untuk dibersihkan."
-          : "Gambar proyek berhasil dihapus.",
+          ? "The project image was detached. The unused media file was retained for cleanup."
+          : "Project image deleted successfully.",
     };
   } catch (error) {
     console.error("Failed to delete project image.", error);
 
     return {
       ok: false,
-      message: "Gambar proyek gagal dihapus.",
+      message: "Failed to delete project image.",
     };
   }
 }
@@ -978,7 +978,7 @@ export async function deleteUnusedMediaAction(mediaId: string): Promise<AdminMut
   if (!mediaIdSchema.safeParse(mediaId).success) {
     return {
       ok: false,
-      message: "Identitas media tidak valid.",
+      message: "Invalid media ID.",
     };
   }
 
@@ -987,7 +987,7 @@ export async function deleteUnusedMediaAction(mediaId: string): Promise<AdminMut
   if (usages.length > 0) {
     return {
       ok: false,
-      message: "Media ini masih digunakan sehingga tidak dapat dihapus.",
+      message: "This media item is still in use and cannot be deleted.",
     };
   }
 
@@ -999,12 +999,12 @@ export async function deleteUnusedMediaAction(mediaId: string): Promise<AdminMut
     return {
       ok: false,
       message:
-        "Pembersihan penyimpanan Blob gagal. Catatan media dipertahankan agar proses pembersihan dapat dicoba kembali.",
+        "Blob storage cleanup failed. The media record was retained so cleanup can be retried.",
     };
   }
 
   return {
     ok: true,
-    message: "Media yang tidak digunakan berhasil dihapus.",
+    message: "Unused media deleted successfully.",
   };
 }

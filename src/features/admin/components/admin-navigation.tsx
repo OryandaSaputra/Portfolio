@@ -14,7 +14,7 @@ export function AdminNavigation({ onNavigate }: AdminNavigationProps) {
   const pathname = usePathname();
 
   return (
-    <nav className="space-y-7" aria-label="Navigasi administrasi">
+    <nav className="space-y-7" aria-label="Admin navigation">
       {ADMIN_NAVIGATION_GROUPS.map((group) => (
         <div key={group.label}>
           <p className="px-3 text-[0.6875rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase">

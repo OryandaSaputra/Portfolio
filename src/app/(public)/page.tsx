@@ -34,7 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description: seo.description,
       siteName: seo.siteName,
       type: "website",
-      locale: "id_ID",
+      locale: "en_US",
       url: "/",
     },
     twitter: {
@@ -47,7 +47,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function PublicHomePage() {
   const [data, cookieStore] = await Promise.all([getPublicHomePageData(), cookies()]);
-  const initialLanguage = cookieStore.get("oryanda-portfolio-language")?.value === "en" ? "en" : "id";
+  const savedLanguage = cookieStore.get("oryanda-portfolio-language")?.value;
+  const initialLanguage = savedLanguage === "id" || savedLanguage === "en" ? savedLanguage : "en";
   const profile = data.profile;
   const landing = data.settings.landingContent;
 
@@ -192,7 +193,7 @@ export default async function PublicHomePage() {
         href="#main-content"
         className="portfolio-primary-button fixed top-4 left-4 z-[100] -translate-y-24 rounded-full px-5 py-3 text-sm font-semibold transition-transform focus:translate-y-0 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none"
       >
-        Lewati ke konten utama
+        Skip to main content
       </a>
       <PublicHeader
         siteName={data.settings.siteName}

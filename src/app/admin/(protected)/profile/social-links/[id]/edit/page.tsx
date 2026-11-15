@@ -17,13 +17,13 @@ export default async function EditSocialLinkPage({ params }: Props) {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Profil"
-        title={`Ubah ${link.label}`}
-        description="Ubah tautan media sosial dan pengaturan tampilnya pada halaman publik."
+        eyebrow="Profile"
+        title={`Edit ${link.label}`}
+        description="Edit the social media link and its visibility on the public website."
       />
       <Card>
         <CardHeader>
-          <CardTitle>Detail tautan media sosial</CardTitle>
+          <CardTitle>Social Media Link Details</CardTitle>
         </CardHeader>
         <CardContent>
           <SocialLinkForm

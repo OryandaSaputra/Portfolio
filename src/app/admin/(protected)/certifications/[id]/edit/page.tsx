@@ -31,14 +31,14 @@ export default async function EditCertificationPage({ params }: EditCertificatio
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Sertifikasi"
-        title="Ubah sertifikasi"
+        eyebrow="Certifications"
+        title="Edit Certification"
         description={certification.name}
         actions={
           <Button asChild variant="outline">
             <Link href={`/admin/certifications/${certification.id}/media`}>
               <ImageIcon className="size-4" aria-hidden="true" />
-              Gambar sertifikat
+              Certificate Image
             </Link>
           </Button>
         }
@@ -46,7 +46,7 @@ export default async function EditCertificationPage({ params }: EditCertificatio
 
       <Card>
         <CardHeader>
-          <CardTitle>Detail sertifikasi</CardTitle>
+          <CardTitle>Certification Details</CardTitle>
         </CardHeader>
 
         <CardContent>

@@ -20,11 +20,11 @@ function LogoutSubmitButton() {
       variant="ghost"
       className="w-full justify-start text-muted-foreground hover:text-foreground"
       disabled={pending}
-      title="Akhiri sesi dan keluar dari panel administrasi."
+      title="End your session and sign out of the admin dashboard."
     >
       <LogOut className="size-4" aria-hidden="true" />
 
-      {pending ? "Sedang keluar..." : "Keluar"}
+      {pending ? "Signing out..." : "Sign Out"}
     </Button>
   );
 }

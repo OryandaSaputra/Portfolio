@@ -12,8 +12,8 @@ export const uploadedBlobSchema = z.object({
   originalFilename: z
     .string()
     .trim()
-    .min(1, "Nama berkas asli wajib diisi.")
-    .max(255, "Nama berkas terlalu panjang."),
+    .min(1, "Original file name is required.")
+    .max(255, "File name is too long."),
 });
 
 export const mediaUploadIntentSchema = z.discriminatedUnion("kind", [
@@ -42,16 +42,16 @@ export const projectImageMetadataSchema = z.object({
   altText: z
     .string()
     .trim()
-    .min(3, "Teks alternatif wajib diisi.")
-    .max(220, "Teks alternatif terlalu panjang."),
+    .min(3, "Alt text is required.")
+    .max(220, "Alt text is too long."),
 
-  caption: z.string().trim().max(500, "Keterangan gambar terlalu panjang."),
+  caption: z.string().trim().max(500, "The image caption is too long."),
 
   displayOrder: z
     .number()
-    .int("Urutan tampilan harus berupa bilangan bulat.")
-    .min(0, "Urutan tampilan tidak boleh negatif.")
-    .max(10000, "Urutan tampilan terlalu besar."),
+    .int("Display order must be an integer.")
+    .min(0, "Display order cannot be negative.")
+    .max(10000, "Display order is too large."),
 });
 
 export const createProjectImageSchema = projectImageMetadataSchema.extend({

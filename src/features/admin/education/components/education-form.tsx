@@ -38,22 +38,22 @@ export function EducationForm({ mode, educationId, defaultValues }: Props) {
           ? await createEducationAction(values)
           : educationId
             ? await updateEducationAction(educationId, values)
-            : { ok: false as const, message: "Identitas data pendidikan tidak ditemukan." };
+            : { ok: false as const, message: "Education data ID not found." };
 
       if (!result.ok) {
-        notifyError("Gagal menyimpan pendidikan", result.message);
+        notifyError("Failed to save education", result.message);
         return;
       }
 
-      notifySuccess("Pendidikan berhasil disimpan", result.message);
+      notifySuccess("Education saved successfully", result.message);
 
       router.push("/admin/education");
       router.refresh();
     },
     () => {
       notifyWarning(
-        "Periksa kembali formulir",
-        "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
+        "Review the form",
+        "Complete or correct the highlighted fields before saving your changes.",
       );
     },
   );
@@ -62,19 +62,19 @@ export function EducationForm({ mode, educationId, defaultValues }: Props) {
     <form onSubmit={onSubmit} className="space-y-7" noValidate>
       <div className="grid gap-5 md:grid-cols-2">
         <div className="space-y-2 md:col-span-2">
-          <Label htmlFor="institution">Institusi pendidikan</Label>
+          <Label htmlFor="institution">Educational Institution</Label>
           <Input id="institution" {...register("institution")} />
           {errors.institution?.message ? (
             <p className="text-sm text-destructive">{errors.institution.message}</p>
           ) : null}
         </div>
-        <Field label="Gelar" id="degree" error={errors.degree?.message}>
+        <Field label="Degree" id="degree" error={errors.degree?.message}>
           <Input id="degree" {...register("degree")} />
         </Field>
-        <Field label="Program studi" id="major" error={errors.major?.message}>
+        <Field label="Field of Study" id="major" error={errors.major?.message}>
           <Input id="major" {...register("major")} />
         </Field>
-        <Field label="Tahun mulai" id="startYear" error={errors.startYear?.message}>
+        <Field label="Start Year" id="startYear" error={errors.startYear?.message}>
           <Input
             id="startYear"
             type="number"
@@ -83,7 +83,7 @@ export function EducationForm({ mode, educationId, defaultValues }: Props) {
             {...register("startYear", { valueAsNumber: true })}
           />
         </Field>
-        <Field label="Tahun lulus" id="graduationYear" error={errors.graduationYear?.message}>
+        <Field label="Graduation Year" id="graduationYear" error={errors.graduationYear?.message}>
           <Input
             id="graduationYear"
             type="number"
@@ -94,7 +94,7 @@ export function EducationForm({ mode, educationId, defaultValues }: Props) {
             })}
           />
         </Field>
-        <Field label="IPK" id="gpa" error={errors.gpa?.message}>
+        <Field label="GPA" id="gpa" error={errors.gpa?.message}>
           <Input
             id="gpa"
             type="number"
@@ -103,7 +103,7 @@ export function EducationForm({ mode, educationId, defaultValues }: Props) {
             {...register("gpa", { setValueAs: (value) => (value === "" ? null : Number(value)) })}
           />
         </Field>
-        <Field label="Skala IPK" id="gpaScale" error={errors.gpaScale?.message}>
+        <Field label="GPA Scale" id="gpaScale" error={errors.gpaScale?.message}>
           <Input
             id="gpaScale"
             type="number"
@@ -113,11 +113,11 @@ export function EducationForm({ mode, educationId, defaultValues }: Props) {
           />
         </Field>
         <div className="md:col-span-2">
-          <Field label="Deskripsi" id="description" error={errors.description?.message}>
+          <Field label="Description" id="description" error={errors.description?.message}>
             <Textarea id="description" rows={6} {...register("description")} />
           </Field>
         </div>
-        <Field label="Urutan tampilan" id="displayOrder" error={errors.displayOrder?.message}>
+        <Field label="Display Order" id="displayOrder" error={errors.displayOrder?.message}>
           <Input
             id="displayOrder"
             type="number"
@@ -127,7 +127,7 @@ export function EducationForm({ mode, educationId, defaultValues }: Props) {
         </Field>
         <label className="flex items-center gap-3 rounded-xl border border-border px-4 py-3 md:self-end">
           <input type="checkbox" className="size-4 accent-primary" {...register("isVisible")} />
-          <span className="text-sm font-medium">Tampilkan pada halaman publik</span>
+          <span className="text-sm font-medium">Show on Public Website</span>
         </label>
       </div>
 
@@ -135,7 +135,7 @@ export function EducationForm({ mode, educationId, defaultValues }: Props) {
         <Button asChild variant="outline">
           <Link href="/admin/education">
             <ArrowLeft className="size-4" aria-hidden="true" />
-            Batal
+            Cancel
           </Link>
         </Button>
         <Button type="submit" disabled={isSubmitting}>
@@ -144,7 +144,7 @@ export function EducationForm({ mode, educationId, defaultValues }: Props) {
           ) : (
             <Save className="size-4" aria-hidden="true" />
           )}
-          {isSubmitting ? "Menyimpan..." : "Simpan pendidikan"}
+          {isSubmitting ? "Saving..." : "Save Education"}
         </Button>
       </div>
     </form>

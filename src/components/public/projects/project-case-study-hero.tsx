@@ -113,14 +113,14 @@ export function ProjectCaseStudyHero({ project }: ProjectCaseStudyHeroProps) {
               </div>
             ) : null}
           </div>
-          <div className="project-visual relative aspect-[16/11] overflow-hidden rounded-xl border border-border bg-muted">
+          <div className="project-visual relative aspect-video overflow-hidden rounded-xl border border-border bg-muted">
             {project.cover ? (
               <Image
                 src={project.cover.url}
                 alt={t(project.cover.altText)}
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
+                className="object-contain"
                 priority
               />
             ) : (

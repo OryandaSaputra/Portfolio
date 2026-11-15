@@ -31,14 +31,14 @@ export default async function ProjectMediaPage({ params }: ProjectMediaPageProps
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Proyek"
-        title="Media proyek"
+        eyebrow="Projects"
+        title="Project Media"
         description={data.project.name}
         actions={
           <Button asChild variant="outline">
             <Link href={`/admin/projects/${id}/edit`}>
               <ArrowLeft className="size-4" aria-hidden="true" />
-              Kembali ke proyek
+              Back to Projects
             </Link>
           </Button>
         }
@@ -46,11 +46,11 @@ export default async function ProjectMediaPage({ params }: ProjectMediaPageProps
 
       <Card>
         <CardHeader>
-          <CardTitle>Gambar sampul dan tangkapan layar</CardTitle>
+          <CardTitle>Cover Image & Screenshots</CardTitle>
 
           <CardDescription>
-            Gunakan satu gambar sampul dan susun tangkapan layar pendukung untuk menjelaskan detail
-            proyek.
+            Use one cover image and arrange supporting screenshots to explain the project in more
+            detail.
           </CardDescription>
         </CardHeader>
 

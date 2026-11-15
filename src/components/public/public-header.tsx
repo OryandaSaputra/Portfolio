@@ -33,56 +33,116 @@ export function PublicHeader({
       : normalizedBrandName;
 
   useEffect(() => {
-    const sectionIds = items
-      .map((item) => item.href)
-      .filter((href) => href.startsWith("#"))
-      .map((href) => href.slice(1));
-    const sections = sectionIds
-      .map((id) =>
-        id === "credentials"
-          ? document.getElementById("education") ??
-            document.getElementById("certifications") ??
-            document.getElementById(id)
-          : document.getElementById(id),
-      )
-      .filter((section): section is HTMLElement => Boolean(section));
+    let animationFrameId: number | null = null;
 
-    if (sections.length === 0) {
-      const currentPath = window.location.pathname;
-      setActiveHref(items.find((item) => item.href === currentPath)?.href ?? "");
-      return;
+    // Defer the initial state update to the next animation frame.
+    // This keeps the effect focused on subscribing to browser events and
+    // avoids synchronous state updates inside the effect body.
+    const scheduleUpdate = (callback: () => void) => {
+      if (animationFrameId !== null) return;
+
+      animationFrameId = window.requestAnimationFrame(() => {
+        animationFrameId = null;
+        callback();
+      });
+    };
+
+    const cancelScheduledUpdate = () => {
+      if (animationFrameId !== null) {
+        window.cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      }
+    };
+
+    const currentPath = window.location.pathname;
+
+    // Keep the Proyek item active on the catalog and project detail routes.
+    const activeRoute = items.find((item) => {
+      const target = new URL(item.href, window.location.origin);
+
+      return (
+        target.pathname !== "/" &&
+        (currentPath === target.pathname || currentPath.startsWith(`${target.pathname}/`))
+      );
+    });
+
+    if (activeRoute) {
+      scheduleUpdate(() => setActiveHref(activeRoute.href));
+      return cancelScheduledUpdate;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    // Resolve same-page anchors, including links that point back to the home page.
+    const sectionTargets = items
+      .map((item) => {
+        const target = new URL(item.href, window.location.origin);
 
-        if (visible) {
-          const visibleId = visible.target.id;
-          setActiveHref(
-            visibleId === "education" || visibleId === "certifications"
-              ? "#credentials"
-              : `#${visibleId}`,
-          );
+        if (!target.hash || target.pathname !== currentPath) {
+          return null;
         }
-      },
-      {
-        rootMargin: "-24% 0px -62% 0px",
-        threshold: [0, 0.12, 0.35, 0.6],
-      },
-    );
 
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+        const sectionId = target.hash.slice(1);
+        const section =
+          document.getElementById(sectionId) ??
+          (sectionId === "credentials"
+            ? document.getElementById("education") ?? document.getElementById("certifications")
+            : null);
+
+        return section ? { href: item.href, section } : null;
+      })
+      .filter(
+        (target): target is { href: string; section: HTMLElement } => target !== null,
+      );
+
+    if (sectionTargets.length === 0) {
+      scheduleUpdate(() => setActiveHref(""));
+      return cancelScheduledUpdate;
+    }
+
+    const header = document.querySelector<HTMLElement>(".public-header");
+
+    // Select the last section whose top has passed the activation line.
+    // This works more reliably for tall sections than comparing intersection ratios.
+    const updateActiveSection = () => {
+      const headerHeight = header?.getBoundingClientRect().height ?? 72;
+      const activationLine = headerHeight + Math.min(112, window.innerHeight * 0.18);
+      let activeTarget = sectionTargets[0];
+
+      for (const target of sectionTargets) {
+        if (target.section.getBoundingClientRect().top <= activationLine) {
+          activeTarget = target;
+        } else {
+          break;
+        }
+      }
+
+      setActiveHref(activeTarget.href);
+    };
+
+    const scheduleActiveSectionUpdate = () => {
+      scheduleUpdate(updateActiveSection);
+    };
+
+    // Run the first measurement asynchronously, then respond to browser events.
+    scheduleActiveSectionUpdate();
+    window.addEventListener("scroll", scheduleActiveSectionUpdate, { passive: true });
+    window.addEventListener("resize", scheduleActiveSectionUpdate);
+    window.addEventListener("hashchange", scheduleActiveSectionUpdate);
+    window.addEventListener("popstate", scheduleActiveSectionUpdate);
+
+    return () => {
+      window.removeEventListener("scroll", scheduleActiveSectionUpdate);
+      window.removeEventListener("resize", scheduleActiveSectionUpdate);
+      window.removeEventListener("hashchange", scheduleActiveSectionUpdate);
+      window.removeEventListener("popstate", scheduleActiveSectionUpdate);
+      cancelScheduledUpdate();
+    };
   }, [items]);
 
   const languageLabel = language === "id" ? "Pilih bahasa" : "Choose language";
 
   return (
     <header className="public-header sticky top-0 z-50 border-b border-border/75 bg-background/90 backdrop-blur-xl">
-      <div className="editorial-container flex min-h-[4.5rem] items-center justify-between gap-3 sm:gap-4">
+      <div className="editorial-container flex min-h-18 items-center justify-between gap-3 sm:gap-4">
         <a
           href={homeHref}
           className="group inline-flex shrink-0 items-center rounded-sm focus-visible:outline-none"
@@ -103,15 +163,13 @@ export function PublicHeader({
               href={item.href}
               title={`${t("Buka bagian")} ${t(item.label)}.`}
               aria-current={activeHref === item.href ? "location" : undefined}
-              className={`group relative py-2 text-[0.76rem] font-medium whitespace-nowrap transition-colors focus-visible:outline-none ${
-                activeHref === item.href ? "text-foreground" : "text-muted-foreground hover:text-foreground"
-              }`}
+              className={`group relative py-2 text-[0.76rem] font-medium whitespace-nowrap transition-colors focus-visible:outline-none ${activeHref === item.href ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                }`}
             >
               {t(item.label)}
               <span
-                className={`absolute inset-x-0 -bottom-0.5 h-px origin-left bg-primary transition-transform duration-200 ${
-                  activeHref === item.href ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-                }`}
+                className={`absolute inset-x-0 -bottom-0.5 h-px origin-left bg-primary transition-transform duration-200 ${activeHref === item.href ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                  }`}
               />
             </a>
           ))}
@@ -129,11 +187,10 @@ export function PublicHeader({
               onClick={() => setLanguage("id")}
               aria-pressed={language === "id"}
               title="Bahasa Indonesia"
-              className={`min-h-8 min-w-9 rounded-full px-2 text-[0.68rem] font-semibold transition-colors ${
-                language === "id"
+              className={`min-h-8 min-w-9 rounded-full px-2 text-[0.68rem] font-semibold transition-colors ${language === "id"
                   ? "bg-foreground text-background shadow-sm"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground"
-              }`}
+                }`}
             >
               ID
             </button>
@@ -142,11 +199,10 @@ export function PublicHeader({
               onClick={() => setLanguage("en")}
               aria-pressed={language === "en"}
               title="English"
-              className={`min-h-8 min-w-9 rounded-full px-2 text-[0.68rem] font-semibold transition-colors ${
-                language === "en"
+              className={`min-h-8 min-w-9 rounded-full px-2 text-[0.68rem] font-semibold transition-colors ${language === "en"
                   ? "bg-foreground text-background shadow-sm"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground"
-              }`}
+                }`}
             >
               EN
             </button>
@@ -194,9 +250,8 @@ export function PublicHeader({
                 key={item.href}
                 href={item.href}
                 aria-current={activeHref === item.href ? "location" : undefined}
-                className={`flex min-h-11 items-center justify-between border-b border-border/70 py-2 text-sm transition-colors focus-visible:outline-none ${
-                  activeHref === item.href ? "font-semibold text-primary" : "text-foreground hover:text-primary"
-                }`}
+                className={`flex min-h-11 items-center justify-between border-b border-border/70 py-2 text-sm transition-colors focus-visible:outline-none ${activeHref === item.href ? "font-semibold text-primary" : "text-foreground hover:text-primary"
+                  }`}
                 onClick={() => setMobileOpen(false)}
               >
                 <span>{t(item.label)}</span>

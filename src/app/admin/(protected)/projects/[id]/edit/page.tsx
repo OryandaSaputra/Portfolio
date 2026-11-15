@@ -43,14 +43,14 @@ export default async function EditProjectPage({ params }: EditProjectPageProps) 
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Proyek"
-        title="Ubah proyek"
+        eyebrow="Projects"
+        title="Edit Project"
         description={project.name}
         actions={
           <Button asChild variant="outline">
             <Link href={`/admin/projects/${project.id}/media`}>
               <Images className="size-4" aria-hidden="true" />
-              Kelola media
+              Manage Media
             </Link>
           </Button>
         }
@@ -58,10 +58,10 @@ export default async function EditProjectPage({ params }: EditProjectPageProps) 
 
       <Card>
         <CardHeader>
-          <CardTitle>Detail proyek</CardTitle>
+          <CardTitle>Project Details</CardTitle>
 
           <CardDescription>
-            Perbarui informasi proyek, status publikasi, dan isi detail proyek.
+            Update project information, publication status, and case study details.
           </CardDescription>
         </CardHeader>
 
@@ -120,10 +120,10 @@ export default async function EditProjectPage({ params }: EditProjectPageProps) 
 
       <Card>
         <CardHeader>
-          <CardTitle>Daftar Teknologi</CardTitle>
+          <CardTitle>Technology List</CardTitle>
 
           <CardDescription>
-            Tambahkan teknologi yang digunakan dan atur urutannya untuk proyek ini.
+            Add the technologies used and arrange their order for this project.
           </CardDescription>
         </CardHeader>
 
@@ -141,7 +141,7 @@ export default async function EditProjectPage({ params }: EditProjectPageProps) 
 
       <Card>
         <CardHeader>
-          <CardTitle>Media Proyek</CardTitle>
+          <CardTitle>Project Media</CardTitle>
 
           <CardDescription>
             Cover and screenshot management is available in the dedicated media workspace.

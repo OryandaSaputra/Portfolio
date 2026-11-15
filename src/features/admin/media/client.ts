@@ -18,7 +18,7 @@ function extensionForContentType(contentType: string): string {
       return "pdf";
 
     default:
-      throw new Error("Jenis berkas tidak didukung.");
+      throw new Error("Unsupported file type.");
   }
 }
 

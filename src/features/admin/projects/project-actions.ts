@@ -91,7 +91,7 @@ export async function createProjectAction(
   if (!validation.success) {
     return {
       ok: false,
-      message: "Data proyek tidak valid. Periksa kembali formulir lalu coba lagi.",
+      message: "Invalid project data. Review the form and try again.",
     };
   }
 
@@ -102,7 +102,7 @@ export async function createProjectAction(
   if (!slug) {
     return {
       ok: false,
-      message: "Nama proyek atau alamat singkat tidak dapat diubah menjadi alamat yang valid.",
+      message: "The project name or slug could not be converted into a valid slug.",
     };
   }
 
@@ -118,7 +118,7 @@ export async function createProjectAction(
     if (duplicate) {
       return {
         ok: false,
-        message: "Proyek dengan nama atau alamat singkat tersebut sudah tersedia.",
+        message: "A project with this name or slug already exists.",
       };
     }
 
@@ -140,7 +140,7 @@ export async function createProjectAction(
     if (!created) {
       return {
         ok: false,
-        message: "Proyek gagal dibuat.",
+        message: "Failed to create the project.",
       };
     }
 
@@ -148,7 +148,7 @@ export async function createProjectAction(
 
     return {
       ok: true,
-      message: "Proyek berhasil dibuat.",
+      message: "Project created successfully.",
       projectId: created.id,
     };
   } catch (error) {
@@ -156,7 +156,7 @@ export async function createProjectAction(
 
     return {
       ok: false,
-      message: "Proyek gagal dibuat. Silakan coba kembali.",
+      message: "Failed to create the project. Please try again.",
     };
   }
 }
@@ -170,7 +170,7 @@ export async function updateProjectAction(
   if (!z.string().uuid().safeParse(id).success) {
     return {
       ok: false,
-      message: "Identitas proyek tidak valid.",
+      message: "Invalid project ID.",
     };
   }
 
@@ -179,7 +179,7 @@ export async function updateProjectAction(
   if (!validation.success) {
     return {
       ok: false,
-      message: "Data proyek tidak valid. Periksa kembali formulir lalu coba lagi.",
+      message: "Invalid project data. Review the form and try again.",
     };
   }
 
@@ -190,7 +190,7 @@ export async function updateProjectAction(
   if (!slug) {
     return {
       ok: false,
-      message: "Nama proyek atau alamat singkat tidak dapat diubah menjadi alamat yang valid.",
+      message: "The project name or slug could not be converted into a valid slug.",
     };
   }
 
@@ -207,7 +207,7 @@ export async function updateProjectAction(
     if (!current) {
       return {
         ok: false,
-        message: "Proyek tidak ditemukan.",
+        message: "Project not found.",
       };
     }
 
@@ -224,7 +224,7 @@ export async function updateProjectAction(
     if (duplicate) {
       return {
         ok: false,
-        message: "Proyek dengan nama atau alamat singkat tersebut sudah tersedia.",
+        message: "A project with this name or slug already exists.",
       };
     }
 
@@ -254,7 +254,7 @@ export async function updateProjectAction(
     if (updated.length === 0) {
       return {
         ok: false,
-        message: "Proyek tidak ditemukan.",
+        message: "Project not found.",
       };
     }
 
@@ -264,7 +264,7 @@ export async function updateProjectAction(
 
     return {
       ok: true,
-      message: "Proyek berhasil diperbarui.",
+      message: "Project updated successfully.",
       projectId: id,
     };
   } catch (error) {
@@ -272,7 +272,7 @@ export async function updateProjectAction(
 
     return {
       ok: false,
-      message: "Perubahan proyek gagal disimpan. Silakan coba kembali.",
+      message: "Failed to save project changes. Please try again.",
     };
   }
 }
@@ -283,7 +283,7 @@ export async function deleteProjectAction(id: string): Promise<AdminMutationResu
   if (!z.string().uuid().safeParse(id).success) {
     return {
       ok: false,
-      message: "Identitas proyek tidak valid.",
+      message: "Invalid project ID.",
     };
   }
 
@@ -299,7 +299,7 @@ export async function deleteProjectAction(id: string): Promise<AdminMutationResu
       return {
         ok: false,
         message:
-          "Hapus media proyek terlebih dahulu sebelum menghapus proyek. Pengelolaan media tersedia melalui bagian Media.",
+          "Remove the project media before deleting the project. Manage project media in the Media section.",
       };
     }
 
@@ -312,7 +312,7 @@ export async function deleteProjectAction(id: string): Promise<AdminMutationResu
     if (deleted.length === 0) {
       return {
         ok: false,
-        message: "Proyek tidak ditemukan.",
+        message: "Project not found.",
       };
     }
 
@@ -320,14 +320,14 @@ export async function deleteProjectAction(id: string): Promise<AdminMutationResu
 
     return {
       ok: true,
-      message: "Proyek berhasil dihapus.",
+      message: "Project deleted successfully.",
     };
   } catch (error) {
     console.error("Failed to delete project.", error);
 
     return {
       ok: false,
-      message: "Proyek gagal dihapus. Silakan coba kembali.",
+      message: "Failed to delete project. Please try again.",
     };
   }
 }
@@ -344,7 +344,7 @@ export async function addProjectTechnologyAction(
   ) {
     return {
       ok: false,
-      message: "Identitas proyek atau teknologi tidak valid.",
+      message: "Invalid project or technology ID.",
     };
   }
 
@@ -383,21 +383,21 @@ export async function addProjectTechnologyAction(
     if (project.length === 0) {
       return {
         ok: false,
-        message: "Proyek tidak ditemukan.",
+        message: "Project not found.",
       };
     }
 
     if (technology.length === 0) {
       return {
         ok: false,
-        message: "Teknologi tidak ditemukan.",
+        message: "Technology not found.",
       };
     }
 
     if (existing.length > 0) {
       return {
         ok: false,
-        message: "Teknologi ini sudah ditambahkan ke proyek.",
+        message: "This technology has already been added to the project.",
       };
     }
 
@@ -422,14 +422,14 @@ export async function addProjectTechnologyAction(
 
     return {
       ok: true,
-      message: "Teknologi berhasil ditambahkan ke proyek.",
+      message: "Technology added to the project successfully.",
     };
   } catch (error) {
     console.error("Failed to add project technology.", error);
 
     return {
       ok: false,
-      message: "Teknologi gagal ditambahkan ke proyek. Silakan coba kembali.",
+      message: "Failed to add the technology to the project. Please try again.",
     };
   }
 }
@@ -447,7 +447,7 @@ export async function updateProjectTechnologyOrderAction(
   ) {
     return {
       ok: false,
-      message: "Identitas proyek atau teknologi tidak valid.",
+      message: "Invalid project or technology ID.",
     };
   }
 
@@ -458,7 +458,7 @@ export async function updateProjectTechnologyOrderAction(
   if (!validation.success) {
     return {
       ok: false,
-      message: "Urutan tampilan teknologi tidak valid.",
+      message: "Invalid technology display order.",
     };
   }
 
@@ -481,7 +481,7 @@ export async function updateProjectTechnologyOrderAction(
     if (updated.length === 0) {
       return {
         ok: false,
-        message: "Hubungan teknologi dengan proyek tidak ditemukan.",
+        message: "The technology-to-project relationship was not found.",
       };
     }
 
@@ -491,14 +491,14 @@ export async function updateProjectTechnologyOrderAction(
 
     return {
       ok: true,
-      message: "Urutan teknologi berhasil diperbarui.",
+      message: "Technology order updated successfully.",
     };
   } catch (error) {
     console.error("Failed to update project technology order.", error);
 
     return {
       ok: false,
-      message: "Urutan teknologi gagal diperbarui. Silakan coba kembali.",
+      message: "Failed to update technology order. Please try again.",
     };
   }
 }
@@ -515,7 +515,7 @@ export async function removeProjectTechnologyAction(
   ) {
     return {
       ok: false,
-      message: "Identitas proyek atau teknologi tidak valid.",
+      message: "Invalid project or technology ID.",
     };
   }
 
@@ -535,7 +535,7 @@ export async function removeProjectTechnologyAction(
     if (deleted.length === 0) {
       return {
         ok: false,
-        message: "Hubungan teknologi dengan proyek tidak ditemukan.",
+        message: "The technology-to-project relationship was not found.",
       };
     }
 
@@ -545,14 +545,14 @@ export async function removeProjectTechnologyAction(
 
     return {
       ok: true,
-      message: "Teknologi berhasil dilepaskan dari proyek.",
+      message: "Technology removed from the project successfully.",
     };
   } catch (error) {
     console.error("Failed to remove project technology.", error);
 
     return {
       ok: false,
-      message: "Teknologi gagal dilepaskan dari proyek. Silakan coba kembali.",
+      message: "Failed to remove the technology from the project. Please try again.",
     };
   }
 }

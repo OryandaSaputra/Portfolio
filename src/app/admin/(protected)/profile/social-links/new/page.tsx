@@ -6,13 +6,13 @@ export default function NewSocialLinkPage() {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Profil"
-        title="Tambah tautan media sosial"
-        description="Tambahkan tautan profesional yang akan ditampilkan pada portofolio publik."
+        eyebrow="Profile"
+        title="Add Social Media Link"
+        description="Add a professional link to display on the public portfolio."
       />
       <Card>
         <CardHeader>
-          <CardTitle>Detail tautan media sosial</CardTitle>
+          <CardTitle>Social Media Link Details</CardTitle>
         </CardHeader>
         <CardContent>
           <SocialLinkForm

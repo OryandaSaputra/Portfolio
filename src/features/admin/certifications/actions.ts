@@ -42,7 +42,7 @@ export async function createCertificationAction(
   if (!validation.success) {
     return {
       ok: false,
-      message: "Data sertifikasi tidak valid. Periksa kembali formulir lalu coba lagi.",
+      message: "Invalid certification data. Review the form and try again.",
     };
   }
 
@@ -60,7 +60,7 @@ export async function createCertificationAction(
     if (duplicate) {
       return {
         ok: false,
-        message: "Sertifikasi dengan nama tersebut sudah tersedia.",
+        message: "A certification with this name already exists.",
       };
     }
 
@@ -70,14 +70,14 @@ export async function createCertificationAction(
 
     return {
       ok: true,
-      message: "Sertifikasi berhasil ditambahkan.",
+      message: "Certification added successfully.",
     };
   } catch (error) {
     console.error("Failed to create certification.", error);
 
     return {
       ok: false,
-      message: "Sertifikasi gagal ditambahkan. Silakan coba kembali.",
+      message: "Failed to add certification. Please try again.",
     };
   }
 }
@@ -91,7 +91,7 @@ export async function updateCertificationAction(
   if (!z.string().uuid().safeParse(id).success) {
     return {
       ok: false,
-      message: "Identitas sertifikasi tidak valid.",
+      message: "Invalid certification ID.",
     };
   }
 
@@ -100,7 +100,7 @@ export async function updateCertificationAction(
   if (!validation.success) {
     return {
       ok: false,
-      message: "Data sertifikasi tidak valid. Periksa kembali formulir lalu coba lagi.",
+      message: "Invalid certification data. Review the form and try again.",
     };
   }
 
@@ -120,7 +120,7 @@ export async function updateCertificationAction(
     if (duplicate) {
       return {
         ok: false,
-        message: "Sertifikasi dengan nama tersebut sudah tersedia.",
+        message: "A certification with this name already exists.",
       };
     }
 
@@ -138,7 +138,7 @@ export async function updateCertificationAction(
     if (updated.length === 0) {
       return {
         ok: false,
-        message: "Sertifikasi tidak ditemukan.",
+        message: "Certification not found.",
       };
     }
 
@@ -146,14 +146,14 @@ export async function updateCertificationAction(
 
     return {
       ok: true,
-      message: "Sertifikasi berhasil diperbarui.",
+      message: "Certification updated successfully.",
     };
   } catch (error) {
     console.error("Failed to update certification.", error);
 
     return {
       ok: false,
-      message: "Sertifikasi gagal diperbarui. Silakan coba kembali.",
+      message: "Failed to update certification. Please try again.",
     };
   }
 }
@@ -164,7 +164,7 @@ export async function deleteCertificationAction(id: string): Promise<AdminMutati
   if (!z.string().uuid().safeParse(id).success) {
     return {
       ok: false,
-      message: "Identitas sertifikasi tidak valid.",
+      message: "Invalid certification ID.",
     };
   }
 
@@ -176,7 +176,7 @@ export async function deleteCertificationAction(id: string): Promise<AdminMutati
     if (deleted.length === 0) {
       return {
         ok: false,
-        message: "Sertifikasi tidak ditemukan.",
+        message: "Certification not found.",
       };
     }
 
@@ -184,14 +184,14 @@ export async function deleteCertificationAction(id: string): Promise<AdminMutati
 
     return {
       ok: true,
-      message: "Sertifikasi berhasil dihapus.",
+      message: "Certification deleted successfully.",
     };
   } catch (error) {
     console.error("Failed to delete certification.", error);
 
     return {
       ok: false,
-      message: "Sertifikasi gagal dihapus. Silakan coba kembali.",
+      message: "Failed to delete certification. Please try again.",
     };
   }
 }

@@ -18,13 +18,13 @@ export default async function EditExperiencePage({ params }: Props) {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Pengalaman"
-        title="Ubah pengalaman kerja"
+        eyebrow="Experience"
+        title="Edit Work Experience"
         description={`${record.position} — ${record.company}`}
       />
       <Card>
         <CardHeader>
-          <CardTitle>Detail pengalaman kerja</CardTitle>
+          <CardTitle>Work Experience Details</CardTitle>
         </CardHeader>
         <CardContent>
           <ExperienceForm

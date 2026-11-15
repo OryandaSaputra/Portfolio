@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 export const runtime = "nodejs";
 
 export const metadata: Metadata = {
-  title: "Administrasi",
+  title: "Administration",
   robots: {
     index: false,
     follow: false,

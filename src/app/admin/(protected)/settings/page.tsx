@@ -8,9 +8,9 @@ export default async function AdminSiteSettingsPage() {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Sistem"
-        title="Pengaturan Website"
-        description="Kelola identitas website dan metadata SEO yang digunakan pada halaman utama."
+        eyebrow="System"
+        title="Website Settings"
+        description="Manage the website identity and SEO metadata used on the homepage."
       />
       <SiteSettingsForm
         defaultValues={{

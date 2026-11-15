@@ -22,7 +22,7 @@ type PublicI18nProviderProps = {
 
 export function PublicI18nProvider({
   children,
-  initialLanguage = "id",
+  initialLanguage = "en",
 }: PublicI18nProviderProps) {
   const [language, setLanguageState] = useState<PublicLanguage>(initialLanguage);
 
@@ -62,7 +62,7 @@ export function PublicI18nProvider({
         setLanguageState(storedLanguage);
       }
     } catch {
-      // The default Indonesian language remains available without browser storage.
+      // The current UI language remains available without browser storage.
     }
   }, [language]);
 

@@ -30,15 +30,15 @@ type ProjectFormProps = {
 };
 
 const statusLabels: Record<(typeof PROJECT_STATUS_VALUES)[number], string> = {
-  draft: "Draf",
-  published: "Terbit",
-  hidden: "Disembunyikan",
+  draft: "Draft",
+  published: "Published",
+  hidden: "Hidden",
 };
 
 const visibilityLabels: Record<(typeof CASE_STUDY_VISIBILITY_VALUES)[number], string> = {
-  public: "Publik",
-  limited: "Terbatas",
-  private: "Pribadi",
+  public: "Public",
+  limited: "Limited",
+  private: "Private",
 };
 
 export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps) {
@@ -62,15 +62,15 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
             ? await updateProjectAction(projectId, values)
             : {
                 ok: false as const,
-                message: "Identitas proyek tidak ditemukan.",
+                message: "Project ID was not found.",
               };
 
       if (!result.ok) {
-        notifyError("Gagal menyimpan proyek", result.message);
+        notifyError("Failed to save project", result.message);
         return;
       }
 
-      notifySuccess("Proyek berhasil disimpan", result.message);
+      notifySuccess("Project saved successfully", result.message);
 
       if (mode === "create") {
         router.push(`/admin/projects/${result.projectId}/edit`);
@@ -84,8 +84,8 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
     },
     () => {
       notifyWarning(
-        "Periksa kembali formulir",
-        "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
+        "Review the form",
+        "Complete or correct the highlighted fields before saving your changes.",
       );
     },
   );
@@ -95,47 +95,47 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
       <section aria-labelledby="project-basic-heading" className="space-y-5">
         <div>
           <h2 id="project-basic-heading" className="font-display text-lg font-semibold">
-            Informasi Dasar
+            Basic Information
           </h2>
 
           <p className="mt-1 text-sm text-muted-foreground">
-            Informasi identitas dan ringkasan yang akan ditampilkan pada portofolio publik.
+            Identity details and a summary displayed on the public portfolio.
           </p>
         </div>
 
         <div className="grid gap-5 md:grid-cols-2">
-          <Field label="Nama proyek" htmlFor="name" error={errors.name?.message}>
+          <Field label="Project name" htmlFor="name" error={errors.name?.message}>
             <Input id="name" {...register("name")} />
           </Field>
 
           <Field
-            label="Alamat singkat"
+            label="Slug"
             htmlFor="slug"
             error={errors.slug?.message}
-            hint="Opsional. Kosongkan untuk membuat alamat singkat secara otomatis dari nama proyek."
+            hint="Optional. Leave blank to generate a slug from the project name."
           >
-            <Input id="slug" placeholder="nama-proyek" {...register("slug")} />
+            <Input id="slug" placeholder="project-name" {...register("slug")} />
           </Field>
 
           <Field
-            label="Jenis proyek"
+            label="Project type"
             htmlFor="projectType"
             error={errors.projectType?.message}
-            hint="Opsional. Isi jenis proyek hanya jika informasinya sesuai."
+            hint="Optional. Enter a project type only when the information is relevant."
           >
             <Input id="projectType" {...register("projectType")} />
           </Field>
 
-          <Field label="Organisasi" htmlFor="organization" error={errors.organization?.message}>
+          <Field label="Organization" htmlFor="organization" error={errors.organization?.message}>
             <Input id="organization" {...register("organization")} />
           </Field>
 
           <div className="md:col-span-2">
             <Field
-              label="Deskripsi singkat"
+              label="Short Description"
               htmlFor="shortDescription"
               error={errors.shortDescription?.message}
-              hint="Ringkasan singkat proyek yang ditampilkan pada kartu dan daftar proyek."
+              hint="A concise project summary displayed on project cards and listings."
             >
               <Textarea id="shortDescription" rows={4} {...register("shortDescription")} />
             </Field>
@@ -143,7 +143,7 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
 
           <div className="md:col-span-2">
             <Field
-              label="Deskripsi lengkap"
+              label="Full Description"
               htmlFor="fullDescription"
               error={errors.fullDescription?.message}
             >
@@ -159,45 +159,45 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
       >
         <div>
           <h2 id="project-case-study-heading" className="font-display text-lg font-semibold">
-            Studi kasus
+            Case Study
           </h2>
 
           <p className="mt-1 text-sm text-muted-foreground">
-            Kosongkan bagian yang belum memiliki informasi pendukung.
+            Leave fields blank when supporting information is unavailable.
           </p>
         </div>
 
         <div className="grid gap-5">
-          <Field label="Latar belakang" htmlFor="background" error={errors.background?.message}>
+          <Field label="Background" htmlFor="background" error={errors.background?.message}>
             <Textarea id="background" rows={6} {...register("background")} />
           </Field>
 
-          <Field label="Permasalahan" htmlFor="problem" error={errors.problem?.message}>
+          <Field label="Problem" htmlFor="problem" error={errors.problem?.message}>
             <Textarea id="problem" rows={6} {...register("problem")} />
           </Field>
 
-          <Field label="Solusi" htmlFor="solution" error={errors.solution?.message}>
+          <Field label="Solution" htmlFor="solution" error={errors.solution?.message}>
             <Textarea id="solution" rows={6} {...register("solution")} />
           </Field>
 
-          <Field label="Peran saya" htmlFor="role" error={errors.role?.message}>
+          <Field label="My Role" htmlFor="role" error={errors.role?.message}>
             <Textarea id="role" rows={4} {...register("role")} />
           </Field>
 
           <Field
-            label="Fitur utama"
+            label="Key Features"
             htmlFor="keyFeaturesText"
             error={errors.keyFeaturesText?.message}
-            hint="Masukkan satu fitur pada setiap baris."
+            hint="Enter one feature per line."
           >
             <Textarea id="keyFeaturesText" rows={8} {...register("keyFeaturesText")} />
           </Field>
 
-          <Field label="Tantangan" htmlFor="challenges" error={errors.challenges?.message}>
+          <Field label="Challenges" htmlFor="challenges" error={errors.challenges?.message}>
             <Textarea id="challenges" rows={6} {...register("challenges")} />
           </Field>
 
-          <Field label="Pembelajaran" htmlFor="learning" error={errors.learning?.message}>
+          <Field label="Lessons Learned" htmlFor="learning" error={errors.learning?.message}>
             <Textarea id="learning" rows={6} {...register("learning")} />
           </Field>
         </div>
@@ -209,17 +209,17 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
       >
         <div>
           <h2 id="project-links-heading" className="font-display text-lg font-semibold">
-            Tautan dan tanggal
+            URLs & Dates
           </h2>
 
           <p className="mt-1 text-sm text-muted-foreground">
-            Semua tautan dan tanggal bersifat opsional.
+            All URLs and dates are optional.
           </p>
         </div>
 
         <div className="grid gap-5 md:grid-cols-2">
           <Field
-            label="Tautan repositori kode"
+            label="Code Repository URL"
             htmlFor="repositoryUrl"
             error={errors.repositoryUrl?.message}
           >
@@ -231,13 +231,13 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
             />
           </Field>
 
-          <Field label="Tautan proyek aktif" htmlFor="liveUrl" error={errors.liveUrl?.message}>
+          <Field label="Live project URL" htmlFor="liveUrl" error={errors.liveUrl?.message}>
             <Input id="liveUrl" type="url" placeholder="https://..." {...register("liveUrl")} />
           </Field>
 
           <div className="md:col-span-2">
             <Field
-              label="Tautan dokumentasi"
+              label="Documentation URL"
               htmlFor="documentationUrl"
               error={errors.documentationUrl?.message}
             >
@@ -251,15 +251,15 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
           </div>
 
           <Field
-            label="Tanggal mulai"
+            label="Start Date"
             htmlFor="startDate"
             error={errors.startDate?.message}
-            hint="Opsional. Jangan menambahkan tanggal pasti jika sumber hanya mencantumkan bulan dan tahun."
+            hint="Optional. Do not add an exact date if the source only provides a month and year."
           >
             <Input id="startDate" type="date" {...register("startDate")} />
           </Field>
 
-          <Field label="Tanggal selesai" htmlFor="endDate" error={errors.endDate?.message}>
+          <Field label="End Date" htmlFor="endDate" error={errors.endDate?.message}>
             <Input id="endDate" type="date" {...register("endDate")} />
           </Field>
         </div>
@@ -271,12 +271,12 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
       >
         <div>
           <h2 id="project-publication-heading" className="font-display text-lg font-semibold">
-            Pengaturan publikasi
+            Publication Settings
           </h2>
         </div>
 
         <div className="grid gap-5 md:grid-cols-2">
-          <Field label="Status publikasi" htmlFor="status" error={errors.status?.message}>
+          <Field label="Publication Status" htmlFor="status" error={errors.status?.message}>
             <select
               id="status"
               className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground shadow-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -291,7 +291,7 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
           </Field>
 
           <Field
-            label="Visibilitas detail proyek"
+            label="Case study visibility"
             htmlFor="caseStudyVisibility"
             error={errors.caseStudyVisibility?.message}
           >
@@ -309,7 +309,7 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
           </Field>
 
           <Field
-            label="Urutan tampilan"
+            label="Display Order"
             htmlFor="displayOrder"
             error={errors.displayOrder?.message}
           >
@@ -327,11 +327,11 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
             <input type="checkbox" className="size-4 accent-primary" {...register("isFeatured")} />
 
             <span>
-              <span className="block text-sm font-medium">Proyek unggulan</span>
+              <span className="block text-sm font-medium">Featured Project</span>
 
               <span className="mt-1 block text-xs text-muted-foreground">
-                Penanda ini hanya memprioritaskan urutan proyek pada halaman utama. Proyek lain yang
-                berstatus Terbit tetap akan ditampilkan.
+                This flag only prioritizes the project on the homepage. Other projects
+                marked Published will still be displayed.
               </span>
             </span>
           </label>
@@ -339,13 +339,13 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
 
         <Alert>
           <AlertTitle>
-            Status publikasi dan visibilitas detail proyek merupakan dua pengaturan berbeda
+            Publication status and case study visibility are two separate settings.
           </AlertTitle>
 
           <AlertDescription>
-            Status Terbit membuat proyek dapat tampil pada halaman publik. Pengaturan visibilitas
-            menentukan apakah detail proyek dapat dibuka pengunjung. Pilihan Unggulan hanya mengatur
-            prioritas urutan proyek pada halaman utama.
+            Published status allows a project to appear on the public website. Visibility settings
+            determine whether visitors can open the project case study. The Featured flag only changes
+            the project’s priority on the homepage.
           </AlertDescription>
         </Alert>
       </section>
@@ -354,7 +354,7 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
         <Button asChild variant="outline">
           <Link href="/admin/projects">
             <ArrowLeft className="size-4" aria-hidden="true" />
-            Batal
+            Cancel
           </Link>
         </Button>
 
@@ -365,7 +365,7 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
             <Save className="size-4" aria-hidden="true" />
           )}
 
-          {isSubmitting ? "Menyimpan..." : "Simpan proyek"}
+          {isSubmitting ? "Saving..." : "Save Project"}
         </Button>
       </div>
     </form>

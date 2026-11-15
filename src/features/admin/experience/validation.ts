@@ -14,15 +14,15 @@ function isValidIsoDate(value: string): boolean {
   );
 }
 
-const requiredDate = z.string().refine(isValidIsoDate, "Masukkan tanggal yang valid.");
+const requiredDate = z.string().refine(isValidIsoDate, "Enter a valid date.");
 const optionalDate = z
   .string()
-  .refine((value) => value === "" || isValidIsoDate(value), "Masukkan tanggal yang valid.");
+  .refine((value) => value === "" || isValidIsoDate(value), "Enter a valid date.");
 
 export const experienceFormSchema = z
   .object({
-    company: z.string().trim().min(2, "Nama perusahaan wajib diisi.").max(200),
-    position: z.string().trim().min(2, "Posisi atau jabatan wajib diisi.").max(200),
+    company: z.string().trim().min(2, "Company name is required.").max(200),
+    position: z.string().trim().min(2, "Position or Title is required.").max(200),
     employmentType: z.string().trim().max(80),
     location: z.string().trim().max(160),
     startDate: requiredDate,
@@ -40,7 +40,7 @@ export const experienceFormSchema = z
       context.addIssue({
         code: "custom",
         path: ["endDate"],
-        message: "Pengalaman yang masih berlangsung tidak boleh memiliki tanggal selesai.",
+        message: "An ongoing experience cannot have an end date.",
       });
     }
 
@@ -48,7 +48,7 @@ export const experienceFormSchema = z
       context.addIssue({
         code: "custom",
         path: ["endDate"],
-        message: "Tanggal selesai tidak boleh lebih awal daripada tanggal mulai.",
+        message: "The end date cannot be earlier than the start date.",
       });
     }
   });

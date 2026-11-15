@@ -23,7 +23,7 @@ export function AdminHeader({ adminEmail }: AdminHeaderProps) {
           <p className="truncate font-display text-sm font-semibold sm:text-base">{pageTitle}</p>
 
           <p className="hidden text-xs text-muted-foreground sm:block">
-            Administrasi portofolio pribadi
+            Personal portfolio administration
           </p>
         </div>
 

@@ -40,7 +40,7 @@ export async function saveLandingPageContentAction(
   if (!validation.success) {
     return {
       ok: false,
-      message: "Konten landing page tidak valid. Periksa kembali kolom yang ditandai.",
+      message: "Invalid landing page content. Review the highlighted fields.",
     };
   }
 
@@ -60,11 +60,11 @@ export async function saveLandingPageContentAction(
     const payload = {
       siteName: current?.siteName ?? profile?.fullName ?? "Oryanda Saputra",
       siteTagline: current?.siteTagline ?? profile?.professionalTitle ?? null,
-      defaultSeoTitle: current?.defaultSeoTitle ?? "Oryanda Saputra | Portofolio Profesional",
+      defaultSeoTitle: current?.defaultSeoTitle ?? "Oryanda Saputra | Professional Portfolio",
       defaultSeoDescription:
         current?.defaultSeoDescription ??
-        "Portofolio profesional Oryanda Saputra. Jelajahi pengalaman, keahlian, pendidikan, sertifikasi, dan proyek yang pernah dikerjakan.",
-      defaultLanguage: current?.defaultLanguage ?? "id",
+        "Oryanda Saputra’s professional portfolio. Explore his experience, skills, education, certifications, and selected projects.",
+      defaultLanguage: "en",
       contactFormEnabled: current?.contactFormEnabled ?? false,
       landingContent: validation.data,
     };
@@ -78,12 +78,12 @@ export async function saveLandingPageContentAction(
       });
 
     revalidateWebsite();
-    return { ok: true, message: "Konten landing page berhasil disimpan dan diperbarui." };
+    return { ok: true, message: "Landing page content saved successfully." };
   } catch (error) {
     console.error("Failed to save landing page content.", error);
     return {
       ok: false,
-      message: "Konten landing page gagal disimpan. Periksa koneksi database lalu coba kembali.",
+      message: "Failed to save landing page content. Check the database connection and try again.",
     };
   }
 }
@@ -97,7 +97,7 @@ export async function saveSiteSettingsAction(
   if (!validation.success) {
     return {
       ok: false,
-      message: "Pengaturan website tidak valid. Periksa kembali kolom yang ditandai.",
+      message: "Invalid website settings. Review the highlighted fields.",
     };
   }
 
@@ -109,7 +109,7 @@ export async function saveSiteSettingsAction(
       siteTagline: validation.data.siteTagline || null,
       defaultSeoTitle: validation.data.defaultSeoTitle || null,
       defaultSeoDescription: validation.data.defaultSeoDescription || null,
-      defaultLanguage: current?.defaultLanguage ?? "id",
+      defaultLanguage: "en",
       contactFormEnabled: current?.contactFormEnabled ?? false,
       landingContent: mergeLandingPageContent(
         current?.landingContent ?? DEFAULT_LANDING_PAGE_CONTENT,
@@ -128,12 +128,12 @@ export async function saveSiteSettingsAction(
       });
 
     revalidateWebsite();
-    return { ok: true, message: "Pengaturan website berhasil disimpan." };
+    return { ok: true, message: "Website settings saved successfully." };
   } catch (error) {
     console.error("Failed to save site settings.", error);
     return {
       ok: false,
-      message: "Pengaturan website gagal disimpan. Periksa koneksi database lalu coba kembali.",
+      message: "Failed to save website settings. Check the database connection and try again.",
     };
   }
 }

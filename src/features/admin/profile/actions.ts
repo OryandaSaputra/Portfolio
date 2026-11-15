@@ -28,7 +28,7 @@ export async function saveProfileAction(input: ProfileFormValues): Promise<Admin
   if (!validation.success) {
     return {
       ok: false,
-      message: "Data profil tidak valid. Periksa kembali formulir lalu coba lagi.",
+      message: "Invalid profile data. Review the form and try again.",
     };
   }
 
@@ -56,10 +56,10 @@ export async function saveProfileAction(input: ProfileFormValues): Promise<Admin
       });
 
     revalidateProfilePaths();
-    return { ok: true, message: "Profil berhasil disimpan." };
+    return { ok: true, message: "Profile saved successfully." };
   } catch (error) {
     console.error("Failed to save profile.", error);
-    return { ok: false, message: "Profil gagal disimpan. Silakan coba kembali." };
+    return { ok: false, message: "Failed to save profile. Please try again." };
   }
 }
 
@@ -70,7 +70,7 @@ export async function createSocialLinkAction(
 
   const validation = socialLinkFormSchema.safeParse(input);
   if (!validation.success) {
-    return { ok: false, message: "Data tautan media sosial tidak valid." };
+    return { ok: false, message: "Invalid social media link data." };
   }
 
   const values = validation.data;
@@ -82,7 +82,7 @@ export async function createSocialLinkAction(
       .where(eq(profiles.id, 1))
       .limit(1);
     if (!profile) {
-      return { ok: false, message: "Simpan profil utama sebelum menambahkan tautan media sosial." };
+      return { ok: false, message: "Save the primary profile before adding social media links." };
     }
 
     const platform = values.platform.toLowerCase();
@@ -93,7 +93,7 @@ export async function createSocialLinkAction(
       .limit(1);
 
     if (duplicate) {
-      return { ok: false, message: "Tautan untuk platform tersebut sudah tersedia." };
+      return { ok: false, message: "A link for this platform already exists." };
     }
 
     await db.insert(socialLinks).values({
@@ -106,10 +106,10 @@ export async function createSocialLinkAction(
     });
 
     revalidateProfilePaths();
-    return { ok: true, message: "Tautan media sosial berhasil ditambahkan." };
+    return { ok: true, message: "Social media link added successfully." };
   } catch (error) {
     console.error("Failed to create social link.", error);
-    return { ok: false, message: "Tautan media sosial gagal ditambahkan." };
+    return { ok: false, message: "Failed to add social media link." };
   }
 }
 
@@ -120,12 +120,12 @@ export async function updateSocialLinkAction(
   await requireAdmin();
 
   if (!z.string().uuid().safeParse(id).success) {
-    return { ok: false, message: "Identitas tautan media sosial tidak valid." };
+    return { ok: false, message: "Invalid social media link ID." };
   }
 
   const validation = socialLinkFormSchema.safeParse(input);
   if (!validation.success) {
-    return { ok: false, message: "Data tautan media sosial tidak valid." };
+    return { ok: false, message: "Invalid social media link data." };
   }
 
   const values = validation.data;
@@ -139,7 +139,7 @@ export async function updateSocialLinkAction(
       .limit(1);
 
     if (duplicate && duplicate.id !== id) {
-      return { ok: false, message: "Tautan untuk platform tersebut sudah tersedia." };
+      return { ok: false, message: "A link for this platform already exists." };
     }
 
     const updated = await db
@@ -156,14 +156,14 @@ export async function updateSocialLinkAction(
       .returning({ id: socialLinks.id });
 
     if (updated.length === 0) {
-      return { ok: false, message: "Tautan media sosial tidak ditemukan." };
+      return { ok: false, message: "Social media link not found." };
     }
 
     revalidateProfilePaths();
-    return { ok: true, message: "Tautan media sosial berhasil diperbarui." };
+    return { ok: true, message: "Social media link updated successfully." };
   } catch (error) {
     console.error("Failed to update social link.", error);
-    return { ok: false, message: "Tautan media sosial gagal diperbarui." };
+    return { ok: false, message: "Failed to update social media link." };
   }
 }
 
@@ -171,7 +171,7 @@ export async function deleteSocialLinkAction(id: string): Promise<AdminMutationR
   await requireAdmin();
 
   if (!z.string().uuid().safeParse(id).success) {
-    return { ok: false, message: "Identitas tautan media sosial tidak valid." };
+    return { ok: false, message: "Invalid social media link ID." };
   }
 
   try {
@@ -181,13 +181,13 @@ export async function deleteSocialLinkAction(id: string): Promise<AdminMutationR
       .returning({ id: socialLinks.id });
 
     if (deleted.length === 0) {
-      return { ok: false, message: "Tautan media sosial tidak ditemukan." };
+      return { ok: false, message: "Social media link not found." };
     }
 
     revalidateProfilePaths();
-    return { ok: true, message: "Tautan media sosial berhasil dihapus." };
+    return { ok: true, message: "Social media link deleted successfully." };
   } catch (error) {
     console.error("Failed to delete social link.", error);
-    return { ok: false, message: "Tautan media sosial gagal dihapus." };
+    return { ok: false, message: "Failed to delete social media link." };
   }
 }

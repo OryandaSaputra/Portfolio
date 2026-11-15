@@ -27,11 +27,11 @@ export default async function EditSkillPage({ params }: EditSkillPageProps) {
 
   return (
     <div className="space-y-8">
-      <AdminPageHeader eyebrow="Keahlian" title="Ubah keahlian" description={skill.name} />
+      <AdminPageHeader eyebrow="Skills" title="Edit Skill" description={skill.name} />
 
       <Card>
         <CardHeader>
-          <CardTitle>Detail keahlian</CardTitle>
+          <CardTitle>Skill Details</CardTitle>
         </CardHeader>
 
         <CardContent>

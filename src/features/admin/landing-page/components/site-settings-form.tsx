@@ -36,16 +36,16 @@ export function SiteSettingsForm({ defaultValues }: SiteSettingsFormProps) {
       const result = await saveSiteSettingsAction(values);
 
       if (!result.ok) {
-        notifyError("Gagal menyimpan pengaturan", result.message);
+        notifyError("Failed to save settings", result.message);
         return;
       }
 
-      notifySuccess("Pengaturan berhasil disimpan", result.message);
+      notifySuccess("Settings saved successfully", result.message);
     },
     () => {
       notifyWarning(
-        "Periksa kembali formulir",
-        "Perbaiki kolom yang ditandai sebelum menyimpan perubahan.",
+        "Review the form",
+        "Correct the highlighted fields before saving your changes.",
       );
     },
   );
@@ -54,22 +54,22 @@ export function SiteSettingsForm({ defaultValues }: SiteSettingsFormProps) {
     <form onSubmit={onSubmit} className="space-y-6" noValidate>
       <Card>
         <CardHeader>
-          <CardTitle>Identitas website</CardTitle>
+          <CardTitle>Website Identity</CardTitle>
           <CardDescription>
-            Informasi ini digunakan pada header, footer, dan identitas website. Antarmuka saat ini
-            menggunakan Bahasa Indonesia.
+            This information is used in the website header, footer, and identity. The admin interface
+            is displayed in English.
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-5 md:grid-cols-2">
-          <Field label="Nama website" htmlFor="site-name" error={errors.siteName?.message}>
+          <Field label="Website name" htmlFor="site-name" error={errors.siteName?.message}>
             <Input id="site-name" {...register("siteName")} />
           </Field>
           <div className="md:col-span-2">
             <Field
-              label="Tagline website"
+              label="Website Tagline"
               htmlFor="site-tagline"
               error={errors.siteTagline?.message}
-              hint="Ditampilkan pada bagian footer website."
+              hint="Displayed in the website footer."
             >
               <Textarea id="site-tagline" rows={2} {...register("siteTagline")} />
             </Field>
@@ -79,26 +79,26 @@ export function SiteSettingsForm({ defaultValues }: SiteSettingsFormProps) {
 
       <Card>
         <CardHeader>
-          <CardTitle>Optimasi mesin pencari (SEO)</CardTitle>
+          <CardTitle>Search Engine Optimization (SEO)</CardTitle>
           <CardDescription>
-            Judul dan deskripsi ini menjadi metadata halaman utama saat website dibagikan atau
-            ditemukan melalui mesin pencari.
+            These values are used as homepage metadata when the website is shared or
+            discovered through search engines.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-5">
           <Field
-            label="Judul SEO"
+            label="SEO Title"
             htmlFor="seo-title"
             error={errors.defaultSeoTitle?.message}
-            hint="Disarankan sekitar 50–60 karakter."
+            hint="Recommended length: 50–60 characters."
           >
             <Input id="seo-title" {...register("defaultSeoTitle")} />
           </Field>
           <Field
-            label="Deskripsi SEO"
+            label="SEO Description"
             htmlFor="seo-description"
             error={errors.defaultSeoDescription?.message}
-            hint="Disarankan sekitar 140–160 karakter. Jelaskan keahlian utama dan nilai portofolio."
+            hint="Recommended length: 140–160 characters. Describe your core skills and the value of your portfolio."
           >
             <Textarea id="seo-description" rows={4} {...register("defaultSeoDescription")} />
           </Field>
@@ -112,7 +112,7 @@ export function SiteSettingsForm({ defaultValues }: SiteSettingsFormProps) {
           ) : (
             <Save className="size-4" aria-hidden="true" />
           )}
-          {isSubmitting ? "Menyimpan..." : "Simpan pengaturan website"}
+          {isSubmitting ? "Saving..." : "Save Website Settings"}
         </Button>
       </div>
     </form>

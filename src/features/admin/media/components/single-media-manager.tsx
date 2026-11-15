@@ -59,7 +59,7 @@ export function SingleMediaManager({
   function buildIntent(): MediaUploadIntent {
     if (kind === "certification-image") {
       if (!targetId) {
-        throw new Error("Data sertifikasi tujuan tidak ditemukan.");
+        throw new Error("The target certification record was not found.");
       }
 
       return {
@@ -85,7 +85,7 @@ export function SingleMediaManager({
     if (!targetId) {
       return {
         ok: false as const,
-        message: "Data sertifikasi tujuan tidak ditemukan.",
+        message: "The target certification record was not found.",
       };
     }
 
@@ -96,7 +96,7 @@ export function SingleMediaManager({
     const file = fileInputRef.current?.files?.[0];
 
     if (!file) {
-      notifyWarning("Berkas belum dipilih", "Pilih satu berkas sebelum memulai pengunggahan.");
+      notifyWarning("No file selected", "Select a file before starting the upload.");
 
       return;
     }
@@ -104,15 +104,15 @@ export function SingleMediaManager({
     const typeAllowed = rules.allowedContentTypes.some((type) => type === file.type);
 
     if (!typeAllowed) {
-      notifyWarning("Jenis berkas tidak didukung", "Pilih berkas dengan format yang diizinkan.");
+      notifyWarning("Unsupported file type", "Choose a file in an allowed format.");
 
       return;
     }
 
     if (file.size > rules.maximumSizeInBytes) {
       notifyWarning(
-        "Ukuran berkas terlalu besar",
-        `Ukuran maksimum yang diizinkan adalah ${formatFileSize(rules.maximumSizeInBytes)}.`,
+        "File is too large",
+        `The maximum allowed size is ${formatFileSize(rules.maximumSizeInBytes)}.`,
       );
 
       return;
@@ -147,7 +147,7 @@ export function SingleMediaManager({
         });
 
         if (!result.ok) {
-          notifyError("Berkas gagal diunggah", result.message);
+          notifyError("File upload failed", result.message);
 
           return;
         }
@@ -157,14 +157,14 @@ export function SingleMediaManager({
         }
 
         setProgress(0);
-        notifySuccess("Berkas berhasil diunggah", result.message);
+        notifySuccess("File uploaded successfully", result.message);
 
         router.refresh();
       } catch (error) {
-        console.error("Pengunggahan media gagal.", error);
+        console.error("Media upload failed.", error);
         notifyError(
-          "Berkas gagal diunggah",
-          "Periksa konfigurasi penyimpanan media lalu coba kembali.",
+          "File upload failed",
+          "Check the media storage configuration and try again.",
         );
       }
     });
@@ -174,9 +174,9 @@ export function SingleMediaManager({
     if (!current) return;
 
     const confirmed = await confirmDestructiveAction({
-      title: `Hapus ${title.toLowerCase()}?`,
-      text: `Berkas ${current.originalFilename} akan dihapus dari profil. Tindakan ini tidak dapat dibatalkan.`,
-      confirmText: "Ya, hapus berkas",
+      title: `Delete ${title.toLowerCase()}?`,
+      text: `The file ${current.originalFilename} will be removed from the profile. This action cannot be undone.`,
+      confirmText: "Yes, delete file",
     });
 
     if (!confirmed) return;
@@ -193,14 +193,14 @@ export function SingleMediaManager({
       } else {
         result = {
           ok: false as const,
-          message: "Data sertifikasi tujuan tidak ditemukan.",
+          message: "The target certification record was not found.",
         };
       }
       if (result.ok) {
-        notifySuccess("Berkas berhasil dihapus", result.message);
+        notifySuccess("File deleted successfully", result.message);
         router.refresh();
       } else {
-        notifyError("Berkas gagal dihapus", result.message);
+        notifyError("Failed to delete file", result.message);
       }
     });
   }
@@ -222,7 +222,7 @@ export function SingleMediaManager({
               <div className="relative aspect-square w-full max-w-36 overflow-hidden rounded-lg border border-border bg-muted">
                 <Image
                   src={current.storageKey}
-                  alt={`Pratinjau ${title.toLowerCase()}`}
+                  alt={`Preview ${title.toLowerCase()}`}
                   fill
                   sizes="144px"
                   className="object-cover"
@@ -247,14 +247,14 @@ export function SingleMediaManager({
                     href={current.storageKey}
                     target="_blank"
                     rel="noreferrer"
-                    title="Buka berkas yang tersimpan pada tab baru."
+                    title="Open the stored file in a new tab."
                   >
                     {isImage ? (
                       <ImageIcon className="size-4" aria-hidden="true" />
                     ) : (
                       <FileText className="size-4" aria-hidden="true" />
                     )}
-                    Buka berkas
+                    Open File
                   </a>
                 </Button>
 
@@ -266,7 +266,7 @@ export function SingleMediaManager({
                   onClick={removeCurrent}
                 >
                   <Trash2 className="size-4" aria-hidden="true" />
-                  Hapus
+                  Delete
                 </Button>
               </div>
             </div>
@@ -274,14 +274,14 @@ export function SingleMediaManager({
         </div>
       ) : (
         <div className="rounded-xl border border-dashed border-border p-6 text-center">
-          <p className="text-sm font-medium">Belum ada berkas yang diunggah</p>
+          <p className="text-sm font-medium">No files uploaded yet</p>
         </div>
       )}
 
       <div className="space-y-3">
         <div className="space-y-2">
           <Label htmlFor={`media-file-${kind}-${targetId ?? "profile"}`}>
-            {current ? "Ganti berkas" : "Unggah berkas"}
+            {current ? "Replace File" : "Upload File"}
           </Label>
 
           <input
@@ -294,7 +294,7 @@ export function SingleMediaManager({
           />
 
           <p className="text-xs text-muted-foreground">
-            Ukuran maksimal: {formatFileSize(rules.maximumSizeInBytes)}
+            Maximum size: {formatFileSize(rules.maximumSizeInBytes)}
           </p>
         </div>
 
@@ -303,7 +303,7 @@ export function SingleMediaManager({
             <progress className="h-2 w-full" value={progress} max={100} />
 
             <p className="text-xs text-muted-foreground">
-              Sedang mengunggah: {Math.round(progress)}%
+              Uploading: {Math.round(progress)}%
             </p>
           </div>
         ) : null}
@@ -312,7 +312,7 @@ export function SingleMediaManager({
           type="button"
           disabled={isPending}
           onClick={submitUpload}
-          title="Unggah berkas yang dipilih ke penyimpanan media portofolio."
+          title="Upload the selected file to portfolio media storage."
         >
           {isPending ? (
             <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
@@ -320,7 +320,7 @@ export function SingleMediaManager({
             <Upload className="size-4" aria-hidden="true" />
           )}
 
-          {isPending ? "Sedang mengunggah..." : current ? "Ganti" : "Unggah"}
+          {isPending ? "Uploading..." : current ? "Replace" : "Upload"}
         </Button>
       </div>
     </div>

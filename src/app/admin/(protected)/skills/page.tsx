@@ -25,15 +25,15 @@ export default async function AdminSkillsPage() {
   return (
     <div className="space-y-10">
       <AdminPageHeader
-        eyebrow="Konten Portofolio"
-        title="Keahlian"
-        description="Kelola keahlian teknis beserta kategori pengelompokannya."
+        eyebrow="Portfolio Content"
+        title="Skills"
+        description="Manage technical skills and their categories."
         actions={
           <>
             <Button asChild variant="outline">
               <Link href="/admin/skills/categories/new">
                 <Layers3 className="size-4" aria-hidden="true" />
-                Tambah kategori
+                Add Category
               </Link>
             </Button>
 
@@ -41,16 +41,16 @@ export default async function AdminSkillsPage() {
               <Button asChild>
                 <Link href="/admin/skills/new">
                   <Plus className="size-4" aria-hidden="true" />
-                  Tambah keahlian
+                  Add Skill
                 </Link>
               </Button>
             ) : (
               <Button
                 disabled
-                title="Buat kategori keahlian terlebih dahulu sebelum menambahkan keahlian."
+                title="Create a skill category before adding skills."
               >
                 <Plus className="size-4" aria-hidden="true" />
-                Tambah keahlian
+                Add Skill
               </Button>
             )}
           </>
@@ -62,15 +62,15 @@ export default async function AdminSkillsPage() {
           <Layers3 className="mx-auto size-7 text-muted-foreground" />
 
           <h2 className="mt-4 font-display text-lg font-semibold">
-            Buat kategori keahlian terlebih dahulu
+            Create a skill category first
           </h2>
 
           <p className="mt-2 text-sm text-muted-foreground">
-            Setiap keahlian harus dimasukkan ke dalam kategori.
+            Every skill must belong to a category.
           </p>
 
           <Button asChild className="mt-5">
-            <Link href="/admin/skills/categories/new">Tambah kategori</Link>
+            <Link href="/admin/skills/categories/new">Add Category</Link>
           </Button>
         </div>
       ) : (
@@ -89,15 +89,15 @@ export default async function AdminSkillsPage() {
                         <CardTitle>{category.name}</CardTitle>
 
                         <Badge variant={category.isVisible ? "success" : "secondary"}>
-                          {category.isVisible ? "Ditampilkan" : "Disembunyikan"}
+                          {category.isVisible ? "Visible" : "Hidden"}
                         </Badge>
 
-                        <Badge variant="outline">{categorySkills.length} keahlian</Badge>
+                        <Badge variant="outline">{categorySkills.length} skills</Badge>
                       </div>
 
                       <CardDescription className="mt-2">
-                        Alamat singkat: {category.slug}
-                        {" · "}Urutan tampilan {category.displayOrder}
+                        Slug: {category.slug}
+                        {" · "}Display Order {category.displayOrder}
                       </CardDescription>
                     </div>
 
@@ -105,9 +105,9 @@ export default async function AdminSkillsPage() {
                       <Button asChild size="sm" variant="outline">
                         <Link
                           href={`/admin/skills/categories/${category.id}/edit`}
-                          title={`Ubah kategori keahlian ${category.name}.`}
+                          title={`Edit the ${category.name} skill category.`}
                         >
-                          Ubah kategori
+                          Edit Category
                         </Link>
                       </Button>
 
@@ -119,10 +119,10 @@ export default async function AdminSkillsPage() {
                 <CardContent>
                   {categorySkills.length === 0 ? (
                     <div className="rounded-xl border border-dashed border-border p-6 text-center">
-                      <p className="text-sm font-medium">Belum ada keahlian dalam kategori ini</p>
+                      <p className="text-sm font-medium">No skills in this category yet</p>
 
                       <Button asChild size="sm" className="mt-4">
-                        <Link href="/admin/skills/new">Tambah keahlian</Link>
+                        <Link href="/admin/skills/new">Add Skill</Link>
                       </Button>
                     </div>
                   ) : (
@@ -140,18 +140,18 @@ export default async function AdminSkillsPage() {
                                 <p className="font-medium">{skill.name}</p>
 
                                 <Badge variant={skill.isVisible ? "success" : "secondary"}>
-                                  {skill.isVisible ? "Ditampilkan" : "Disembunyikan"}
+                                  {skill.isVisible ? "Visible" : "Hidden"}
                                 </Badge>
                               </div>
 
                               {skill.icon ? (
                                 <p className="mt-2 text-xs text-muted-foreground">
-                                  Nama ikon: {skill.icon}
+                                  Icon Name: {skill.icon}
                                 </p>
                               ) : null}
 
                               <p className="mt-2 text-xs text-muted-foreground">
-                                Urutan tampilan: {skill.displayOrder}
+                                Display Order: {skill.displayOrder}
                               </p>
                             </div>
 
@@ -159,9 +159,9 @@ export default async function AdminSkillsPage() {
                               <Button asChild size="sm" variant="outline">
                                 <Link
                                   href={`/admin/skills/${skill.id}/edit`}
-                                  title={`Ubah keahlian ${skill.name}.`}
+                                  title={`Edit ${skill.name}.`}
                                 >
-                                  Ubah
+                                  Edit
                                 </Link>
                               </Button>
 
@@ -188,13 +188,13 @@ export default async function AdminSkillsPage() {
 
           <div>
             <h2 id="skills-notes-heading" className="font-display font-semibold">
-              Ketentuan keahlian
+              Skill Display Guidelines
             </h2>
 
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Keahlian ditampilkan berdasarkan kategori dan urutan, bukan persentase kemampuan yang
-              dibuat-buat. Keahlian yang ditandai tampil akan muncul pada portofolio publik,
-              sedangkan data yang disembunyikan hanya tersedia di panel administrasi.
+              Skills are displayed by category and order, not by arbitrary proficiency percentages.
+              Visible skills appear on the public portfolio, while hidden records remain available
+              only in the admin dashboard.
             </p>
           </div>
         </div>

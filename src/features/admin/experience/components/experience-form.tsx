@@ -53,23 +53,23 @@ export function ExperienceForm({ mode, experienceId, defaultValues }: Experience
             ? await updateExperienceAction(experienceId, values)
             : {
                 ok: false as const,
-                message: "Identitas pengalaman kerja tidak ditemukan.",
+                message: "Work experience ID not found.",
               };
 
       if (!result.ok) {
-        notifyError("Gagal menyimpan pengalaman kerja", result.message);
+        notifyError("Failed to save work experience", result.message);
         return;
       }
 
-      notifySuccess("Pengalaman kerja berhasil disimpan", result.message);
+      notifySuccess("Work experience saved successfully", result.message);
 
       router.push("/admin/experience");
       router.refresh();
     },
     () => {
       notifyWarning(
-        "Periksa kembali formulir",
-        "Lengkapi atau perbaiki bagian yang ditandai sebelum menyimpan perubahan.",
+        "Review the form",
+        "Complete or correct the highlighted fields before saving your changes.",
       );
     },
   );
@@ -77,36 +77,36 @@ export function ExperienceForm({ mode, experienceId, defaultValues }: Experience
   return (
     <form onSubmit={onSubmit} className="space-y-7" noValidate>
       <div className="grid gap-5 md:grid-cols-2">
-        <Field label="Perusahaan" htmlFor="company" error={errors.company?.message}>
+        <Field label="Company" htmlFor="company" error={errors.company?.message}>
           <Input id="company" {...register("company")} />
         </Field>
 
-        <Field label="Posisi atau jabatan" htmlFor="position" error={errors.position?.message}>
+        <Field label="Position or Title" htmlFor="position" error={errors.position?.message}>
           <Input id="position" {...register("position")} />
         </Field>
 
         <Field
-          label="Jenis pekerjaan"
+          label="Employment Type"
           htmlFor="employmentType"
           error={errors.employmentType?.message}
         >
-          <Input id="employmentType" placeholder="Magang" {...register("employmentType")} />
+          <Input id="employmentType" placeholder="Internship" {...register("employmentType")} />
         </Field>
 
         <Field
-          label="Lokasi"
+          label="Location"
           htmlFor="location"
           error={errors.location?.message}
-          hint="Opsional. Kosongkan jika informasi tersebut tidak tercantum pada sumber."
+          hint="Optional. Leave blank if this information is not listed in the source."
         >
           <Input id="location" {...register("location")} />
         </Field>
 
-        <Field label="Tanggal mulai" htmlFor="startDate" error={errors.startDate?.message}>
+        <Field label="Start Date" htmlFor="startDate" error={errors.startDate?.message}>
           <Input id="startDate" type="date" {...register("startDate")} />
         </Field>
 
-        <Field label="Tanggal selesai" htmlFor="endDate" error={errors.endDate?.message}>
+        <Field label="End Date" htmlFor="endDate" error={errors.endDate?.message}>
           <Input id="endDate" type="date" disabled={isCurrent} {...register("endDate")} />
         </Field>
 
@@ -119,27 +119,27 @@ export function ExperienceForm({ mode, experienceId, defaultValues }: Experience
             />
 
             <span>
-              <span className="block text-sm font-medium">Pengalaman masih berlangsung</span>
+              <span className="block text-sm font-medium">Current Experience</span>
 
               <span className="mt-1 block text-xs text-muted-foreground">
-                Pengalaman yang masih berlangsung tidak boleh memiliki tanggal selesai.
+                An ongoing experience cannot have an end date.
               </span>
             </span>
           </label>
         </div>
 
         <div className="md:col-span-2">
-          <Field label="Deskripsi" htmlFor="description" error={errors.description?.message}>
+          <Field label="Description" htmlFor="description" error={errors.description?.message}>
             <Textarea id="description" rows={5} {...register("description")} />
           </Field>
         </div>
 
         <div className="md:col-span-2">
           <Field
-            label="Tanggung jawab"
+            label="Responsibilities"
             htmlFor="responsibilitiesText"
             error={errors.responsibilitiesText?.message}
-            hint="Masukkan satu tanggung jawab pada setiap baris."
+            hint="Enter one responsibility per line."
           >
             <Textarea id="responsibilitiesText" rows={7} {...register("responsibilitiesText")} />
           </Field>
@@ -147,10 +147,10 @@ export function ExperienceForm({ mode, experienceId, defaultValues }: Experience
 
         <div className="md:col-span-2">
           <Field
-            label="Teknologi"
+            label="Technologies"
             htmlFor="technologiesText"
             error={errors.technologiesText?.message}
-            hint="Masukkan satu teknologi pada setiap baris."
+            hint="Enter one technology per line."
           >
             <Textarea id="technologiesText" rows={6} {...register("technologiesText")} />
           </Field>
@@ -158,16 +158,16 @@ export function ExperienceForm({ mode, experienceId, defaultValues }: Experience
 
         <div className="md:col-span-2">
           <Field
-            label="Pencapaian"
+            label="Achievements"
             htmlFor="achievementsText"
             error={errors.achievementsText?.message}
-            hint="Opsional. Jangan menambahkan angka atau pencapaian yang tidak didukung sumber informasi."
+            hint="Optional. Do not add metrics or achievements that are not supported by the source."
           >
             <Textarea id="achievementsText" rows={5} {...register("achievementsText")} />
           </Field>
         </div>
 
-        <Field label="Urutan tampilan" htmlFor="displayOrder" error={errors.displayOrder?.message}>
+        <Field label="Display Order" htmlFor="displayOrder" error={errors.displayOrder?.message}>
           <Input
             id="displayOrder"
             type="number"
@@ -181,7 +181,7 @@ export function ExperienceForm({ mode, experienceId, defaultValues }: Experience
         <label className="flex items-center gap-3 rounded-xl border border-border px-4 py-3 md:self-end">
           <input type="checkbox" className="size-4 accent-primary" {...register("isVisible")} />
 
-          <span className="text-sm font-medium">Tampilkan pada halaman publik</span>
+          <span className="text-sm font-medium">Show on Public Website</span>
         </label>
       </div>
 
@@ -189,7 +189,7 @@ export function ExperienceForm({ mode, experienceId, defaultValues }: Experience
         <Button asChild variant="outline">
           <Link href="/admin/experience">
             <ArrowLeft className="size-4" aria-hidden="true" />
-            Batal
+            Cancel
           </Link>
         </Button>
 
@@ -200,7 +200,7 @@ export function ExperienceForm({ mode, experienceId, defaultValues }: Experience
             <Save className="size-4" aria-hidden="true" />
           )}
 
-          {isSubmitting ? "Menyimpan..." : "Simpan pengalaman kerja"}
+          {isSubmitting ? "Saving..." : "Save Work Experience"}
         </Button>
       </div>
     </form>
