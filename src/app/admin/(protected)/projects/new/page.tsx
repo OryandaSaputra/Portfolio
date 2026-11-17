@@ -23,7 +23,6 @@ export default function NewProjectPage() {
               name: "",
               slug: "",
               projectType: "",
-              projectCategory: "",
               organization: "",
               shortDescription: "",
               fullDescription: "",

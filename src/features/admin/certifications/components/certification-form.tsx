@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft, LoaderCircle, Save } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, type DefaultValues } from "react-hook-form";
 
 import { Button } from "@/components/ui/button";
 import { notifyError, notifySuccess, notifyWarning } from "@/lib/alerts";
@@ -27,7 +27,7 @@ import {
 type CertificationFormProps = {
   mode: "create" | "edit";
   certificationId?: string;
-  defaultValues: CertificationFormValues;
+  defaultValues: DefaultValues<CertificationFormValues>;
 };
 
 export function CertificationForm({
@@ -54,9 +54,9 @@ export function CertificationForm({
           : certificationId
             ? await updateCertificationAction(certificationId, values)
             : {
-                ok: false as const,
-                message: "ID dokumen tidak ditemukan.",
-              };
+              ok: false as const,
+              message: "ID dokumen tidak ditemukan.",
+            };
 
       if (!result.ok) {
         notifyError("Gagal menyimpan dokumen", result.message);

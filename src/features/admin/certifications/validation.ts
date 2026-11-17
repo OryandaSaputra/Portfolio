@@ -47,10 +47,9 @@ export const certificationFormSchema = z
       .min(2, "The issuing organization is required.")
       .max(220, "The issuing organization name is too long."),
 
-    category: z
-      .enum(CREDENTIAL_CATEGORIES)
-      .or(z.literal(""))
-      .refine((value) => value !== "", "Pilih kategori dokumen."),
+    // Keep the schema input/output type identical for zodResolver.
+    // An empty select value is rejected by the enum validation.
+    category: z.enum(CREDENTIAL_CATEGORIES, { error: "Pilih kategori dokumen." }),
 
     issueDate: optionalDateSchema,
 

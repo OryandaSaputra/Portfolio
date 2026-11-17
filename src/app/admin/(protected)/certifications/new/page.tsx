@@ -22,7 +22,6 @@ export default function NewCertificationPage() {
             defaultValues={{
               name: "",
               issuer: "",
-              category: "",
               issueDate: "",
               expirationDate: "",
               credentialId: "",

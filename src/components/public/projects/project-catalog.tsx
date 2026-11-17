@@ -19,7 +19,7 @@ type ProjectCatalogProps = { projects: PublicProjectSummary[] };
 type ProjectCategoryFilter = "semua" | ProjectCategory;
 
 export function ProjectCatalog({ projects }: ProjectCatalogProps) {
-  const { language } = usePublicI18n();
+  const { language, t } = usePublicI18n();
   const [query, setQuery] = useState("");
   const [technology, setTechnology] = useState("all");
   const [category, setCategory] = useState<ProjectCategoryFilter>("semua");
@@ -129,11 +129,10 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
             onClick={clearFilters}
             disabled={!hasActiveFilter}
             title="Hapus kata kunci dan seluruh filter proyek."
-            className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold transition duration-200 lg:w-auto ${
-              hasActiveFilter
+            className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold transition duration-200 lg:w-auto ${hasActiveFilter
                 ? "border-foreground bg-foreground text-background shadow-sm hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-primary-foreground"
                 : "border-input bg-card text-secondary-foreground"
-            } disabled:cursor-not-allowed disabled:opacity-60`}
+              } disabled:cursor-not-allowed disabled:opacity-60`}
           >
             <X className="size-4" aria-hidden="true" />
             Hapus filter
@@ -151,11 +150,10 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
                   type="button"
                   onClick={() => setCategory(filter.value)}
                   aria-pressed={isActive}
-                  className={`inline-flex min-h-9 items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
-                    isActive
+                  className={`inline-flex min-h-9 items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${isActive
                       ? "border-foreground bg-foreground text-background"
                       : "border-border bg-card text-muted-foreground hover:border-primary/50 hover:text-foreground"
-                  }`}
+                    }`}
                 >
                   {filter.label}
                   <span className={isActive ? "text-background/70" : "text-muted-foreground"}>

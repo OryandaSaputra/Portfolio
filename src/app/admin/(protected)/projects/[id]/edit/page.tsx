@@ -14,6 +14,7 @@ import {
   getAdminTechnologies,
 } from "@/features/admin/projects/queries";
 import { toMultilineText } from "@/features/admin/projects/utils";
+import { isProjectCategory } from "@/features/projects/categories";
 
 type EditProjectPageProps = {
   params: Promise<{
@@ -76,7 +77,9 @@ export default async function EditProjectPage({ params }: EditProjectPageProps) 
 
               projectType: project.projectType ?? "",
 
-              projectCategory: project.projectCategory ?? "",
+              projectCategory: isProjectCategory(project.projectCategory)
+                ? project.projectCategory
+                : undefined,
 
               organization: project.organization ?? "",
 

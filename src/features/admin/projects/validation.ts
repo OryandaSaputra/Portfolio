@@ -69,10 +69,10 @@ export const projectFormSchema = z
 
     projectType: optionalShortText(120),
 
-    projectCategory: z
-      .enum(PROJECT_CATEGORIES)
-      .or(z.literal(""))
-      .refine((value) => value !== "", "Pilih kategori proyek."),
+    // The select may initially hold an empty string, but the schema only accepts
+    // one of the supported categories. React Hook Form keeps the field optional
+    // in its defaultValues until the user makes a selection.
+    projectCategory: z.enum(PROJECT_CATEGORIES, { error: "Pilih kategori proyek." }),
 
     organization: optionalShortText(200),
 

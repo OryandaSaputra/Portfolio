@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AdminPageHeader } from "@/features/admin/components/admin-page-header";
 import { CertificationForm } from "@/features/admin/certifications/components/certification-form";
 import { getAdminCertificationById } from "@/features/admin/certifications/queries";
+import { isCredentialCategory } from "@/features/certifications/categories";
 
 type EditCertificationPageProps = {
   params: Promise<{
@@ -56,7 +57,9 @@ export default async function EditCertificationPage({ params }: EditCertificatio
             defaultValues={{
               name: certification.name,
               issuer: certification.issuer,
-              category: certification.category as "sertifikat" | "sertifikasi",
+              category: isCredentialCategory(certification.category)
+                ? certification.category
+                : undefined,
               issueDate: certification.issueDate ?? "",
               expirationDate: certification.expirationDate ?? "",
               credentialId: certification.credentialId ?? "",

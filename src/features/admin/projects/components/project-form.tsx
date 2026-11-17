@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft, LoaderCircle, Save } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, type DefaultValues } from "react-hook-form";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -27,7 +27,7 @@ import { PROJECT_CATEGORIES, PROJECT_CATEGORY_LABELS } from "@/features/projects
 type ProjectFormProps = {
   mode: "create" | "edit";
   projectId?: string;
-  defaultValues: ProjectFormValues;
+  defaultValues: DefaultValues<ProjectFormValues>;
 };
 
 const statusLabels: Record<(typeof PROJECT_STATUS_VALUES)[number], string> = {
@@ -62,9 +62,9 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
           : projectId
             ? await updateProjectAction(projectId, values)
             : {
-                ok: false as const,
-                message: "Project ID was not found.",
-              };
+              ok: false as const,
+              message: "Project ID was not found.",
+            };
 
       if (!result.ok) {
         notifyError("Failed to save project", result.message);
