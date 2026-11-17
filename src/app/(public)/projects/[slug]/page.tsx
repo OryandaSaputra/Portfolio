@@ -26,7 +26,7 @@ const NAVIGATION_ITEMS = [
   { label: "Tentang", href: "/#about" },
   { label: "Pengalaman", href: "/#experience" },
   { label: "Keahlian", href: "/#expertise" },
-  { label: "Pendidikan & Sertifikasi", href: "/#credentials" },
+  { label: "Pendidikan & Kredensial", href: "/#credentials" },
   { label: "Kontak", href: "/#contact" },
 ];
 
@@ -52,6 +52,11 @@ export async function generateMetadata({ params }: ProjectCaseStudyPageProps): P
       title: `${project.name} | Oryanda Saputra`,
       description: project.shortDescription,
       url: `/projects/${slug}`,
+    },
+    twitter: {
+      card: "summary",
+      title: `${project.name} | Oryanda Saputra`,
+      description: project.shortDescription,
     },
   };
 }

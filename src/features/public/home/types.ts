@@ -1,4 +1,6 @@
 import type { LandingPageContent } from "@/features/public/site/landing-content";
+import type { ProjectCategory } from "@/features/projects/categories";
+import type { CredentialCategory } from "@/features/certifications/categories";
 
 export type PublicNavigationItem = {
   label: string;
@@ -87,6 +89,7 @@ export type PublicFeaturedProject = {
   name: string;
   slug: string;
   projectType: string | null;
+  projectCategory: ProjectCategory | null;
   organization: string | null;
   shortDescription: string;
   role: string | null;
@@ -102,6 +105,7 @@ export type PublicCertification = {
   id: string;
   name: string;
   issuer: string;
+  category: CredentialCategory;
   status: string | null;
   issueDate: string | null;
   expirationDate: string | null;

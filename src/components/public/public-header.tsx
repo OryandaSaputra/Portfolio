@@ -182,7 +182,9 @@ export function PublicHeader({
         </nav>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          <PublicThemeToggle />
+          <div className="max-[350px]:hidden">
+            <PublicThemeToggle />
+          </div>
           {showContactCta ? (
             <a
               href={contactHref}

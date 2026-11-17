@@ -4,24 +4,33 @@ import { PublicFooter } from "@/components/public/public-footer";
 import { PublicI18nProvider } from "@/components/public/public-i18n-provider";
 import { PublicHeader } from "@/components/public/public-header";
 import { ProjectCatalog } from "@/components/public/projects/project-catalog";
-import { EmptyProjectCatalog, ProjectCatalogIntro } from "@/components/public/projects/project-catalog-intro";
+import {
+  EmptyProjectCatalog,
+  ProjectCatalogIntro,
+} from "@/components/public/projects/project-catalog-intro";
 import { getPublicProjects } from "@/features/public/projects/queries";
 import { getPublicSiteShellData } from "@/features/public/site/queries";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Proyek & Karya",
+  title: "Proyek dan Karya Pilihan",
   description:
-    "Jelajahi proyek Oryanda Saputra, termasuk peran, teknologi, proses pengembangan, dan hasil pekerjaan.",
+    "Jelajahi proyek pilihan, kontribusi teknis, teknologi, dan proses pengembangan yang dikerjakan Oryanda Saputra.",
   alternates: { canonical: "/projects" },
   openGraph: {
     type: "website",
     locale: "id_ID",
-    title: "Proyek & Karya | Oryanda Saputra",
+    title: "Proyek dan Karya Pilihan | Oryanda Saputra",
     description:
-      "Jelajahi proyek Oryanda Saputra, termasuk peran, teknologi, proses pengembangan, dan hasil pekerjaan.",
+      "Jelajahi proyek pilihan, kontribusi teknis, teknologi, dan proses pengembangan Oryanda Saputra.",
     url: "/projects",
+  },
+  twitter: {
+    card: "summary",
+    title: "Proyek dan Karya Pilihan | Oryanda Saputra",
+    description:
+      "Jelajahi proyek pilihan, kontribusi teknis, teknologi, dan proses pengembangan Oryanda Saputra.",
   },
 };
 
@@ -31,7 +40,7 @@ const NAVIGATION_ITEMS = [
   { label: "Tentang", href: "/#about" },
   { label: "Pengalaman", href: "/#experience" },
   { label: "Keahlian", href: "/#expertise" },
-  { label: "Pendidikan & Sertifikasi", href: "/#credentials" },
+  { label: "Pendidikan & Kredensial", href: "/#credentials" },
   { label: "Kontak", href: "/#contact" },
 ];
 

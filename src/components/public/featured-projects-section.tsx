@@ -8,6 +8,7 @@ import { SectionHeading } from "@/components/public/section-heading";
 import { usePublicI18n } from "@/components/public/public-i18n-provider";
 import type { PublicFeaturedProject } from "@/features/public/home/types";
 import type { LandingPageContent } from "@/features/public/site/landing-content";
+import { PROJECT_CATEGORY_LABELS, type ProjectCategory } from "@/features/projects/categories";
 
 type FeaturedProjectsSectionProps = {
   projects: PublicFeaturedProject[];
@@ -17,30 +18,6 @@ type FeaturedProjectsSectionProps = {
 export function FeaturedProjectsSection({ projects, content }: FeaturedProjectsSectionProps) {
   const { t } = usePublicI18n();
 
-  if (projects.length === 0) {
-    return (
-      <section id="projects" className="editorial-section">
-        <div className="editorial-container">
-          <SectionHeading
-            eyebrow={t(content.eyebrow)}
-            index={t(content.index)}
-            title={t(content.emptyTitle)}
-            description={t(content.emptyDescription)}
-          />
-          <div className="mt-8 flex flex-col gap-3 border-y border-border py-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-xl text-sm leading-7 text-muted-foreground">{t(content.emptyNote)}</p>
-            <Link href="/projects" className="editorial-link min-h-10 w-fit shrink-0">
-              {t(content.allProjectsLabel)} <ArrowUpRight className="size-4" aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
-    );
-  }
-
-  const [featured, ...others] = projects;
-  const canOpenFeatured = featured.caseStudyVisibility !== "private";
-
   return (
     <section id="projects" className="editorial-section">
       <div className="editorial-container">
@@ -48,176 +25,136 @@ export function FeaturedProjectsSection({ projects, content }: FeaturedProjectsS
           <SectionHeading
             eyebrow={t(content.eyebrow)}
             index={t(content.index)}
-            title={t(content.title)}
-            description={t(content.description)}
+            title={t(projects.length > 0 ? content.title : content.emptyTitle)}
+            description={t(projects.length > 0 ? content.description : content.emptyDescription)}
           />
-          <div className="w-fit shrink-0">
-            <Link href="/projects" className="editorial-link min-h-9">
-              {t(content.allProjectsLabel)} <ArrowUpRight className="size-4" aria-hidden="true" />
-            </Link>
-            <p className="mt-1.5 max-w-52 text-xs leading-5 text-muted-foreground">
-              {t(content.allProjectsDescription)}
-            </p>
-          </div>
+          {projects.length > 0 ? (
+            <div className="w-fit shrink-0">
+              <Link href="/projects" className="editorial-link min-h-9">
+                {t(content.allProjectsLabel)}
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </Link>
+              <p className="mt-1.5 max-w-52 text-xs leading-5 text-muted-foreground">
+                {t(content.allProjectsDescription)}
+              </p>
+            </div>
+          ) : null}
         </div>
 
-        <article className="project-card group mt-7 grid overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-card)] lg:grid-cols-[1.08fr_0.92fr]">
-          <div className="project-visual aspect-video self-start bg-muted lg:aspect-video lg:min-h-0">
-            {featured.cover ? (
-              <Image
-                src={featured.cover.url}
-                alt={t(featured.cover.altText)}
-                fill
-                priority
-                sizes="(min-width: 1024px) 54vw, 100vw"
-                quality={85}
-                className="object-contain transition-opacity duration-300 group-hover:opacity-95"
-              />
-            ) : (
-              <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(ellipse_at_70%_20%,rgba(164,139,255,0.18),transparent_48%),linear-gradient(145deg,var(--muted),var(--card))]">
-                <ImageIcon className="size-12 text-primary/60" aria-hidden="true" />
-              </div>
-            )}
-            <span className="absolute bottom-4 left-4 rounded-full border border-white/25 bg-black/55 px-3 py-1.5 font-mono text-[0.62rem] tracking-[0.14em] text-white backdrop-blur-sm">
-              {featured.isFeatured ? `${t("PROYEK UNGGULAN")} / 01` : `${t("PROYEK")} / 01`}
-            </span>
+        {projects.length === 0 ? (
+          <div className="mt-8 flex flex-col gap-3 border-y border-border py-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-xl text-sm leading-7 text-muted-foreground">{t(content.emptyNote)}</p>
+            <Link href="/projects" className="editorial-link min-h-10 w-fit shrink-0">
+              {t(content.allProjectsLabel)}
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </Link>
           </div>
-          <div className="flex min-w-0 flex-col justify-between p-5 sm:p-7 lg:p-8">
-            <div>
-              <div className="flex flex-wrap gap-2 text-[0.68rem] text-muted-foreground">
-                {featured.projectType ? <span>{t(featured.projectType)}</span> : null}
-                {featured.organization ? (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span>{featured.organization}</span>
-                  </>
-                ) : null}
-              </div>
-              <h3 className="mt-4 font-display text-3xl leading-[0.98] font-medium tracking-[-0.04em] text-foreground sm:text-4xl">
-                {t(featured.name)}
-              </h3>
-              <p className="mt-4 max-w-lg text-sm leading-7 text-muted-foreground">
-                {t(featured.shortDescription)}
-              </p>
-              {featured.role ? (
-                <div className="mt-5 border-t border-border pt-3">
-                  <p className="eyebrow text-muted-foreground">{t("Peran dan kontribusi")}</p>
-                  <p className="mt-1.5 text-sm font-medium text-foreground">{t(featured.role)}</p>
-                </div>
-              ) : null}
-            </div>
-            <div>
-              {featured.technologies.length > 0 ? (
-                <div className="mt-5 flex flex-wrap gap-x-3 gap-y-2">
-                  {featured.technologies.map((technology) => (
-                    <span key={technology} className="font-mono text-[0.62rem] text-muted-foreground">
-                      {technology}
-                    </span>
-                  ))}
-                </div>
-              ) : null}
-              <div className="mt-6 flex flex-wrap gap-4">
-                {canOpenFeatured ? (
-                  <div>
-                    <Link
-                      href={`/projects/${featured.slug}`}
-                      title={t("Baca penjelasan tentang latar belakang, proses, peran, dan hasil proyek ini.")}
-                      className="portfolio-primary-button inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-xs font-semibold transition-transform hover:-translate-y-0.5"
-                    >
-                      {t("Lihat detail proyek")} <ArrowUpRight className="size-4" aria-hidden="true" />
-                    </Link>
-                    <p className="mt-1.5 max-w-56 text-xs leading-5 text-muted-foreground">
-                      {t("Pelajari tujuan, proses, kontribusi, dan hasil pekerjaan.")}
-                    </p>
-                  </div>
-                ) : null}
-                {featured.liveUrl ? (
-                  <div>
-                    <a
-                      href={featured.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={t("Buka situs atau hasil proyek pada tab baru.")}
-                      className="editorial-link"
-                    >
-                      {t("Kunjungi situs proyek")} <ArrowUpRight className="size-4" aria-hidden="true" />
-                    </a>
-                    <p className="mt-1.5 max-w-48 text-xs leading-5 text-muted-foreground">
-                      {t("Lihat hasil proyek secara langsung.")}
-                    </p>
-                  </div>
-                ) : null}
-              </div>
-            </div>
-          </div>
-        </article>
-
-        {others.length > 0 ? (
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
-            {others.map((project, index) => {
+        ) : (
+          <div className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {projects.map((project, index) => {
               const canOpen = project.caseStudyVisibility !== "private";
+              const category = project.projectCategory
+                ? PROJECT_CATEGORY_LABELS[project.projectCategory as ProjectCategory]
+                : null;
+
               return (
                 <article
                   key={project.id}
-                  className="project-card group min-w-0 overflow-hidden rounded-2xl border border-border bg-card transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[var(--shadow-card)]"
+                  className="project-card group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[var(--shadow-card)]"
                 >
-                  <div className="project-visual aspect-video bg-muted">
+                  <div className="project-visual relative aspect-[16/9] overflow-hidden bg-muted">
                     {project.cover ? (
                       <Image
                         src={project.cover.url}
                         alt={t(project.cover.altText)}
                         fill
-                        sizes="(min-width: 768px) 50vw, 100vw"
-                        quality={85}
+                        priority={index === 0}
+                        sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        quality={82}
                         className="object-contain transition-opacity duration-300 group-hover:opacity-95"
                       />
                     ) : (
-                      <div className="absolute inset-0 flex items-center justify-center bg-muted">
-                        <Code2 className="size-9 text-primary/60" aria-hidden="true" />
+                      <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(ellipse_at_70%_20%,rgba(164,139,255,0.18),transparent_48%),linear-gradient(145deg,var(--muted),var(--card))]">
+                        <ImageIcon className="size-9 text-primary/60" aria-hidden="true" />
                       </div>
                     )}
-                    <span className="absolute bottom-4 left-4 rounded-full border border-white/25 bg-black/55 px-3 py-1.5 font-mono text-[0.62rem] tracking-[0.14em] text-white backdrop-blur-sm">
-                      {project.isFeatured ? `${t("PROYEK UNGGULAN")} / ` : `${t("PROYEK")} / `}
-                      {String(index + 2).padStart(2, "0")}
+                    <span className="absolute bottom-3 left-3 rounded-full border border-white/25 bg-black/55 px-2.5 py-1 font-mono text-[0.58rem] tracking-[0.12em] text-white backdrop-blur-sm">
+                      {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
-                  <div className="p-5 sm:p-6">
-                    <p className="eyebrow text-muted-foreground">{t(project.projectType ?? "Proyek")}</p>
-                    <h3 className="mt-2 font-display text-2xl font-medium tracking-[-0.03em] text-foreground">
+
+                  <div className="flex flex-1 flex-col p-4 sm:p-5">
+                    <div className="flex min-h-6 flex-wrap items-center gap-2">
+                      {category ? (
+                        <span className="rounded-full border border-primary/20 bg-primary/5 px-2.5 py-1 text-[0.65rem] font-semibold text-primary">
+                          {category}
+                        </span>
+                      ) : null}
+                      {project.isFeatured ? (
+                        <span className="text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                          Pilihan
+                        </span>
+                      ) : null}
+                    </div>
+
+                    <h3 className="mt-3 line-clamp-2 font-display text-xl font-medium leading-snug tracking-[-0.025em] text-foreground">
                       {t(project.name)}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-6 text-muted-foreground">
+                    {project.organization ? (
+                      <p className="mt-1.5 line-clamp-1 text-xs font-medium text-primary">
+                        {project.organization}
+                      </p>
+                    ) : null}
+                    <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted-foreground">
                       {t(project.shortDescription)}
                     </p>
+
                     {project.technologies.length > 0 ? (
-                      <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1">
-                        {project.technologies.slice(0, 6).map((technology) => (
-                          <span key={technology} className="font-mono text-[0.62rem] text-muted-foreground">
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {project.technologies.slice(0, 4).map((technology) => (
+                          <span
+                            key={technology}
+                            className="rounded-md bg-secondary px-2 py-1 font-mono text-[0.6rem] text-secondary-foreground"
+                          >
                             {technology}
                           </span>
                         ))}
+                        {project.technologies.length > 4 ? (
+                          <span className="rounded-md bg-secondary px-2 py-1 font-mono text-[0.6rem] text-muted-foreground">
+                            +{project.technologies.length - 4}
+                          </span>
+                        ) : null}
                       </div>
                     ) : null}
-                    <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3">
+
+                    <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-4">
                       {canOpen ? (
                         <Link
                           href={`/projects/${project.slug}`}
-                          title={t("Baca penjelasan lengkap mengenai proyek ini.")}
-                          className="editorial-link"
+                          title={t("Baca penjelasan tentang latar belakang, proses, peran, dan hasil proyek ini.")}
+                          className="editorial-link text-xs"
                         >
-                          {t("Baca detail proyek")} <ArrowUpRight className="size-4" aria-hidden="true" />
+                          Lihat detail
+                          <ArrowUpRight className="size-3.5" aria-hidden="true" />
                         </Link>
                       ) : null}
-                      {project.repositoryUrl ? (
+                      {project.liveUrl ? (
                         <a
-                          href={project.repositoryUrl}
+                          href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          title={t("Buka repositori kode proyek pada tab baru.")}
-                          className="editorial-link"
+                          title={t("Buka situs atau hasil proyek pada tab baru.")}
+                          className="editorial-link text-xs"
                         >
-                          {t("Lihat kode sumber")} <ArrowUpRight className="size-4" aria-hidden="true" />
+                          Demo
+                          <ArrowUpRight className="size-3.5" aria-hidden="true" />
                         </a>
+                      ) : null}
+                      {!canOpen && !project.liveUrl ? (
+                        <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                          <Code2 className="size-3.5" aria-hidden="true" />
+                          Dokumentasi terbatas
+                        </span>
                       ) : null}
                     </div>
                   </div>
@@ -225,7 +162,7 @@ export function FeaturedProjectsSection({ projects, content }: FeaturedProjectsS
               );
             })}
           </div>
-        ) : null}
+        )}
       </div>
     </section>
   );

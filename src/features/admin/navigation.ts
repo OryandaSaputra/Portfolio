@@ -85,7 +85,7 @@ export const ADMIN_NAVIGATION_GROUPS: AdminNavigationGroup[] = [
         available: true,
       },
       {
-        label: "Certifications",
+        label: "Sertifikat & Sertifikasi",
         href: "/admin/certifications",
         icon: Award,
         available: true,
@@ -158,7 +158,7 @@ const ADMIN_PAGE_TITLES = [
   },
   {
     prefix: "/admin/certifications",
-    title: "Certifications",
+    title: "Sertifikat & Sertifikasi",
   },
   {
     prefix: "/admin/messages",

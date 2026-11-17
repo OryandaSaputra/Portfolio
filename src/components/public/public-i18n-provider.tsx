@@ -1,11 +1,8 @@
 "use client";
 
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useMemo, type ReactNode } from "react";
 
-import {
-  translatePortfolioText,
-  type PublicLanguage,
-} from "@/features/public/i18n/translations";
+import type { PublicLanguage } from "@/features/public/i18n/translations";
 
 type PublicI18nContextValue = {
   language: PublicLanguage;
@@ -14,23 +11,12 @@ type PublicI18nContextValue = {
 
 const PublicI18nContext = createContext<PublicI18nContextValue | null>(null);
 
-const INDONESIAN_I18N_VALUE: PublicI18nContextValue = {
-  language: "id",
-  t: (value) => translatePortfolioText(value, "id"),
-};
+export function PublicI18nProvider({ children }: { children: ReactNode }) {
+  const language: PublicLanguage = "id";
+  const t = useCallback((value: string | null | undefined) => value ?? "", []);
+  const contextValue = useMemo(() => ({ language, t }), [language, t]);
 
-type PublicI18nProviderProps = {
-  children: ReactNode;
-};
-
-export function PublicI18nProvider({ children }: PublicI18nProviderProps) {
-  return (
-    <PublicI18nContext.Provider value={INDONESIAN_I18N_VALUE}>
-      <div className="public-language-root" data-language="id">
-        {children}
-      </div>
-    </PublicI18nContext.Provider>
-  );
+  return <PublicI18nContext.Provider value={contextValue}>{children}</PublicI18nContext.Provider>;
 }
 
 export function usePublicI18n() {

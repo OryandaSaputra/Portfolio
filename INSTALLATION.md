@@ -104,8 +104,7 @@ Migration yang tersedia di repository:
 - `0000_initial_portfolio_schema.sql`: schema awal portfolio dan CMS.
 - `0001_overjoyed_tattoo.sql`: tabel login failure untuk throttling autentikasi.
 - `0002_landing_page_content.sql`: kolom JSONB `landing_content` pada `site_settings`.
-
-Audit ini tidak menambahkan migration baru dan tidak mengubah struktur database.
+- `0003_project_and_credential_categories.sql`: kategori proyek, kategori sertifikat/sertifikasi, dan default bahasa Indonesia.
 
 ## 7. Buat akun admin
 
@@ -142,7 +141,7 @@ Perintah tersebut menjalankan:
 3. Next.js type generation dan TypeScript check
 4. Production build
 
-Lanjutkan ke deployment hanya jika seluruh pemeriksaan berhasil. Setelah perubahan ini, lakukan uji manual untuk login, CRUD, upload media, bahasa EN/ID, project catalog, project case study, dan responsive layout.
+Lanjutkan ke deployment hanya jika seluruh pemeriksaan berhasil. Setelah perubahan ini, lakukan uji manual untuk login, CRUD, upload media, bahasa Indonesia tanpa language toggle, filter kategori proyek, project catalog, project case study, dan responsive layout.
 
 ## 10. Deployment ke Vercel
 

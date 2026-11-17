@@ -22,6 +22,13 @@
       "when": 1794633600000,
       "tag": "0002_landing_page_content",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1794914700000,
+      "tag": "0003_project_and_credential_categories",
+      "breakpoints": true
     }
   ]
 }

@@ -2,6 +2,7 @@ import "server-only";
 
 import { and, asc, eq } from "drizzle-orm";
 
+import { translatePortfolioText } from "@/features/public/i18n/translations";
 import { db } from "@/server/db/client";
 import { profiles, siteSettings, socialLinks } from "@/server/db/schema";
 
@@ -57,7 +58,7 @@ export async function getPublicSiteShellData(): Promise<PublicSiteShellData> {
     : [];
 
   return {
-    siteName: settings?.siteName ?? profile?.fullName ?? "Portfolio",
+    siteName: settings?.siteName ?? profile?.fullName ?? "Portofolio",
 
     siteTagline: settings?.siteTagline ?? profile?.professionalTitle ?? null,
 
@@ -83,11 +84,15 @@ export async function getPublicSiteSeoSettings() {
     .where(eq(siteSettings.id, 1))
     .limit(1);
 
+  const title =
+    settings?.defaultSeoTitle ?? "Oryanda Saputra | Portofolio Full-Stack Web Developer";
+  const description =
+    settings?.defaultSeoDescription ??
+    "Jelajahi pengalaman, keahlian teknis, pendidikan, sertifikat, sertifikasi, dan proyek pilihan Oryanda Saputra.";
+
   return {
     siteName: settings?.siteName ?? "Oryanda Saputra",
-    title: settings?.defaultSeoTitle ?? "Oryanda Saputra | Portofolio Profesional",
-    description:
-      settings?.defaultSeoDescription ??
-      "Jelajahi pengalaman, keahlian, pendidikan, sertifikasi, dan proyek pilihan Oryanda Saputra.",
+    title: translatePortfolioText(title, "id"),
+    description: translatePortfolioText(description, "id"),
   };
 }

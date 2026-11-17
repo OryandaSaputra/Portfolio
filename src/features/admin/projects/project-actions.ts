@@ -41,6 +41,8 @@ function buildProjectValues(input: ProjectFormValues) {
   return {
     projectType: toNullableText(input.projectType),
 
+    projectCategory: input.projectCategory || null,
+
     organization: toNullableText(input.organization),
 
     shortDescription: input.shortDescription,

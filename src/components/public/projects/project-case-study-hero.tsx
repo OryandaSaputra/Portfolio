@@ -7,6 +7,7 @@ import Link from "next/link";
 import { usePublicI18n } from "@/components/public/public-i18n-provider";
 import type { PublicProjectCaseStudy } from "@/features/public/projects/types";
 import { formatPublicMonthYear } from "@/features/public/i18n/translations";
+import { PROJECT_CATEGORY_LABELS, type ProjectCategory } from "@/features/projects/categories";
 
 type ProjectCaseStudyHeroProps = { project: PublicProjectCaseStudy };
 
@@ -29,8 +30,13 @@ export function ProjectCaseStudyHero({ project }: ProjectCaseStudyHeroProps) {
         <div className="mt-8 grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-12">
           <div>
             <div className="flex flex-wrap items-center gap-3">
+              {project.projectCategory ? (
+                <span className="rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-semibold text-primary">
+                  {PROJECT_CATEGORY_LABELS[project.projectCategory as ProjectCategory]}
+                </span>
+              ) : null}
               {project.projectType ? (
-                <span className="eyebrow text-primary">{t(project.projectType)}</span>
+                <span className="eyebrow text-muted-foreground">{t(project.projectType)}</span>
               ) : null}
               {project.caseStudyVisibility === "limited" ? (
                 <span className="rounded-full border border-primary/30 px-3 py-1 text-[0.65rem] font-medium text-primary">

@@ -22,6 +22,7 @@ import {
   projectFormSchema,
   type ProjectFormValues,
 } from "@/features/admin/projects/validation";
+import { PROJECT_CATEGORIES, PROJECT_CATEGORY_LABELS } from "@/features/projects/categories";
 
 type ProjectFormProps = {
   mode: "create" | "edit";
@@ -118,10 +119,30 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
           </Field>
 
           <Field
-            label="Project type"
+            label="Kategori proyek"
+            htmlFor="projectCategory"
+            error={errors.projectCategory?.message}
+            hint="Pilih konteks pengerjaan proyek. Kategori ini akan digunakan untuk mengelompokkan proyek di website publik."
+          >
+            <select
+              id="projectCategory"
+              className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground shadow-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              {...register("projectCategory")}
+            >
+              <option value="">Pilih kategori proyek</option>
+              {PROJECT_CATEGORIES.map((category) => (
+                <option key={category} value={category}>
+                  {PROJECT_CATEGORY_LABELS[category]}
+                </option>
+              ))}
+            </select>
+          </Field>
+
+          <Field
+            label="Tipe / bidang proyek"
             htmlFor="projectType"
             error={errors.projectType?.message}
-            hint="Optional. Enter a project type only when the information is relevant."
+            hint="Contoh: Aplikasi Web Internal, Sistem Informasi Organisasi, atau Dashboard Analitik."
           >
             <Input id="projectType" {...register("projectType")} />
           </Field>
@@ -193,7 +214,12 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
             <Textarea id="keyFeaturesText" rows={8} {...register("keyFeaturesText")} />
           </Field>
 
-          <Field label="Challenges" htmlFor="challenges" error={errors.challenges?.message}>
+          <Field
+            label="Implementation Considerations"
+            htmlFor="challenges"
+            error={errors.challenges?.message}
+            hint="Describe technical constraints, validation rules, access-control requirements, or workflow considerations."
+          >
             <Textarea id="challenges" rows={6} {...register("challenges")} />
           </Field>
 

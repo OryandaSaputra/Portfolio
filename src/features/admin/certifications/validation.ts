@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { CREDENTIAL_CATEGORIES } from "@/features/certifications/categories";
+
 function isValidIsoDate(value: string): boolean {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
 
@@ -44,6 +46,11 @@ export const certificationFormSchema = z
       .trim()
       .min(2, "The issuing organization is required.")
       .max(220, "The issuing organization name is too long."),
+
+    category: z
+      .enum(CREDENTIAL_CATEGORIES)
+      .or(z.literal(""))
+      .refine((value) => value !== "", "Pilih kategori dokumen."),
 
     issueDate: optionalDateSchema,
 

@@ -18,6 +18,11 @@ import {
   certificationFormSchema,
   type CertificationFormValues,
 } from "@/features/admin/certifications/validation";
+import {
+  CREDENTIAL_CATEGORIES,
+  CREDENTIAL_CATEGORY_DESCRIPTIONS,
+  CREDENTIAL_CATEGORY_LABELS,
+} from "@/features/certifications/categories";
 
 type CertificationFormProps = {
   mode: "create" | "edit";
@@ -50,23 +55,23 @@ export function CertificationForm({
             ? await updateCertificationAction(certificationId, values)
             : {
                 ok: false as const,
-                message: "Certification ID was not found.",
+                message: "ID dokumen tidak ditemukan.",
               };
 
       if (!result.ok) {
-        notifyError("Failed to save certification", result.message);
+        notifyError("Gagal menyimpan dokumen", result.message);
         return;
       }
 
-      notifySuccess("Certification saved successfully", result.message);
+      notifySuccess("Dokumen berhasil disimpan", result.message);
 
       router.push("/admin/certifications");
       router.refresh();
     },
     () => {
       notifyWarning(
-        "Review the form",
-        "Complete or correct the highlighted fields before saving your changes.",
+        "Periksa kembali formulir",
+        "Lengkapi atau perbaiki kolom yang ditandai sebelum menyimpan perubahan.",
       );
     },
   );
@@ -75,7 +80,7 @@ export function CertificationForm({
     <form onSubmit={onSubmit} className="space-y-7" noValidate>
       <div className="grid gap-5 md:grid-cols-2">
         <div className="space-y-2 md:col-span-2">
-          <Label htmlFor="name">Certification Name</Label>
+          <Label htmlFor="name">Nama dokumen</Label>
 
           <Input id="name" {...register("name")} />
 
@@ -87,7 +92,7 @@ export function CertificationForm({
         </div>
 
         <div className="space-y-2 md:col-span-2">
-          <Label htmlFor="issuer">Issuing Organization</Label>
+          <Label htmlFor="issuer">Penerbit / penyelenggara</Label>
 
           <Input id="issuer" {...register("issuer")} />
 
@@ -98,13 +103,38 @@ export function CertificationForm({
           ) : null}
         </div>
 
+        <div className="space-y-2 md:col-span-2">
+          <Label htmlFor="category">Kategori dokumen</Label>
+          <select
+            id="category"
+            className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground shadow-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            {...register("category")}
+          >
+            <option value="">Pilih kategori</option>
+            {CREDENTIAL_CATEGORIES.map((category) => (
+              <option key={category} value={category}>
+                {CREDENTIAL_CATEGORY_LABELS[category]}
+              </option>
+            ))}
+          </select>
+          <div className="grid gap-2 text-xs leading-5 text-muted-foreground sm:grid-cols-2">
+            <p><strong className="font-semibold text-foreground">Sertifikat:</strong> {CREDENTIAL_CATEGORY_DESCRIPTIONS.sertifikat}</p>
+            <p><strong className="font-semibold text-foreground">Sertifikasi:</strong> {CREDENTIAL_CATEGORY_DESCRIPTIONS.sertifikasi}</p>
+          </div>
+          {errors.category?.message ? (
+            <p className="text-sm text-destructive" role="alert">
+              {errors.category.message}
+            </p>
+          ) : null}
+        </div>
+
         <div className="space-y-2">
-          <Label htmlFor="issueDate">Issue Date</Label>
+          <Label htmlFor="issueDate">Tanggal diterbitkan</Label>
 
           <Input id="issueDate" type="date" {...register("issueDate")} />
 
           <p className="text-xs text-muted-foreground">
-            Optional. Leave blank if the issue date is not listed in the source.
+            Kosongkan jika tanggal penerbitan tidak tercantum pada dokumen.
           </p>
 
           {errors.issueDate?.message ? (
@@ -115,12 +145,12 @@ export function CertificationForm({
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="expirationDate">Expiration Date</Label>
+          <Label htmlFor="expirationDate">Tanggal kedaluwarsa</Label>
 
           <Input id="expirationDate" type="date" {...register("expirationDate")} />
 
           <p className="text-xs text-muted-foreground">
-            Optional. Leave blank if the expiration date is not listed in the source.
+            Kosongkan jika dokumen tidak mencantumkan tanggal kedaluwarsa.
           </p>
 
           {errors.expirationDate?.message ? (
@@ -131,7 +161,7 @@ export function CertificationForm({
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="credentialId">Credential ID</Label>
+          <Label htmlFor="credentialId">ID kredensial</Label>
 
           <Input id="credentialId" {...register("credentialId")} />
 
@@ -143,7 +173,7 @@ export function CertificationForm({
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="credentialUrl">Certificate URL</Label>
+          <Label htmlFor="credentialUrl">Tautan verifikasi / dokumen</Label>
 
           <Input
             id="credentialUrl"
@@ -160,7 +190,7 @@ export function CertificationForm({
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="displayOrder">Display Order</Label>
+          <Label htmlFor="displayOrder">Urutan tampilan</Label>
 
           <Input
             id="displayOrder"
@@ -181,7 +211,7 @@ export function CertificationForm({
         <label className="flex items-center gap-3 rounded-xl border border-border px-4 py-3 md:self-end">
           <input type="checkbox" className="size-4 accent-primary" {...register("isVisible")} />
 
-          <span className="text-sm font-medium">Show on Public Website</span>
+          <span className="text-sm font-medium">Tampilkan di website publik</span>
         </label>
       </div>
 
@@ -189,7 +219,7 @@ export function CertificationForm({
         <Button asChild variant="outline">
           <Link href="/admin/certifications">
             <ArrowLeft className="size-4" aria-hidden="true" />
-            Cancel
+            Batal
           </Link>
         </Button>
 
@@ -200,7 +230,7 @@ export function CertificationForm({
             <Save className="size-4" aria-hidden="true" />
           )}
 
-          {isSubmitting ? "Saving..." : "Save Certification"}
+          {isSubmitting ? "Menyimpan..." : "Simpan dokumen"}
         </Button>
       </div>
     </form>

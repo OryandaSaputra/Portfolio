@@ -21,6 +21,16 @@ This document records the design direction retained from the previous redesign a
 - Public interface defaults to English. The ID/EN language switcher remains available for visitors who explicitly prefer Indonesian.
 - Portfolio content entered through the CMS remains owner-managed content and is not silently rewritten.
 
+## Latest content and language update
+
+- The public language provider now defaults to English and restores a saved EN/ID preference after hydration.
+- The language control is available in the public header on desktop and mobile.
+- The document `lang` attribute follows the selected language.
+- Root, homepage, project catalog, and project case-study metadata use English-first copy and `en_US` Open Graph locale.
+- The Hero now has CMS-managed headline and concise introduction fields.
+- The profile seed includes an About biography for new installations; existing profile rows are not overwritten.
+- The project seed includes case-study background, problem, solution, and implementation-consideration drafts. Existing project rows are not overwritten.
+
 ## Latest project-cover update
 
 - Featured project, project catalog, project case-study hero, and gallery use a consistent landscape 16:9 presentation.
@@ -52,4 +62,16 @@ See [INSTALLATION.md](./INSTALLATION.md) for Node.js 24 setup, environment varia
 
 ## Verification status
 
-TypeScript/TSX syntax parsing completed for 187 files with zero syntax diagnostics. Full lint, typecheck, production build, browser testing, live database verification, and deployment remain pending because the audit runtime used Node.js 22.16.0 (the project requires 24.x), npm registry access failed with `EAI_AGAIN`, and no production service credentials were supplied. Run `npm run check` in the target Node.js 24 environment before production release.
+TypeScript/TSX syntax parsing completed for 191 files with zero syntax diagnostics. Full lint, project typecheck, production build, browser interaction testing, live database verification, and deployment remain pending because the available runtime uses Node.js 22.16.0 while the project requires Node.js 24.x, dependency installation timed out, and no production service credentials were supplied. Run `npm ci` and `npm run check` in the target Node.js 24 environment before production release.
+
+## Latest follow-up — Indonesian-only public website and categories
+
+This update supersedes the earlier English-first and EN/ID switcher notes above.
+
+- The public website now uses Bahasa Indonesia only; the language switcher and local-storage language preference were removed.
+- Root HTML language and Open Graph locale use `id` / `id_ID`.
+- Homepage and catalog project cards now use a consistent compact grid; the oversized first card was removed.
+- Projects have separate `project_category` values: `magang`, `akademik`, `pribadi`, and `freelance`. The existing `project_type` field remains for the system/domain type.
+- The credentials section is titled Sertifikat dan Sertifikasi and supports category filtering.
+- Admin forms and the public UI support the new project and credential categories.
+- Database migration `0003_project_and_credential_categories.sql` is required for existing databases.

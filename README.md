@@ -6,7 +6,8 @@ Personal portfolio website built with Next.js App Router, React, TypeScript, Tai
 
 - Public portfolio with responsive sections for profile, experience, organizations, education, skills, projects, certifications, and contact.
 - Project catalog and project case-study pages.
-- English-first public interface with an explicit ID/EN language switcher.
+- Public interface in Bahasa Indonesia without a language switcher.
+- CMS-managed hero headline and introduction.
 - English-only admin interface for portfolio content, landing-page content, settings, and media.
 - Private admin authentication with Argon2 password hashing, signed session tokens, secure cookies, and login throttling.
 - Server-side database access through Neon; the browser does not connect directly to PostgreSQL.
@@ -66,6 +67,7 @@ Never commit `.env.local`, database URLs, tokens, or passwords.
 - [Database and migration safety guide](./DATABASE-MIGRATION.md)
 - [UI/UX implementation notes](./UI-UX-IMPLEMENTATION-REPORT.md)
 - [CMS usage guide](./PANDUAN-UPDATE-CMS.md)
+- [Portfolio content update guide](./CONTENT-UPDATE-GUIDE.md)
 
 ## Project structure
 
@@ -82,7 +84,16 @@ drizzle/               PostgreSQL schema migrations and snapshots
 
 ## Notes
 
-- Public interface language defaults to English. Visitors can deliberately switch to Indonesian using the language control. Admin UI labels, validation messages, and action feedback are in English.
-- Portfolio content is stored as CMS data. Custom content written in Indonesian is not silently rewritten in the database; add an English translation in the public translation dictionary when the same content should appear in English.
+- Bahasa antarmuka publik ditetapkan ke Bahasa Indonesia. Tidak ada language toggle pada website publik. Sebagian label dan pesan Admin CMS masih menggunakan bahasa Inggris.
+- Konten portofolio disimpan sebagai data CMS. Perubahan konten publik dilakukan melalui panel administrasi.
 - The Messages inbox is not implemented yet. The corresponding admin navigation item remains disabled. The existing `contact_messages` table is retained for a future implementation.
-- The current audit did not change the database schema and did not add dependencies.
+- Migration `0003_project_and_credential_categories.sql` adds project and credential categories and changes the website language default to Indonesian. No new runtime dependency is required.
+
+
+## Penyesuaian Portofolio Terbaru
+
+- Bahasa website publik menggunakan Bahasa Indonesia tanpa language toggle.
+- Kartu proyek menggunakan grid compact dan filter kategori/teknologi.
+- Kategori proyek: Magang, Akademik, Pribadi, dan Freelance.
+- Bagian kredensial ditampilkan sebagai Sertifikat & Sertifikasi, dengan filter Sertifikat dan Sertifikasi.
+- Terapkan migrasi database `0003_project_and_credential_categories.sql` sebelum menjalankan versi ini terhadap database yang sudah ada.

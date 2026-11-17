@@ -234,6 +234,8 @@ export async function getPublicHomePageData(): Promise<PublicHomePageData> {
 
         issuer: certifications.issuer,
 
+        category: certifications.category,
+
         status: certifications.status,
 
         issueDate: certifications.issueDate,
@@ -261,6 +263,8 @@ export async function getPublicHomePageData(): Promise<PublicHomePageData> {
         slug: projects.slug,
 
         projectType: projects.projectType,
+
+        projectCategory: projects.projectCategory,
 
         organization: projects.organization,
 
@@ -480,11 +484,11 @@ export async function getPublicHomePageData(): Promise<PublicHomePageData> {
     : null;
 
   const settings: PublicSiteSettings = {
-    siteName: settingsRow?.siteName ?? profile?.fullName ?? "Portfolio",
+    siteName: settingsRow?.siteName ?? profile?.fullName ?? "Portofolio",
 
     siteTagline: settingsRow?.siteTagline ?? null,
 
-    defaultLanguage: "en",
+    defaultLanguage: "id",
 
     contactFormEnabled: settingsRow?.contactFormEnabled ?? false,
 
@@ -581,6 +585,8 @@ export async function getPublicHomePageData(): Promise<PublicHomePageData> {
 
       issuer: row.issuer,
 
+      category: row.category as PublicCertification["category"],
+
       status: row.status,
 
       issueDate: row.issueDate,
@@ -605,6 +611,8 @@ export async function getPublicHomePageData(): Promise<PublicHomePageData> {
     slug: row.slug,
 
     projectType: row.projectType,
+
+    projectCategory: row.projectCategory as PublicFeaturedProject["projectCategory"],
 
     organization: row.organization,
 

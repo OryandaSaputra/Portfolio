@@ -32,6 +32,8 @@ export const landingPageContentSchema = z.object({
       "Each section must have a unique order number.",
     ),
   hero: z.object({
+    headline: z.string().trim().min(1).max(180),
+    introduction: copyField(500),
     primaryCtaLabel: z.string().trim().min(1).max(80),
     primaryCtaHref: safeHrefSchema,
     primaryCtaDescription: copyField(240),

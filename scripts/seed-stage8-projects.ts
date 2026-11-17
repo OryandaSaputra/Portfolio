@@ -142,7 +142,9 @@ const projectSeeds: ProjectInsert[] = [
 
     slug: "dashboard-monitoring-pemupukan-dan-curah-hujan",
 
-    projectType: null,
+    projectType: "Aplikasi Web Internal",
+
+    projectCategory: "magang",
 
     organization: "PT Perkebunan Nusantara IV Regional III",
 
@@ -152,11 +154,17 @@ const projectSeeds: ProjectInsert[] = [
     fullDescription:
       "Aplikasi internal berbasis web yang membantu monitoring pemupukan dan curah hujan pada operasional Divisi Tanaman. Sistem menyediakan visualisasi rencana dan realisasi pemupukan melalui grafik, tabel, dan filter bertingkat, serta mendukung pengelolaan data curah hujan, impor dan validasi Excel, ekspor laporan, pencatatan aktivitas pengguna, dan pengelolaan hak akses berbasis peran.",
 
-    background: null,
+    background:
+      "Proyek ini dikembangkan untuk mendukung kegiatan operasional Divisi Tanaman PT Perkebunan Nusantara IV Regional III, khususnya pemantauan rencana dan realisasi pemupukan serta data curah hujan.",
 
-    problem: null,
+    problem:
+      "Informasi pemupukan perlu ditinjau berdasarkan area dan periode, sementara data curah hujan juga perlu tersedia sebagai bahan pemantauan operasional. Sistem perlu menyajikan informasi tersebut secara terstruktur serta mendukung proses impor dan pelaporan.",
 
-    solution: null,
+    solution:
+      "Aplikasi menyediakan dashboard rencana dan realisasi pemupukan melalui grafik, tabel, dan filter bertingkat. Sistem juga mencakup monitoring curah hujan, impor dan validasi data Excel, ekspor laporan Excel/PDF, pencatatan aktivitas pengguna, serta pengelolaan hak akses berbasis peran.",
+
+    challenges:
+      "Implementasi perlu menjaga konsistensi data yang diimpor, menyajikan visualisasi berdasarkan area dan periode, serta memastikan fitur pelaporan dan hak akses berjalan sesuai kebutuhan pengguna.",
 
     role: "Full-Stack Web Developer Intern - Divisi Tanaman",
 
@@ -169,8 +177,6 @@ const projectSeeds: ProjectInsert[] = [
       "Pencatatan aktivitas pengguna",
       "Hak akses berbasis peran",
     ],
-
-    challenges: null,
 
     learning: null,
 
@@ -202,7 +208,9 @@ const projectSeeds: ProjectInsert[] = [
 
     slug: "sistem-pengelolaan-pasokan-kontrak-dan-penerimaan-pupuk",
 
-    projectType: null,
+    projectType: "Sistem Operasional Internal",
+
+    projectCategory: "magang",
 
     organization: "PT Perkebunan Nusantara IV Regional III",
 
@@ -212,11 +220,17 @@ const projectSeeds: ProjectInsert[] = [
     fullDescription:
       "Aplikasi internal berbasis web untuk membantu pengelolaan pasokan, kontrak, dan penerimaan pupuk pada operasional perkebunan. Sistem mengelola data kontrak SPPBJ, kebun, jenis pupuk, pemasok, jumlah pasokan, periode kontrak, jenis anggaran, biaya, dan realisasi penerimaan, serta menyediakan dashboard analitik untuk kontrak aktif, outstanding, overdue, progres penerimaan, performa pemasok, dan realisasi terhadap target.",
 
-    background: null,
+    background:
+      "Proyek ini berfokus pada pengelolaan pasokan, kontrak, dan penerimaan pupuk untuk mendukung kegiatan operasional perkebunan.",
 
-    problem: null,
+    problem:
+      "Pengelolaan pasokan melibatkan data kontrak SPPBJ, kebun, jenis pupuk, pemasok, volume, periode kontrak, anggaran, biaya, dan realisasi penerimaan. Informasi tersebut perlu saling terhubung agar status kontrak dan progres penerimaan dapat dipantau.",
 
-    solution: null,
+    solution:
+      "Aplikasi mengelola data kontrak dan penerimaan pupuk dalam satu sistem, serta menyediakan dashboard untuk memantau kontrak aktif, outstanding, overdue, progres penerimaan, performa pemasok, dan realisasi terhadap target.",
+
+    challenges:
+      "Aturan validasi perlu memastikan jumlah penerimaan tidak melebihi sisa volume kontrak. Sistem juga menerapkan pembatasan akses berdasarkan peran pengguna dan cakupan kebun.",
 
     role: "Full-Stack Web Developer Intern - Divisi Tanaman",
 
@@ -231,8 +245,6 @@ const projectSeeds: ProjectInsert[] = [
       "Autentikasi dan hak akses berdasarkan peran serta cakupan kebun",
       "Validasi penerimaan agar tidak melebihi sisa volume kontrak",
     ],
-
-    challenges: null,
 
     learning: null,
 
@@ -264,7 +276,7 @@ const projectSeeds: ProjectInsert[] = [
 
     slug: "sistem-kegiatan-hima-itsa",
 
-    projectType: null,
+    projectType: "Sistem Informasi Organisasi",
 
     organization: "Politeknik Caltex Riau",
 
@@ -274,11 +286,17 @@ const projectSeeds: ProjectInsert[] = [
     fullDescription:
       "Sistem kegiatan HIMA ITSA yang mendukung pengelolaan proposal kegiatan, pendanaan, proses review, revisi, approval, dokumen, dan laporan pertanggungjawaban. Sistem dirancang dengan workflow multi-peran untuk membantu proses administrasi kegiatan organisasi secara terstruktur.",
 
-    background: null,
+    background:
+      "Sistem ini dikembangkan untuk mendukung administrasi kegiatan HIMA ITSA di Politeknik Caltex Riau.",
 
-    problem: null,
+    problem:
+      "Pengelolaan kegiatan mencakup beberapa tahapan administratif, mulai dari proposal dan pendanaan hingga review, revisi, persetujuan, pengelolaan dokumen, dan laporan pertanggungjawaban. Setiap tahapan perlu memiliki alur yang jelas agar proses pengajuan dapat ditelusuri.",
 
-    solution: null,
+    solution:
+      "Sistem dirancang sebagai aplikasi pengelolaan kegiatan dengan workflow multi-peran yang mencakup pengajuan proposal, pendanaan, review, revisi, approval, dokumen kegiatan, dan laporan pertanggungjawaban.",
+
+    challenges:
+      "Pertimbangan implementasi utamanya adalah menjaga keterkaitan status pengajuan dan dokumen pada setiap tahapan review, revisi, persetujuan, serta penyusunan laporan pertanggungjawaban.",
 
     role: null,
 
@@ -290,8 +308,6 @@ const projectSeeds: ProjectInsert[] = [
       "Pengelolaan dokumen kegiatan",
       "Laporan pertanggungjawaban kegiatan",
     ],
-
-    challenges: null,
 
     learning: null,
 
@@ -323,7 +339,7 @@ const projectSeeds: ProjectInsert[] = [
 
     slug: "sistem-pengelolaan-kegiatan-ekstrakurikuler",
 
-    projectType: null,
+    projectType: "Sistem Informasi Pendidikan",
 
     organization: "SMAN 2 Pekanbaru",
 
@@ -333,11 +349,17 @@ const projectSeeds: ProjectInsert[] = [
     fullDescription:
       "Sistem pengelolaan kegiatan ekstrakurikuler untuk mendukung kebutuhan siswa, anggota, pelatih, pembina, pihak sekolah, dan administrator melalui alur kerja multi-peran. Sistem mencakup pengelolaan anggota, jadwal pelatihan, absensi, pengajuan dan verifikasi kegiatan, notifikasi, laporan, serta riwayat kegiatan.",
 
-    background: null,
+    background:
+      "Sistem ini dikembangkan sebagai sistem informasi untuk mendukung pengelolaan kegiatan ekstrakurikuler di SMAN 2 Pekanbaru.",
 
-    problem: null,
+    problem:
+      "Pengelolaan kegiatan ekstrakurikuler melibatkan siswa, anggota, pelatih, pembina, pihak sekolah, dan administrator. Data anggota, jadwal, absensi, pengajuan, verifikasi, notifikasi, laporan, serta riwayat kegiatan perlu dikelola melalui alur dan hak akses yang sesuai dengan peran pengguna.",
 
-    solution: null,
+    solution:
+      "Aplikasi web multi-peran menyediakan pengelolaan anggota ekstrakurikuler, jadwal pelatihan, absensi, pengajuan dan verifikasi kegiatan, notifikasi, pelaporan, serta riwayat kegiatan.",
+
+    challenges:
+      "Pertimbangan implementasi meliputi pembagian hak akses sesuai peran pengguna dan konsistensi informasi antara jadwal, absensi, pengajuan kegiatan, proses verifikasi, notifikasi, serta laporan.",
 
     role: null,
 
@@ -352,8 +374,6 @@ const projectSeeds: ProjectInsert[] = [
       "Riwayat kegiatan",
       "Hak akses multi-peran",
     ],
-
-    challenges: null,
 
     learning: null,
 

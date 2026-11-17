@@ -23,6 +23,7 @@ function buildCertificationValues(input: CertificationFormValues) {
   return {
     name: input.name,
     issuer: input.issuer,
+    category: input.category || "sertifikat",
     issueDate: toNullableText(input.issueDate),
     expirationDate: toNullableText(input.expirationDate),
     credentialId: toNullableText(input.credentialId),

@@ -8,6 +8,7 @@ import { AdminPageHeader } from "@/features/admin/components/admin-page-header";
 import { DeleteRecordButton } from "@/features/admin/components/delete-record-button";
 import { deleteProjectAction } from "@/features/admin/projects/project-actions";
 import { getAdminProjectsPageData } from "@/features/admin/projects/queries";
+import { PROJECT_CATEGORY_LABELS, type ProjectCategory } from "@/features/projects/categories";
 
 function statusVariant(status: string): "success" | "secondary" | "outline" {
   if (status === "published") {
@@ -97,6 +98,11 @@ export default async function AdminProjectsPage() {
 
                         <Badge variant={statusVariant(project.status)}>
                           {statusLabel(project.status)}
+                        </Badge>
+                        <Badge variant="outline">
+                          {project.projectCategory
+                            ? PROJECT_CATEGORY_LABELS[project.projectCategory as ProjectCategory]
+                            : "Kategori belum dipilih"}
                         </Badge>
 
                         <Badge variant="outline">

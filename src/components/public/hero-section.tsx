@@ -20,7 +20,12 @@ export function HeroSection({ profile, socialLinks, content }: HeroSectionProps)
   const primaryHref = content.primaryCtaHref;
   const primaryLabel = t(content.primaryCtaLabel);
   const primaryDescription = t(content.primaryCtaDescription);
-  const intro = t(profile.shortIntroduction ?? profile.careerFocus ?? profile.professionalTitle);
+  const intro = t(
+    content.introduction ||
+      profile.shortIntroduction ||
+      profile.careerFocus ||
+      profile.professionalTitle,
+  );
 
   return (
     <section id="home" aria-labelledby="hero-heading" className="hero-section relative isolate overflow-hidden">
@@ -50,8 +55,12 @@ export function HeroSection({ profile, socialLinks, content }: HeroSectionProps)
             <span className="text-primary">.</span>
           </h1>
 
+          <h2 className="mt-5 max-w-[42rem] font-display text-[clamp(1.55rem,3vw,2.45rem)] leading-[1.08] font-medium tracking-[-0.045em] text-foreground sm:mt-6">
+            {t(content.headline)}
+          </h2>
+
           <p
-            className="hero-intro mt-5 max-w-[39rem] text-base leading-7 text-muted-foreground sm:mt-6 sm:text-[1.05rem] sm:leading-7"
+            className="hero-intro mt-3 max-w-[39rem] text-sm leading-7 text-muted-foreground sm:mt-4 sm:text-base sm:leading-7"
             title={intro}
           >
             {intro}

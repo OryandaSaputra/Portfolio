@@ -64,12 +64,12 @@ export default async function AdminDashboardPage() {
           : "No projects have been published yet.",
     },
     {
-      label: "Certifications",
+      label: "Sertifikat & Sertifikasi",
       ready: summary.totalCertifications > 0,
       detail:
         summary.totalCertifications > 0
-          ? `${summary.totalCertifications} certifications available for editing.`
-          : "No certifications have been added yet.",
+          ? `${summary.totalCertifications} sertifikat/sertifikasi siap dikelola.`
+          : "Belum ada sertifikat atau sertifikasi yang ditambahkan.",
     },
   ];
 
@@ -120,9 +120,9 @@ export default async function AdminDashboardPage() {
             icon={Sparkles}
           />
           <DashboardStatCard
-            label="Certifications"
+            label="Sertifikat & Sertifikasi"
             value={summary.totalCertifications}
-            description="Professional credentials"
+            description="Dokumen sertifikat dan sertifikasi"
             icon={Award}
           />
           <DashboardStatCard

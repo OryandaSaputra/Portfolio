@@ -1,7 +1,7 @@
 # Full Project Audit & Implementation Report
 
 **Project:** Oryanda Personal Website  
-**Input archive:** `PersonalWeb-redesign(2).zip`  
+**Input archive:** `PersonalWeb-redesign.zip`  
 **Audit focus:** frontend, backend, UI/UX, project cards, admin CMS, database integration, security, language consistency, and release readiness.
 
 ## 1. Executive summary
@@ -225,3 +225,48 @@ The ZIP excludes `node_modules`, `.next`, `.env.local`, real API tokens, databas
 8. Deploy to Vercel and inspect production logs.
 
 The implementation is ready for local verification, but production readiness is not certified until these environment-dependent checks pass.
+
+
+## 4. Follow-up implementation — English-first content and portfolio positioning
+
+The source package was extended after the initial audit with the following targeted improvements:
+
+- Replaced the hard-coded Indonesian public language context with an English-first provider.
+- Added a compact EN/ID language control to the public header. The preference is stored in browser local storage and restored after hydration.
+- Updated the document language attribute when the visitor changes language.
+- Updated root, homepage, project catalog, and project case-study metadata to English-first copy and `en_US` Open Graph locale.
+- Added CMS-managed Hero Headline and Hero Introduction fields. The JSONB landing-content merge supplies defaults for existing settings records that do not yet contain these fields.
+- Added an About biography to the profile seed for new installations.
+- Added project type labels and draft case-study background, problem, solution, and implementation-consideration content to the project seed.
+- Added matching English translations for the new Indonesian content.
+- Added `CONTENT-UPDATE-GUIDE.md` with instructions for updating existing CMS records and reviewing the case-study drafts.
+
+### Database and migration impact
+
+- No database schema changes were made.
+- No migration was added.
+- No dependency was added or removed.
+- The new Hero fields are stored inside the existing JSONB `landing_content` column.
+- Seed scripts continue to use `onConflictDoNothing()`. Existing profile and project records are therefore not overwritten by rerunning the seed scripts. Update an existing production database through the Admin CMS.
+- No connection to Neon or Vercel Blob was made, and no production data was changed.
+
+### Verification status for this follow-up
+
+- Source-level inspection and targeted content checks completed.
+- TypeScript/TSX syntax parsing completed for 191 files with zero syntax diagnostics using the available TypeScript compiler.
+- Full dependency installation did not complete within the available runtime.
+- The runtime provides Node.js 22.16.0, while this project explicitly requires Node.js 24.x.
+- Full Prettier, ESLint, TypeScript project typecheck, production build, browser interaction testing, and live database testing remain pending.
+- Run `npm ci` and `npm run check` under Node.js 24.x before deploying.
+
+## Follow-up — Bahasa Indonesia dan kategori konten (17 November 2026)
+
+Bagian ini merupakan pembaruan terbaru dan menggantikan keputusan English-first yang dijelaskan pada bagian audit sebelumnya.
+
+- Bahasa publik sekarang selalu Bahasa Indonesia; language switcher EN/ID dan penyimpanan preferensi bahasa di browser dihapus.
+- Metadata publik menggunakan `lang="id"` dan locale Open Graph `id_ID`.
+- Kartu proyek pada homepage dan katalog diseragamkan menjadi grid compact.
+- Proyek memiliki kategori Magang, Akademik, Pribadi, dan Freelance, terpisah dari tipe/bidang proyek.
+- Bagian kredensial dinamai Sertifikat dan Sertifikasi dengan filter kategori.
+- Admin CMS menyediakan pemilihan kategori proyek dan kategori dokumen.
+- Migration 0003 menambahkan kolom kategori, constraint, dan pembaruan default bahasa.

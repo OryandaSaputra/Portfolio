@@ -76,6 +76,8 @@ export default async function EditProjectPage({ params }: EditProjectPageProps) 
 
               projectType: project.projectType ?? "",
 
+              projectCategory: project.projectCategory ?? "",
+
               organization: project.organization ?? "",
 
               shortDescription: project.shortDescription,

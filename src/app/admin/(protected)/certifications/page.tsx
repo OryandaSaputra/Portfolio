@@ -8,15 +8,16 @@ import { AdminPageHeader } from "@/features/admin/components/admin-page-header";
 import { DeleteRecordButton } from "@/features/admin/components/delete-record-button";
 import { deleteCertificationAction } from "@/features/admin/certifications/actions";
 import { getAdminCertifications } from "@/features/admin/certifications/queries";
+import { CREDENTIAL_CATEGORY_LABELS, type CredentialCategory } from "@/features/certifications/categories";
 
 function certificationStatusLabel(status: string): string {
   const labels: Record<string, string> = {
-    active: "Active",
+    active: "Aktif",
     valid: "Valid",
-    verified: "Verified",
-    expired: "Expired",
-    pending: "Pending",
-    in_progress: "In Progress",
+    verified: "Terverifikasi",
+    expired: "Kedaluwarsa",
+    pending: "Menunggu",
+    in_progress: "Dalam Proses",
   };
   return labels[status.toLowerCase()] ?? status;
 }
@@ -27,14 +28,14 @@ export default async function AdminCertificationsPage() {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Portfolio Content"
-        title="Certifications"
-        description="Manage professional certifications and credential details."
+        eyebrow="Konten Portofolio"
+        title="Sertifikat & Sertifikasi"
+        description="Kelola sertifikat pelatihan, partisipasi, dan sertifikasi kompetensi profesional."
         actions={
           <Button asChild>
             <Link href="/admin/certifications/new">
               <Plus className="size-4" aria-hidden="true" />
-              Add Certification
+              Tambah Dokumen
             </Link>
           </Button>
         }
@@ -44,14 +45,14 @@ export default async function AdminCertificationsPage() {
         <div className="rounded-2xl border border-dashed border-border bg-card p-10 text-center">
           <Award className="mx-auto size-7 text-muted-foreground" />
 
-          <h2 className="mt-4 font-display text-lg font-semibold">No certifications yet</h2>
+          <h2 className="mt-4 font-display text-lg font-semibold">Belum ada dokumen</h2>
 
           <p className="mt-2 text-sm text-muted-foreground">
-            Add your first professional certification.
+            Tambahkan sertifikat atau sertifikasi pertama Anda.
           </p>
 
           <Button asChild className="mt-5">
-            <Link href="/admin/certifications/new">Add Certification</Link>
+            <Link href="/admin/certifications/new">Tambah Dokumen</Link>
           </Button>
         </div>
       ) : (
@@ -66,8 +67,12 @@ export default async function AdminCertificationsPage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <h2 className="font-display text-lg font-semibold">{certification.name}</h2>
 
+                      <Badge variant="outline">
+                        {CREDENTIAL_CATEGORY_LABELS[certification.category as CredentialCategory]}
+                      </Badge>
+
                       <Badge variant={certification.isVisible ? "success" : "secondary"}>
-                        {certification.isVisible ? "Visible" : "Hidden"}
+                        {certification.isVisible ? "Ditampilkan" : "Disembunyikan"}
                       </Badge>
 
                       {certification.status ? (
@@ -80,12 +85,12 @@ export default async function AdminCertificationsPage() {
                     <p className="mt-1 text-sm font-medium text-primary">{certification.issuer}</p>
 
                     <div className="mt-3 space-y-1 text-sm text-muted-foreground">
-                      <p>Issued: {certification.issueDate ?? "Not specified"}</p>
+                      <p>Diterbitkan: {certification.issueDate ?? "Tidak dicantumkan"}</p>
 
-                      <p>Expires: {certification.expirationDate ?? "Not specified"}</p>
+                      <p>Berlaku sampai: {certification.expirationDate ?? "Tidak ada tanggal akhir"}</p>
 
                       {certification.credentialId ? (
-                        <p>Credential ID: {certification.credentialId}</p>
+                        <p>ID kredensial: {certification.credentialId}</p>
                       ) : null}
 
                       {certification.credentialUrl ? (
@@ -95,7 +100,7 @@ export default async function AdminCertificationsPage() {
                           rel="noreferrer"
                           className="inline-flex max-w-full items-center gap-1 text-primary hover:underline"
                         >
-                          <span className="truncate">View Certificate</span>
+                          <span className="truncate">Lihat dokumen</span>
 
                           <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
                         </a>
@@ -107,9 +112,9 @@ export default async function AdminCertificationsPage() {
                     <Button asChild variant="outline" size="sm">
                       <Link
                         href={`/admin/certifications/${certification.id}/edit`}
-                        title={`Edit certification details for ${certification.name}.`}
+                        title={`Ubah detail ${certification.name}.`}
                       >
-                        Edit
+                        Ubah
                       </Link>
                     </Button>
 

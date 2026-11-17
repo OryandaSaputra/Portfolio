@@ -18,7 +18,7 @@ export function PublicFooter({
   socialLinks,
   backToTopHref = "#home",
 }: PublicFooterProps) {
-  const { t, language } = usePublicI18n();
+  const { t } = usePublicI18n();
   const normalizedBrandName = siteName.trim().replace(/\.$/, "");
   const brandName =
     !normalizedBrandName || normalizedBrandName.includes("...") || normalizedBrandName.endsWith("…")
@@ -59,8 +59,8 @@ export function PublicFooter({
           ))}
           <a
             href={backToTopHref}
-            aria-label={language === "en" ? "Back to top" : "Kembali ke bagian atas"}
-            title={language === "en" ? "Back to top" : "Kembali ke bagian atas"}
+            aria-label="Kembali ke bagian atas"
+            title="Kembali ke bagian atas"
             className="ml-1 inline-flex size-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-[color,border-color,transform] hover:-translate-y-0.5 hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
             <ArrowUp className="size-4" aria-hidden="true" />

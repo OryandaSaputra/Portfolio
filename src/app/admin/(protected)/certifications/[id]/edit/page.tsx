@@ -31,14 +31,14 @@ export default async function EditCertificationPage({ params }: EditCertificatio
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Certifications"
-        title="Edit Certification"
+        eyebrow="Konten Portofolio"
+        title="Ubah Dokumen"
         description={certification.name}
         actions={
           <Button asChild variant="outline">
             <Link href={`/admin/certifications/${certification.id}/media`}>
               <ImageIcon className="size-4" aria-hidden="true" />
-              Certificate Image
+              Gambar Dokumen
             </Link>
           </Button>
         }
@@ -46,7 +46,7 @@ export default async function EditCertificationPage({ params }: EditCertificatio
 
       <Card>
         <CardHeader>
-          <CardTitle>Certification Details</CardTitle>
+          <CardTitle>Informasi Dokumen</CardTitle>
         </CardHeader>
 
         <CardContent>
@@ -56,6 +56,7 @@ export default async function EditCertificationPage({ params }: EditCertificatio
             defaultValues={{
               name: certification.name,
               issuer: certification.issuer,
+              category: certification.category as "sertifikat" | "sertifikasi",
               issueDate: certification.issueDate ?? "",
               expirationDate: certification.expirationDate ?? "",
               credentialId: certification.credentialId ?? "",

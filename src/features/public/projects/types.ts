@@ -1,3 +1,5 @@
+import type { ProjectCategory } from "@/features/projects/categories";
+
 export type PublicProjectVisibility = "public" | "limited" | "private";
 
 export type PublicProjectImage = {
@@ -14,6 +16,7 @@ export type PublicProjectSummary = {
   name: string;
   slug: string;
   projectType: string | null;
+  projectCategory: ProjectCategory | null;
   organization: string | null;
   shortDescription: string;
   role: string | null;
@@ -39,6 +42,7 @@ export type PublicProjectCaseStudy = {
   name: string;
   slug: string;
   projectType: string | null;
+  projectCategory: ProjectCategory | null;
   organization: string | null;
   shortDescription: string;
   fullDescription: string | null;

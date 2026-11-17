@@ -104,6 +104,47 @@ const ENGLISH: Record<string, string> = {
   "Permasalahan": "Challenge",
   "Solusi": "Solution",
   "Tantangan Pelaksanaan": "Implementation Challenges",
+  "Pertimbangan Implementasi": "Implementation Considerations",
+  "04 / Pertimbangan Implementasi": "04 / Implementation Considerations",
+  "Sistem Operasional Internal": "Internal Operational System",
+  "Sistem Informasi Organisasi": "Organizational Information System",
+  "Sistem Informasi Pendidikan": "Education Information System",
+
+  "Proyek ini dikembangkan untuk mendukung kegiatan operasional Divisi Tanaman PT Perkebunan Nusantara IV Regional III, khususnya pemantauan rencana dan realisasi pemupukan serta data curah hujan.":
+    "This project was developed to support the Plantation Division's operations at PT Perkebunan Nusantara IV Regional III, particularly the monitoring of fertilizer plans, actual application, and rainfall data.",
+  "Informasi pemupukan perlu ditinjau berdasarkan area dan periode, sementara data curah hujan juga perlu tersedia sebagai bahan pemantauan operasional. Sistem perlu menyajikan informasi tersebut secara terstruktur serta mendukung proses impor dan pelaporan.":
+    "Fertilizer information needs to be reviewed by area and period, while rainfall data also needs to be available for operational monitoring. The system must present this information in a structured way and support data import and reporting.",
+  "Aplikasi menyediakan dashboard rencana dan realisasi pemupukan melalui grafik, tabel, dan filter bertingkat. Sistem juga mencakup monitoring curah hujan, impor dan validasi data Excel, ekspor laporan Excel/PDF, pencatatan aktivitas pengguna, serta pengelolaan hak akses berbasis peran.":
+    "The application provides a fertilizer planning and realization dashboard with charts, tables, and layered filters. It also includes rainfall monitoring, Excel data import and validation, Excel/PDF report exports, user activity logs, and role-based access management.",
+  "Implementasi perlu menjaga konsistensi data yang diimpor, menyajikan visualisasi berdasarkan area dan periode, serta memastikan fitur pelaporan dan hak akses berjalan sesuai kebutuhan pengguna.":
+    "The implementation needs to maintain the consistency of imported data, present visualizations by area and period, and ensure that reporting and access-control features align with user requirements.",
+
+  "Proyek ini berfokus pada pengelolaan pasokan, kontrak, dan penerimaan pupuk untuk mendukung kegiatan operasional perkebunan.":
+    "This project focuses on managing fertilizer supplies, contracts, and receipts to support plantation operations.",
+  "Pengelolaan pasokan melibatkan data kontrak SPPBJ, kebun, jenis pupuk, pemasok, volume, periode kontrak, anggaran, biaya, dan realisasi penerimaan. Informasi tersebut perlu saling terhubung agar status kontrak dan progres penerimaan dapat dipantau.":
+    "Supply management involves SPPBJ contract data, estates, fertilizer types, suppliers, volumes, contract periods, budgets, costs, and receipt records. These data points need to be connected so contract status and receipt progress can be monitored.",
+  "Aplikasi mengelola data kontrak dan penerimaan pupuk dalam satu sistem, serta menyediakan dashboard untuk memantau kontrak aktif, outstanding, overdue, progres penerimaan, performa pemasok, dan realisasi terhadap target.":
+    "The application manages fertilizer contract and receipt data in one system and provides dashboards for monitoring active, outstanding, and overdue contracts, receipt progress, supplier performance, and actual results against targets.",
+  "Aturan validasi perlu memastikan jumlah penerimaan tidak melebihi sisa volume kontrak. Sistem juga menerapkan pembatasan akses berdasarkan peran pengguna dan cakupan kebun.":
+    "Validation rules ensure that recorded receipts do not exceed the remaining contract volume. The system also restricts access according to user roles and estate scope.",
+
+  "Sistem ini dikembangkan untuk mendukung administrasi kegiatan HIMA ITSA di Politeknik Caltex Riau.":
+    "This system was developed to support HIMA ITSA activity administration at Politeknik Caltex Riau.",
+  "Pengelolaan kegiatan mencakup beberapa tahapan administratif, mulai dari proposal dan pendanaan hingga review, revisi, persetujuan, pengelolaan dokumen, dan laporan pertanggungjawaban. Setiap tahapan perlu memiliki alur yang jelas agar proses pengajuan dapat ditelusuri.":
+    "Activity administration involves several stages, from proposals and funding to reviews, revisions, approvals, document management, and accountability reports. Each stage needs a clear workflow so that submissions can be tracked.",
+  "Sistem dirancang sebagai aplikasi pengelolaan kegiatan dengan workflow multi-peran yang mencakup pengajuan proposal, pendanaan, review, revisi, approval, dokumen kegiatan, dan laporan pertanggungjawaban.":
+    "The system is designed as a multi-role activity management application covering proposal submissions, funding requests, reviews, revisions, approvals, activity documents, and accountability reports.",
+  "Pertimbangan implementasi utamanya adalah menjaga keterkaitan status pengajuan dan dokumen pada setiap tahapan review, revisi, persetujuan, serta penyusunan laporan pertanggungjawaban.":
+    "A key implementation consideration is keeping submission statuses and supporting documents connected throughout review, revision, approval, and accountability reporting.",
+
+  "Sistem ini dikembangkan sebagai sistem informasi untuk mendukung pengelolaan kegiatan ekstrakurikuler di SMAN 2 Pekanbaru.":
+    "This system was developed to support extracurricular activity management at SMAN 2 Pekanbaru.",
+  "Pengelolaan kegiatan ekstrakurikuler melibatkan siswa, anggota, pelatih, pembina, pihak sekolah, dan administrator. Data anggota, jadwal, absensi, pengajuan, verifikasi, notifikasi, laporan, serta riwayat kegiatan perlu dikelola melalui alur dan hak akses yang sesuai dengan peran pengguna.":
+    "Extracurricular management involves students, members, coaches, supervisors, school representatives, and administrators. Member records, schedules, attendance, submissions, verification, notifications, reports, and activity histories need workflows and access permissions that match each user's role.",
+  "Aplikasi web multi-peran menyediakan pengelolaan anggota ekstrakurikuler, jadwal pelatihan, absensi, pengajuan dan verifikasi kegiatan, notifikasi, pelaporan, serta riwayat kegiatan.":
+    "The multi-role web application supports extracurricular member management, training schedules, attendance, activity submissions and verification, notifications, reporting, and activity history.",
+  "Pertimbangan implementasi meliputi pembagian hak akses sesuai peran pengguna dan konsistensi informasi antara jadwal, absensi, pengajuan kegiatan, proses verifikasi, notifikasi, serta laporan.":
+    "Implementation considerations include assigning access permissions according to user roles and maintaining consistency across schedules, attendance, activity submissions, verification, notifications, and reports.",
   "Pembelajaran": "Key Learnings",
   "Studi proyek terbatas": "Limited case study",
   "PROYEK UNGGULAN": "FEATURED PROJECT",
@@ -132,6 +173,30 @@ const ENGLISH: Record<string, string> = {
   "keahlian": "skills",
   "Fokus Saat Ini": "Current Focus",
   "Fokus Karier": "Career Focus",
+
+  // SEO metadata
+  "Oryanda Saputra | Portofolio Profesional":
+    "Oryanda Saputra | Full-Stack Web Developer",
+  "Jelajahi pengalaman, keahlian, pendidikan, sertifikasi, dan proyek pilihan Oryanda Saputra.":
+    "Explore Oryanda Saputra's experience, technical skills, education, certifications, and selected projects.",
+  "Portofolio profesional Oryanda Saputra, lulusan Teknik Informatika yang berfokus pada pengembangan aplikasi web, sistem informasi, dan rekayasa perangkat lunak.":
+    "The professional portfolio of Oryanda Saputra, an Informatics Engineering graduate focused on web applications, information systems, and software engineering.",
+
+  // Hero copy
+  "Membangun Aplikasi Web, Sistem Informasi, dan Solusi Digital.":
+    "Building Web Applications, Information Systems & Digital Solutions.",
+  "Saya mengembangkan solusi digital yang membantu organisasi mengelola alur kerja, data, dan aktivitas operasional secara lebih terstruktur.":
+    "I build digital solutions that help organizations manage workflows, data, and operational activities more effectively.",
+
+  // Profile biography copy
+  "Saya merupakan lulusan D4 Teknik Informatika Politeknik Caltex Riau yang berfokus pada pengembangan aplikasi web dan rekayasa perangkat lunak.":
+    "I am an Applied Informatics Engineering graduate from Politeknik Caltex Riau, focused on web application development and software engineering.",
+  "Melalui dua periode magang di PT Perkebunan Nusantara IV Regional III, saya terlibat dalam pengembangan aplikasi internal untuk pemantauan pemupukan, curah hujan, pengelolaan kontrak, dan penerimaan pupuk.":
+    "During two internship periods at PT Perkebunan Nusantara IV Regional III, I contributed to internal applications for fertilizer monitoring, rainfall tracking, contract management, and fertilizer receipt management.",
+  "Saya juga mengembangkan sistem informasi untuk studi kasus SMAN 2 Pekanbaru serta sistem pengelolaan kegiatan HIMA ITSA. Pengalaman tersebut memperkuat pemahaman saya dalam membangun aplikasi full-stack, mengelola data, dan merancang alur kerja multi-peran.":
+    "I have also developed an information system for SMAN 2 Pekanbaru and an activity management system for HIMA ITSA. These projects strengthened my experience in building full-stack applications, managing data, and designing multi-role workflows.",
+  "Saya berupaya membangun solusi yang terstruktur, mudah digunakan, dan sesuai dengan kebutuhan pengguna.":
+    "I aim to build structured, usable solutions that align with user needs.",
 
   // Landing page default content
   "Buka daftar karya, peran, dan teknologi yang pernah saya kerjakan.": "Explore selected work, my roles, and the technologies I have used.",

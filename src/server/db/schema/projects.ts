@@ -38,6 +38,7 @@ export const projects = pgTable(
     name: varchar("name", { length: 220 }).notNull(),
     slug: varchar("slug", { length: 240 }).notNull().unique(),
     projectType: varchar("project_type", { length: 80 }),
+    projectCategory: varchar("project_category", { length: 30 }),
     organization: varchar("organization", { length: 220 }),
     shortDescription: varchar("short_description", { length: 500 }).notNull(),
     fullDescription: text("full_description"),
@@ -69,6 +70,10 @@ export const projects = pgTable(
     index("projects_status_order_idx").on(table.status, table.displayOrder),
     index("projects_featured_order_idx").on(table.isFeatured, table.displayOrder),
     check("projects_slug_format_check", sql`${table.slug} ~ '^[a-z0-9]+(-[a-z0-9]+)*$'`),
+    check(
+      "projects_project_category_check",
+      sql`${table.projectCategory} IS NULL OR ${table.projectCategory} IN ('magang', 'akademik', 'pribadi', 'freelance')`,
+    ),
     check("projects_display_order_check", sql`${table.displayOrder} >= 0`),
     check(
       "projects_date_range_check",

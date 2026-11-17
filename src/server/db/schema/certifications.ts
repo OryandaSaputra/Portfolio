@@ -20,6 +20,7 @@ export const certifications = pgTable(
     id: uuid("id").defaultRandom().primaryKey(),
     name: varchar("name", { length: 220 }).notNull(),
     issuer: varchar("issuer", { length: 200 }).notNull(),
+    category: varchar("category", { length: 20 }).default("sertifikasi").notNull(),
     status: varchar("status", { length: 100 }),
     issueDate: date("issue_date", { mode: "string" }),
     expirationDate: date("expiration_date", { mode: "string" }),
@@ -34,6 +35,10 @@ export const certifications = pgTable(
   },
   (table) => [
     index("certifications_visible_order_idx").on(table.isVisible, table.displayOrder),
+    check(
+      "certifications_category_check",
+      sql`${table.category} IN ('sertifikat', 'sertifikasi')`,
+    ),
     check(
       "certifications_date_range_check",
       sql`${table.issueDate} IS NULL OR ${table.expirationDate} IS NULL OR ${table.expirationDate} >= ${table.issueDate}`,

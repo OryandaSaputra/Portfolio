@@ -56,11 +56,35 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
         <CardHeader>
           <CardTitle>Hero & Primary Actions</CardTitle>
           <CardDescription>
-            Configure the button labels and descriptions shown in the homepage hero. Manage the
-            name, title, photo, and introduction in the Profile and Media sections.
+            Configure the professional headline, introduction, and button copy shown in the homepage hero. Manage the
+            name, professional title, photo, and longer biography in the Profile and Media sections.
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-5 md:grid-cols-2">
+          <div className="md:col-span-2">
+            <Field
+              label="Hero Headline"
+              htmlFor="hero-headline"
+              error={errors.hero?.headline?.message}
+              hint="The main professional statement displayed below your name."
+            >
+              <Input id="hero-headline" {...register("hero.headline")} />
+            </Field>
+          </div>
+          <div className="md:col-span-2">
+            <Field
+              label="Hero Introduction"
+              htmlFor="hero-introduction"
+              error={errors.hero?.introduction?.message}
+              hint="Keep this concise. Explain the type of solutions you build and the value they support."
+            >
+              <Textarea
+                id="hero-introduction"
+                rows={3}
+                {...register("hero.introduction")}
+              />
+            </Field>
+          </div>
           <Field
             label="Primary Button Label"
             htmlFor="hero-primary-label"
@@ -207,7 +231,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
               />
             </Field>
             <Field
-              label="Certifications Section Order"
+              label="Urutan bagian Sertifikat & Sertifikasi"
               htmlFor="order-certifications"
               error={errors.sectionOrder?.certifications?.message}
             >
@@ -498,21 +522,21 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
       </SectionCard>
 
       <SectionCard
-        title="Certifications"
-        description="Heading and description for the professional certifications section."
+        title="Sertifikat & Sertifikasi"
+        description="Atur judul dan deskripsi bagian sertifikat serta sertifikasi pada website publik."
         visible={register("certifications.visible")}
-        visibleLabel="Show Certifications Section"
+        visibleLabel="Tampilkan bagian Sertifikat & Sertifikasi"
       >
         <div className="grid gap-5 md:grid-cols-2">
           <Field
-            label="Eyebrow Label"
+            label="Label pengantar"
             htmlFor="certifications-eyebrow"
             error={errors.certifications?.eyebrow?.message}
           >
             <Input id="certifications-eyebrow" {...register("certifications.eyebrow")} />
           </Field>
           <Field
-            label="Section Index"
+            label="Nomor bagian"
             htmlFor="certifications-index"
             error={errors.certifications?.index?.message}
           >
@@ -520,7 +544,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
           </Field>
           <div className="md:col-span-2">
             <Field
-              label="Section title"
+              label="Judul bagian"
               htmlFor="certifications-title"
               error={errors.certifications?.title?.message}
             >
@@ -529,7 +553,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
           </div>
           <div className="md:col-span-2">
             <Field
-              label="Section description"
+              label="Deskripsi bagian"
               htmlFor="certifications-description"
               error={errors.certifications?.description?.message}
             >

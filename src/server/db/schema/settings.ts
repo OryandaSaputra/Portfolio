@@ -13,7 +13,7 @@ export const siteSettings = pgTable(
     siteTagline: varchar("site_tagline", { length: 240 }),
     defaultSeoTitle: varchar("default_seo_title", { length: 200 }),
     defaultSeoDescription: text("default_seo_description"),
-    defaultLanguage: varchar("default_language", { length: 10 }).default("en").notNull(),
+    defaultLanguage: varchar("default_language", { length: 10 }).default("id").notNull(),
     contactFormEnabled: boolean("contact_form_enabled").default(true).notNull(),
     landingContent: jsonb("landing_content")
       .$type<LandingPageContent>()

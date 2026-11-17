@@ -4,6 +4,8 @@ export type LandingSectionKey =
 export type LandingPageContent = {
   sectionOrder: Record<LandingSectionKey, number>;
   hero: {
+    headline: string;
+    introduction: string;
     primaryCtaLabel: string;
     primaryCtaHref: string;
     primaryCtaDescription: string;
@@ -83,6 +85,9 @@ export const DEFAULT_LANDING_PAGE_CONTENT: LandingPageContent = {
     contact: 7,
   },
   hero: {
+    headline: "Membangun Aplikasi Web, Sistem Informasi, dan Solusi Digital.",
+    introduction:
+      "Saya mengembangkan solusi digital yang membantu organisasi mengelola alur kerja, data, dan aktivitas operasional secara lebih terstruktur.",
     primaryCtaLabel: "Lihat Proyek",
     primaryCtaHref: "#projects",
     primaryCtaDescription: "Buka daftar karya, peran, dan teknologi yang pernah saya kerjakan.",
@@ -141,11 +146,11 @@ export const DEFAULT_LANDING_PAGE_CONTENT: LandingPageContent = {
   },
   certifications: {
     visible: true,
-    eyebrow: "Sertifikasi Profesional",
-    index: "06 / SERTIFIKASI",
-    title: "Komitmen belajar yang terverifikasi.",
+    eyebrow: "Dokumen & Kredensial",
+    index: "06 / KREDENSIAL",
+    title: "Sertifikat dan Sertifikasi",
     description:
-      "Sertifikasi dan kredensial yang melengkapi pengalaman serta keahlian profesional.",
+      "Kumpulan sertifikat pelatihan, kursus, dan partisipasi serta sertifikasi kompetensi profesional.",
   },
   contact: {
     visible: true,

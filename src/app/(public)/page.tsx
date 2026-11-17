@@ -106,7 +106,7 @@ export default async function PublicHomePage() {
         case "education":
         case "certifications":
           return key === firstCredentialKey
-            ? [{ label: "Pendidikan & Sertifikasi", href: "#credentials" }]
+            ? [{ label: "Pendidikan & Kredensial", href: "#credentials" }]
             : [];
         case "contact":
           return landing.contact.visible ? [{ label: "Kontak", href: "#contact" }] : [];

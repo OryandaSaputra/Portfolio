@@ -22,9 +22,9 @@ export async function getAdminSiteSettings() {
   return {
     siteName: settings?.siteName ?? "Oryanda Saputra",
     siteTagline: settings?.siteTagline ?? "",
-    defaultSeoTitle: settings?.defaultSeoTitle ?? "Oryanda Saputra | Professional Portfolio",
+    defaultSeoTitle: settings?.defaultSeoTitle ?? "Oryanda Saputra | Portofolio Profesional",
     defaultSeoDescription:
       settings?.defaultSeoDescription ??
-      "Explore Oryanda Saputra’s experience, skills, education, certifications, and selected projects.",
+      "Jelajahi pengalaman, keahlian, pendidikan, sertifikat, sertifikasi, dan proyek pilihan Oryanda Saputra.",
   };
 }

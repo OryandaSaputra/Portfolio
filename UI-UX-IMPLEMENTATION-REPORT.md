@@ -53,3 +53,14 @@ Alasan keterbatasan:
 - Tidak tersedia credential Neon/Vercel milik project untuk menjalankan migration, upload test, atau deployment.
 
 Karena itu, jangan menganggap production build, migration, atau deployment telah berhasil. Jalankan `npm ci` dan `npm run check` di lingkungan Node.js 24 dengan akses registry dan environment project.
+
+## Penyesuaian lanjutan — Bahasa, kartu proyek, dan kategori
+
+Pembaruan ini menggantikan pengaturan English-first pada versi laporan sebelumnya.
+
+- Bahasa publik menjadi Bahasa Indonesia tanpa tombol EN/ID.
+- Kartu proyek dibuat compact dan seragam pada homepage serta katalog.
+- Katalog proyek menyediakan filter Magang, Akademik, Pribadi, dan Freelance.
+- Bagian kredensial diubah menjadi Sertifikat dan Sertifikasi dengan filter masing-masing kategori.
+- CMS menyediakan input kategori proyek dan kategori kredensial.
+- Migration 0003 menambahkan kolom/constraint yang diperlukan dan mengubah default bahasa website.

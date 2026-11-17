@@ -18,14 +18,13 @@ export function ContactCtaSection({
   socialLinks,
   content,
 }: ContactCtaSectionProps) {
-  const { language, t } = usePublicI18n();
+  const { t } = usePublicI18n();
   const emailHref = getEmailComposeHref(profile.email);
 
   // CMS content can contain an empty string. Always provide a visible CTA label.
   const cmsButtonLabel = content.buttonLabel?.trim();
   const translatedCmsLabel = cmsButtonLabel ? t(cmsButtonLabel).trim() : "";
-  const fallbackButtonLabel =
-    language === "en" ? "Send an Email" : "Kirim Email";
+  const fallbackButtonLabel = "Kirim Email";
   const buttonLabel = translatedCmsLabel || fallbackButtonLabel;
 
   return (

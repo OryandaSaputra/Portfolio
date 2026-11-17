@@ -12,11 +12,11 @@ const publicSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 export const metadata: Metadata = {
   metadataBase: publicSiteUrl ? new URL(publicSiteUrl) : undefined,
   title: {
-    default: "Oryanda Saputra | Portofolio Profesional",
+    default: "Oryanda Saputra | Full-Stack Web Developer",
     template: "%s | Oryanda Saputra",
   },
   description:
-    "Portofolio profesional Oryanda Saputra, lulusan Teknik Informatika yang berfokus pada pengembangan aplikasi web, sistem informasi, dan rekayasa perangkat lunak.",
+    "Portofolio profesional Oryanda Saputra, Full-Stack Web Developer yang berfokus pada pengembangan aplikasi web, sistem informasi, dan dashboard operasional.",
   applicationName: "Portofolio Oryanda Saputra",
   alternates: {
     canonical: "/",
@@ -25,16 +25,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     siteName: "Oryanda Saputra",
-    title: "Oryanda Saputra | Portofolio Profesional",
+    title: "Oryanda Saputra | Full-Stack Web Developer",
     description:
-      "Jelajahi pengalaman, keahlian, pendidikan, sertifikasi, dan proyek pilihan Oryanda Saputra.",
+      "Jelajahi pengalaman, keahlian teknis, pendidikan, sertifikat, sertifikasi, dan proyek pilihan Oryanda Saputra.",
     url: "/",
   },
   twitter: {
     card: "summary",
-    title: "Oryanda Saputra | Portofolio Profesional",
+    title: "Oryanda Saputra | Full-Stack Web Developer",
     description:
-      "Jelajahi pengalaman, keahlian, pendidikan, sertifikasi, dan proyek pilihan Oryanda Saputra.",
+      "Jelajahi pengalaman, keahlian teknis, pendidikan, sertifikat, sertifikasi, dan proyek pilihan Oryanda Saputra.",
   },
   robots: {
     index: true,

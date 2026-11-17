@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { PROJECT_CATEGORIES } from "@/features/projects/categories";
+
 export const PROJECT_STATUS_VALUES = ["draft", "published", "hidden"] as const;
 
 export const CASE_STUDY_VISIBILITY_VALUES = ["public", "limited", "private"] as const;
@@ -66,6 +68,11 @@ export const projectFormSchema = z
     slug: z.string().trim().max(160, "Slug is too long."),
 
     projectType: optionalShortText(120),
+
+    projectCategory: z
+      .enum(PROJECT_CATEGORIES)
+      .or(z.literal(""))
+      .refine((value) => value !== "", "Pilih kategori proyek."),
 
     organization: optionalShortText(200),
 

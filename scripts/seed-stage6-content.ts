@@ -33,7 +33,12 @@ async function main() {
       professionalTitle: "Full-Stack Web Developer",
       shortIntroduction:
         "Lulusan D4 Teknik Informatika Politeknik Caltex Riau dengan pengalaman pengembangan aplikasi web melalui dua periode magang di PT Perkebunan Nusantara IV Regional III serta pengembangan sistem informasi untuk studi kasus SMAN 2 Pekanbaru. Berpengalaman membangun aplikasi web full-stack, dashboard analitik, sistem multi-peran, pengelolaan alur operasional, visualisasi data, serta basis data menggunakan Next.js, React, Laravel, TypeScript, PHP, PostgreSQL, dan MySQL. Memiliki sertifikasi MikroTik Certified Network Associate (MTCNA) dan BNSP Junior Network Administrator, dengan fokus karier pada pengembangan web dan rekayasa perangkat lunak.",
-      about: null,
+      about: [
+        "Saya merupakan lulusan D4 Teknik Informatika Politeknik Caltex Riau yang berfokus pada pengembangan aplikasi web dan rekayasa perangkat lunak.",
+        "Melalui dua periode magang di PT Perkebunan Nusantara IV Regional III, saya terlibat dalam pengembangan aplikasi internal untuk pemantauan pemupukan, curah hujan, pengelolaan kontrak, dan penerimaan pupuk.",
+        "Saya juga mengembangkan sistem informasi untuk studi kasus SMAN 2 Pekanbaru serta sistem pengelolaan kegiatan HIMA ITSA. Pengalaman tersebut memperkuat pemahaman saya dalam membangun aplikasi full-stack, mengelola data, dan merancang alur kerja multi-peran.",
+        "Saya berupaya membangun solusi yang terstruktur, mudah digunakan, dan sesuai dengan kebutuhan pengguna.",
+      ].join("\n\n"),
       location: "Pekanbaru, Riau",
       email: "oryandasaputra120504@gmail.com",
       phone: "0895-6180-80569",

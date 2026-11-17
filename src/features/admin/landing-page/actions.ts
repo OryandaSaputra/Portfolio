@@ -60,11 +60,11 @@ export async function saveLandingPageContentAction(
     const payload = {
       siteName: current?.siteName ?? profile?.fullName ?? "Oryanda Saputra",
       siteTagline: current?.siteTagline ?? profile?.professionalTitle ?? null,
-      defaultSeoTitle: current?.defaultSeoTitle ?? "Oryanda Saputra | Professional Portfolio",
+      defaultSeoTitle: current?.defaultSeoTitle ?? "Oryanda Saputra | Portofolio Profesional",
       defaultSeoDescription:
         current?.defaultSeoDescription ??
-        "Oryanda Saputra’s professional portfolio. Explore his experience, skills, education, certifications, and selected projects.",
-      defaultLanguage: "en",
+        "Portofolio profesional Oryanda Saputra. Jelajahi pengalaman, keahlian, pendidikan, sertifikat, sertifikasi, dan proyek pilihannya.",
+      defaultLanguage: "id",
       contactFormEnabled: current?.contactFormEnabled ?? false,
       landingContent: validation.data,
     };
@@ -109,7 +109,7 @@ export async function saveSiteSettingsAction(
       siteTagline: validation.data.siteTagline || null,
       defaultSeoTitle: validation.data.defaultSeoTitle || null,
       defaultSeoDescription: validation.data.defaultSeoDescription || null,
-      defaultLanguage: "en",
+      defaultLanguage: "id",
       contactFormEnabled: current?.contactFormEnabled ?? false,
       landingContent: mergeLandingPageContent(
         current?.landingContent ?? DEFAULT_LANDING_PAGE_CONTENT,

@@ -84,8 +84,8 @@ export function ProjectCaseStudyContent({ project }: ProjectCaseStudyContentProp
             ) : null}
             {project.details.challenges ? (
               <CaseStudyTextSection
-                eyebrow={t("04 / Penerapan")}
-                title={t("Tantangan Pelaksanaan")}
+                eyebrow={t("04 / Pertimbangan Implementasi")}
+                title={t("Pertimbangan Implementasi")}
                 icon={<Puzzle className="size-5" aria-hidden="true" />}
                 content={t(project.details.challenges)}
               />

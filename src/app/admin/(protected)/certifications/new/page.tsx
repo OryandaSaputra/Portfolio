@@ -6,14 +6,14 @@ export default function NewCertificationPage() {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Certifications"
-        title="Add Certification"
-        description="Add professional certification details."
+        eyebrow="Konten Portofolio"
+        title="Tambah Dokumen"
+        description="Tambahkan sertifikat pelatihan atau sertifikasi kompetensi."
       />
 
       <Card>
         <CardHeader>
-          <CardTitle>Certification Details</CardTitle>
+          <CardTitle>Informasi Dokumen</CardTitle>
         </CardHeader>
 
         <CardContent>
@@ -22,6 +22,7 @@ export default function NewCertificationPage() {
             defaultValues={{
               name: "",
               issuer: "",
+              category: "",
               issueDate: "",
               expirationDate: "",
               credentialId: "",
