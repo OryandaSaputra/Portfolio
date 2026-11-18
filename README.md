@@ -62,6 +62,9 @@ Never commit `.env.local`, database URLs, tokens, or passwords.
 
 ## Documentation
 
+- [Concept B implementation notes](./REDESIGN_IMPLEMENTATION.md)
+- [Approved homepage reference — Concept B, Image 1](./docs/design-reference/concept-b-image-1.png)
+- [UI/UX implementation report](./UI-UX-IMPLEMENTATION-REPORT.md)
 - [Full audit and implementation report](./AUDIT-REPORT.md)
 - [Installation and deployment guide](./INSTALLATION.md)
 - [Database and migration safety guide](./DATABASE-MIGRATION.md)

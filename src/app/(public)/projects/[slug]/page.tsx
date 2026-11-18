@@ -22,11 +22,11 @@ type ProjectCaseStudyPageProps = {
 
 const NAVIGATION_ITEMS = [
   { label: "Beranda", href: "/#home" },
-  { label: "Proyek", href: "/projects" },
   { label: "Tentang", href: "/#about" },
-  { label: "Pengalaman", href: "/#experience" },
-  { label: "Keahlian", href: "/#expertise" },
   { label: "Pendidikan & Kredensial", href: "/#credentials" },
+  { label: "Pengalaman", href: "/#experience" },
+  { label: "Proyek", href: "/projects" },
+  { label: "Keahlian", href: "/#expertise" },
   { label: "Kontak", href: "/#contact" },
 ];
 

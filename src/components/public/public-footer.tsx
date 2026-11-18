@@ -26,43 +26,24 @@ export function PublicFooter({
       : normalizedBrandName;
 
   return (
-    <footer className="border-t border-border">
-      <div className="editorial-container flex flex-col gap-5 py-7 sm:flex-row sm:items-end sm:justify-between">
+    <footer className="public-footer">
+      <div className="editorial-container public-footer-inner">
         <div>
-          <a
-            href={backToTopHref}
-            className="font-display text-2xl font-semibold tracking-[-0.04em] text-foreground transition-colors hover:text-primary"
-          >
-            {brandName}
-            <span className="text-primary">.</span>
+          <a href={backToTopHref} className="public-footer-brand">
+            {brandName}<span>.</span>
           </a>
-          {siteTagline ? (
-            <p className="mt-2 max-w-lg text-xs leading-6 text-muted-foreground">{t(siteTagline)}</p>
-          ) : null}
-          <p className="mt-3 font-mono text-[0.62rem] tracking-wide text-muted-foreground">
-            © {new Date().getFullYear()} {brandName}. {t("SELURUH HAK DILINDUNGI.")}
-          </p>
+          {siteTagline ? <p className="public-footer-tagline">{t(siteTagline)}</p> : null}
         </div>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-          {socialLinks.slice(0, 5).map((link) => (
-            <a
-              key={link.id}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={t("Buka profil LinkedIn pada tab baru.")}
-              className="inline-flex min-h-8 items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-primary"
-            >
-              {link.label}
-              <ArrowUpRight className="size-3" aria-hidden="true" />
-            </a>
-          ))}
-          <a
-            href={backToTopHref}
-            aria-label="Kembali ke bagian atas"
-            title="Kembali ke bagian atas"
-            className="ml-1 inline-flex size-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-[color,border-color,transform] hover:-translate-y-0.5 hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-          >
+        <div className="public-footer-meta">
+          <div className="public-footer-socials">
+            {socialLinks.slice(0, 5).map((link) => (
+              <a key={link.id} href={link.url} target="_blank" rel="noopener noreferrer">
+                {link.label}<ArrowUpRight className="size-3" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+          <p>© {new Date().getFullYear()} {brandName}. {t("Seluruh hak dilindungi.")}</p>
+          <a href={backToTopHref} className="back-to-top" aria-label={t("Kembali ke bagian atas")} title={t("Kembali ke bagian atas")}>
             <ArrowUp className="size-4" aria-hidden="true" />
           </a>
         </div>

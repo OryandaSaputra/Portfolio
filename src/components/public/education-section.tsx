@@ -1,6 +1,6 @@
 "use client";
 
-import { GraduationCap } from "lucide-react";
+import { CalendarDays, GraduationCap, Star } from "lucide-react";
 
 import { SectionHeading } from "@/components/public/section-heading";
 import { usePublicI18n } from "@/components/public/public-i18n-provider";
@@ -17,41 +17,38 @@ export function EducationSection({ educations, content }: EducationSectionProps)
   if (educations.length === 0) return null;
 
   return (
-    <section id="education" className="editorial-section bg-card/40">
-      <div className="editorial-container grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+    <section id="education" className="editorial-section education-section">
+      <div className="editorial-container education-layout">
         <SectionHeading eyebrow={t(content.eyebrow)} index={t(content.index)} title={t(content.title)} />
-        <div className="border-t border-border">
-          {educations.map((education, index) => (
-            <article
-              key={education.id}
-              className="grid gap-3 border-b border-border py-5 sm:grid-cols-[0.22fr_0.78fr] sm:gap-7 sm:py-6"
-            >
-              <p className="font-mono text-xs text-primary">
-                {education.startYear} — {education.graduationYear ?? t("Sekarang")}
-              </p>
-              <div className="flex gap-4">
-                <GraduationCap className="mt-1 size-5 shrink-0 text-primary" aria-hidden="true" />
+        <div className="education-list">
+          {educations.map((education) => (
+            <article key={education.id} className="education-card">
+              <div className="education-card-main">
+                <span className="education-icon" aria-hidden="true">
+                  <GraduationCap className="size-5" />
+                </span>
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-primary">{education.institution}</p>
-                  <h3 className="mt-1 font-display text-xl font-medium text-foreground sm:text-2xl">
-                    {t(education.degree)}
-                    {education.major ? ` · ${t(education.major)}` : ""}
+                  <p className="education-institution">{education.institution}</p>
+                  <h3 className="education-degree">
+                    {t(education.degree)}{education.major ? ` · ${t(education.major)}` : ""}
                   </h3>
-                  {education.gpa !== null ? (
-                    <p className="mt-2 text-xs text-muted-foreground">
-                      {t("IPK")} {education.gpa}/{education.gpaScale}
-                    </p>
-                  ) : null}
                   {education.description ? (
-                    <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">
-                      {t(education.description)}
-                    </p>
+                    <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">{t(education.description)}</p>
                   ) : null}
                 </div>
               </div>
-              {index === educations.length - 1 ? (
-                <span className="sr-only">{t("Riwayat pendidikan terbaru")}</span>
-              ) : null}
+              <div className="education-card-meta">
+                <span>
+                  <CalendarDays className="size-3.5" aria-hidden="true" />
+                  {education.startYear} — {education.graduationYear ?? t("Sekarang")}
+                </span>
+                {education.gpa !== null ? (
+                  <span>
+                    <Star className="size-3.5" aria-hidden="true" />
+                    {t("IPK")} {education.gpa}/{education.gpaScale}
+                  </span>
+                ) : null}
+              </div>
             </article>
           ))}
         </div>

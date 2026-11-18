@@ -1,66 +1,83 @@
-# Laporan Implementasi UI/UX — Personal Web
+# UI/UX Implementation Report — Concept B, Image 1
 
-## Ringkasan
+## Summary
 
-Redesign ini mempertahankan arsitektur Next.js App Router, React, TypeScript, Tailwind CSS, Neon PostgreSQL, Drizzle ORM, dan Vercel Blob. Tidak ada dependency baru dan tidak ada perubahan schema database.
+The public website has been refined to follow the approved warm editorial portfolio reference. The redesign retains the existing Next.js App Router, React, TypeScript, Tailwind CSS, Neon PostgreSQL, Drizzle ORM, and Vercel Blob architecture.
 
-## Project Section dan cover image
+The update is presentation-focused. It does not introduce a new runtime dependency, database schema change, migration, or CMS replacement.
 
-- Cover pada featured project, project catalog, dan project case study diseragamkan ke rasio landscape 16:9.
-- Cover memakai `object-contain` agar seluruh screenshot/objek utama terlihat dan tidak terpotong secara agresif.
-- Container memakai background netral agar gambar dengan rasio sumber berbeda tetap terlihat rapi.
-- Ukuran gambar diatur melalui `sizes` dan kualitas gambar diset agar cover tetap tajam tanpa memaksa resolusi penuh di setiap viewport.
-- Efek hover dibuat lebih ringan; cover `object-contain` tidak lagi diperbesar sehingga tepi gambar tidak terpotong saat hover.
-- Galeri proyek tetap menggunakan rasio landscape yang konsisten.
+## Visual changes
 
-## Bahasa
+- Replaced the previous large, dark-gradient hero treatment with a warm editorial hero composition.
+- Established a clear typographic hierarchy using Cormorant Garamond for display headings and Inter for body/UI text.
+- Standardized the public palette around ivory, warm charcoal, taupe brown, beige, and muted lavender.
+- Refined the profile portrait into an arch composition with a subtle lavender background and a compact professional-focus label.
+- Reduced section height and whitespace so the full homepage reads as a coherent portfolio rather than a series of full-screen panels.
+- Changed education into compact credential cards.
+- Refined experience into a timeline of expandable cards; the most recent item is expanded by default.
+- Changed featured projects into a compact editorial grid while preserving project detail, demo, and visibility rules.
+- Grouped skills into concise category cards and technology tags.
+- Refined certifications into matching cards while retaining the existing category filter and credential verification links.
+- Rebuilt the contact CTA as a warm dark-brown collaboration panel.
+- Simplified the footer and made the theme toggle a compact icon control.
+- Applied the same warm editorial typography, surfaces, borders, and card treatment to the project catalog and case-study pages.
 
-- Bahasa awal website publik diubah menjadi English.
-- Language switcher ID/EN tetap dipertahankan sebagai pilihan eksplisit pengunjung.
-- Admin dashboard, navigasi, label form, placeholder, validasi, notifikasi, dan konfirmasi tindakan menggunakan bahasa Inggris.
-- Metadata fallback, Open Graph locale, dan atribut root HTML menggunakan English.
-- Konten CMS yang ditulis sendiri tidak diterjemahkan otomatis atau ditimpa di database. Untuk konten baru, tambahkan padanan di `src/features/public/i18n/translations.ts` jika ingin konten tersebut tersedia dalam mode English.
+## Information architecture
 
-## Admin dashboard
+The default homepage sequence is now:
 
-- Navigasi dan label admin dirapikan ke English.
-- Dashboard kini menampilkan jumlah pengalaman organisasi, bukan jumlah unread messages yang tidak memiliki inbox aktif.
-- Keterangan ketersediaan modul disesuaikan. Messages inbox tetap disabled karena alur pengelolaannya belum tersedia.
-- Modul Settings tetap dinyatakan tersedia.
+1. Hero
+2. About
+3. Education
+4. Experience
+5. Featured projects
+6. Skills
+7. Certifications
+8. Contact
+9. Footer
 
-## Keamanan dan backend
+The CMS still controls section visibility and custom section order. The previous built-in default order is recognized and migrated to the new editorial sequence; custom order values are not overwritten.
 
-- Rate-limit IP extraction diperketat: nilai `x-real-ip` divalidasi sebagai IP; fallback `x-forwarded-for` menggunakan hop valid paling akhir, bukan entry pertama yang dapat berisi nilai yang dikirim klien.
-- Server actions admin tetap memakai `requireAdmin`.
-- Tidak ada perubahan autentikasi, format password hash, session duration, atau skema database.
+## Functionality preserved
 
-## Viewport dan scrolling
+- CMS-managed profile, portrait, CV, social links, experience, organizations, education, skills, projects, and certifications.
+- Project catalog search and category/technology filters.
+- Project detail routes and visibility rules.
+- External project demo, repository, documentation, and credential verification links.
+- Mobile navigation and active-section navigation behavior.
+- Light/dark theme switching.
+- Admin CMS, authentication, CRUD, media upload, database queries, and existing API routes.
+- Indonesian-only public interface without a language toggle.
 
-Target desain adalah keterbacaan dan komposisi seimbang, bukan memaksa seluruh konten panjang masuk ke satu layar. Hero dan bagian ringkasan dapat dioptimalkan untuk viewport desktop, sedangkan daftar pengalaman, proyek, sertifikasi, dan konten admin tetap boleh memanjang saat jumlah data bertambah. Ini menghindari teks terlalu kecil dan area klik yang terlalu rapat.
+## Responsive implementation
 
-## Pemeriksaan
+Responsive rules cover the intended target widths: 1440px, 1280px, 1024px, 768px, 390px, and 360px. On smaller screens, the hero, section layouts, project cards, skill groups, credential cards, and contact panel collapse into a single-column flow. No content section is constrained to a fixed viewport height.
 
-- Arsip ZIP berhasil diekstrak dan source code diperiksa.
-- Pemeriksaan sintaks TypeScript/TSX menggunakan TypeScript `transpileModule`: **187 file diparse, 0 syntax diagnostics**.
-- Pemeriksaan string UI admin menunjukkan tidak ada text node bahasa Indonesia yang tersisa pada komponen/form utama; istilah/nama konten CMS yang diinput pemilik tetap dipertahankan.
-- Pemeriksaan penuh TypeScript, ESLint, Prettier, production build, browser testing, dan integrasi database belum dapat dinyatakan lulus.
+## Code quality and scope
 
-Alasan keterbatasan:
+- Existing component boundaries and server-side CMS queries are retained.
+- No new dependency was added.
+- No database schema or migration was changed.
+- Admin routes and admin styling were not intentionally changed.
+- The image reference is included at `docs/design-reference/concept-b-image-1.png`.
 
-- Project mensyaratkan Node.js `24.x`; runtime audit yang tersedia adalah Node.js `22.16.0`.
-- `npm ci` tidak selesai dalam batas waktu lingkungan audit. Dependency tidak terpasang lengkap.
-- `npm run build` dicoba dan berhenti dengan `next: not found` karena package Next.js belum tersedia di `node_modules`.
-- Tidak tersedia credential Neon/Vercel milik project untuk menjalankan migration, upload test, atau deployment.
+## Verification results
 
-Karena itu, jangan menganggap production build, migration, atau deployment telah berhasil. Jalankan `npm ci` dan `npm run check` di lingkungan Node.js 24 dengan akses registry dan environment project.
+| Check | Result | Notes |
+|---|---|---|
+| ZIP extraction and source inspection | Passed | Original project archive extracted and reviewed |
+| TypeScript/TSX syntax parse | Passed | 186 TS/TSX files parsed; zero syntax diagnostics |
+| `npm ci` | Not completed | Attempt timed out in the handoff environment |
+| ESLint | Not run | Local dependency installation unavailable |
+| Prettier | Not run | Local dependency installation unavailable |
+| Full TypeScript typecheck | Not run | Next.js and project dependencies unavailable |
+| Production build | Not run | Next.js executable unavailable |
+| Browser/responsive QA | Not run | No running Next.js app available in this environment |
+| Live database verification | Not run | No project database credentials supplied |
+| Deployment | Not run | No Vercel credentials supplied |
 
-## Penyesuaian lanjutan — Bahasa, kartu proyek, dan kategori
+The available environment is Node.js 22.16.0, while this project explicitly requires Node.js 24.x. The npm installation attempt timed out and did not provide a complete `node_modules` tree. Therefore, this report does not claim a successful production build or browser test. Complete `npm run check` and responsive browser checks locally with Node.js 24.x before deploying.
 
-Pembaruan ini menggantikan pengaturan English-first pada versi laporan sebelumnya.
+## Local run and deployment
 
-- Bahasa publik menjadi Bahasa Indonesia tanpa tombol EN/ID.
-- Kartu proyek dibuat compact dan seragam pada homepage serta katalog.
-- Katalog proyek menyediakan filter Magang, Akademik, Pribadi, dan Freelance.
-- Bagian kredensial diubah menjadi Sertifikat dan Sertifikasi dengan filter masing-masing kategori.
-- CMS menyediakan input kategori proyek dan kategori kredensial.
-- Migration 0003 menambahkan kolom/constraint yang diperlukan dan mengubah default bahasa website.
+See `INSTALLATION.md` for the existing environment setup, database safety notes, local development commands, and Vercel deployment steps. This visual redesign does not require a database migration.
