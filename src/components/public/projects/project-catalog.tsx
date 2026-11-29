@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, ChevronDown, Code2, Search, SlidersHorizontal, X } from "lucide-react";
 import Link from "next/link";
+import { ArrowUpRight, ChevronDown, Code2, Search, SlidersHorizontal, X } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { usePublicI18n } from "@/components/public/public-i18n-provider";
@@ -14,6 +14,8 @@ import {
   PROJECT_CATEGORY_LABELS,
   type ProjectCategory,
 } from "@/features/projects/categories";
+
+import styles from "./project-catalog.module.css";
 
 type ProjectCatalogProps = { projects: PublicProjectSummary[] };
 type ProjectCategoryFilter = "semua" | ProjectCategory;
@@ -77,41 +79,38 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
   ];
 
   return (
-    <div className="space-y-7">
-      <section
-        aria-label="Pencarian dan filter proyek"
-        className="rounded-2xl border border-border bg-secondary p-4 shadow-[0_14px_36px_rgba(29,27,24,0.07)] sm:p-5 lg:p-6 dark:shadow-[0_14px_36px_rgba(0,0,0,0.24)]"
-      >
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(14rem,0.42fr)_auto] lg:items-end">
-          <div className="min-w-0 space-y-2">
-            <label htmlFor="projectSearch" className="eyebrow block text-primary">
+    <div className={styles.catalog}>
+      <section aria-label="Pencarian dan filter proyek" className={styles.filterPanel}>
+        <div className={styles.filterToolbar}>
+          <div className={`${styles.filterField} ${styles.searchField}`}>
+            <label htmlFor="projectSearch" className={styles.fieldLabel}>
+              <Search className={styles.fieldIcon} aria-hidden="true" />
               Cari proyek
             </label>
-            <div className="group flex h-12 items-center gap-3 rounded-xl border border-input bg-card px-4 transition duration-200 focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/15">
-              <Search className="size-4 shrink-0 text-primary" aria-hidden="true" />
+            <div className={styles.fieldControl}>
               <input
                 id="projectSearch"
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Nama proyek, organisasi, atau teknologi..."
-                className="h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-sm text-foreground outline-none placeholder:text-muted-foreground/85 focus:outline-none focus:ring-0"
+                className={styles.searchInput}
               />
             </div>
           </div>
 
-          <div className="min-w-0 space-y-2">
-            <label htmlFor="projectTechnology" className="eyebrow flex items-center gap-2 text-primary">
-              <SlidersHorizontal className="size-3.5" aria-hidden="true" />
+          <div className={styles.filterField}>
+            <label htmlFor="projectTechnology" className={styles.fieldLabel}>
+              <SlidersHorizontal className={styles.fieldIcon} aria-hidden="true" />
               Saring berdasarkan teknologi
             </label>
-            <div className="relative flex h-12 items-center rounded-xl border border-input bg-card transition duration-200 focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/15">
-              <Code2 className="pointer-events-none absolute left-4 size-4 text-primary" aria-hidden="true" />
+            <div className={`${styles.fieldControl} ${styles.technologyControl}`}>
+              <Code2 className={styles.fieldIcon} aria-hidden="true" />
               <select
                 id="projectTechnology"
                 value={technology}
                 onChange={(event) => setTechnology(event.target.value)}
-                className="h-full w-full cursor-pointer appearance-none rounded-xl border-0 bg-transparent py-0 pr-10 pl-11 text-sm font-medium text-foreground outline-none focus:outline-none focus:ring-0"
+                className={styles.technologySelect}
               >
                 <option value="all">Semua teknologi</option>
                 {technologies.map((item) => (
@@ -120,7 +119,7 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
                   </option>
                 ))}
               </select>
-              <ChevronDown className="pointer-events-none absolute right-4 size-4 text-foreground" aria-hidden="true" />
+              <ChevronDown className={styles.selectChevron} aria-hidden="true" />
             </div>
           </div>
 
@@ -129,177 +128,175 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
             onClick={clearFilters}
             disabled={!hasActiveFilter}
             title="Hapus kata kunci dan seluruh filter proyek."
-            className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold transition duration-200 lg:w-auto ${hasActiveFilter
-                ? "border-foreground bg-foreground text-background shadow-sm hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-primary-foreground"
-                : "border-input bg-card text-secondary-foreground"
-              } disabled:cursor-not-allowed disabled:opacity-60`}
+            className={styles.resetButton}
           >
-            <X className="size-4" aria-hidden="true" />
+            <X size={15} aria-hidden="true" />
             Hapus filter
           </button>
         </div>
 
-        <div className="mt-5 border-t border-border/80 pt-4">
-          <p className="eyebrow mb-2.5 text-muted-foreground">Kategori proyek</p>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter kategori proyek">
+        <div className={styles.categoryFilters}>
+          <p className={styles.categoryHeading}>Kategori proyek</p>
+          <div className={styles.categoryList} role="group" aria-label="Filter kategori proyek">
             {categoryFilters.map((filter) => {
               const isActive = category === filter.value;
+
               return (
                 <button
                   key={filter.value}
                   type="button"
                   onClick={() => setCategory(filter.value)}
                   aria-pressed={isActive}
-                  className={`inline-flex min-h-9 items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${isActive
-                      ? "border-foreground bg-foreground text-background"
-                      : "border-border bg-card text-muted-foreground hover:border-primary/50 hover:text-foreground"
+                  className={`${styles.categoryButton} ${isActive ? styles.categoryButtonActive : ""
                     }`}
                 >
                   {filter.label}
-                  <span className={isActive ? "text-background/70" : "text-muted-foreground"}>
-                    {filter.count}
-                  </span>
+                  <span className={styles.categoryCount}>{filter.count}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border/80 pt-4">
-          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-primary/20 bg-card px-3.5 py-2 text-xs text-foreground" aria-live="polite" aria-atomic="true">
-            <span className="size-2 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-            Menampilkan <span className="font-bold tabular-nums">{filtered.length}</span> dari{" "}
-            <span className="font-bold tabular-nums">{projects.length}</span> proyek.
+        <div className={styles.filterSummary}>
+          <p className={styles.resultCount} aria-live="polite" aria-atomic="true">
+            <span className={styles.resultDot} aria-hidden="true" />
+            Menampilkan <strong>{filtered.length}</strong> dari <strong>{projects.length}</strong>{" "}
+            proyek.
           </p>
           {hasActiveFilter ? (
-            <p className="text-xs text-muted-foreground">Filter aktif akan diterapkan secara langsung.</p>
+            <p className={styles.filterHint}>Filter aktif diterapkan secara langsung.</p>
           ) : null}
         </div>
       </section>
 
       <div id="project-results">
         {filtered.length === 0 ? (
-          <div className="rounded-2xl border border-border bg-card px-5 py-14 text-center shadow-sm sm:px-8">
-            <p className="font-display text-3xl text-foreground">Proyek tidak ditemukan.</p>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Coba kata kunci lain atau hapus filter untuk melihat seluruh proyek.
+          <div className={styles.emptyState}>
+            <p className={styles.emptyTitle}>{t("Proyek tidak ditemukan.")}</p>
+            <p className={styles.emptyDescription}>
+              {t("Coba kata kunci lain atau hapus saringan untuk melihat seluruh proyek.")}
             </p>
-            <button
-              type="button"
-              onClick={clearFilters}
-              className="portfolio-primary-button mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
-            >
-              <X className="size-4" aria-hidden="true" />
+            <button type="button" onClick={clearFilters} className={styles.emptyAction}>
+              <X size={15} aria-hidden="true" />
               Hapus filter
             </button>
           </div>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <div className={styles.projectGrid}>
             {filtered.map((project, index) => {
               const dateRange = project.startDate
                 ? project.endDate
-                  ? `${formatPublicMonthYear(project.startDate, language)} — ${formatPublicMonthYear(project.endDate, language)}`
+                  ? `${formatPublicMonthYear(project.startDate, language)} – ${formatPublicMonthYear(project.endDate, language)}`
                   : formatPublicMonthYear(project.startDate, language)
                 : null;
               const canOpenCaseStudy = project.caseStudyVisibility !== "private";
               const categoryLabel = project.projectCategory
                 ? PROJECT_CATEGORY_LABELS[project.projectCategory]
                 : null;
+              const visibleTechnologies = project.technologies.slice(0, 3);
+              const hasActions =
+                canOpenCaseStudy || Boolean(project.liveUrl) || Boolean(project.repositoryUrl);
 
               return (
-                <article
-                  key={project.id}
-                  className="project-card group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[var(--shadow-card)]"
-                >
-                  <div className="project-visual relative aspect-[16/9] overflow-hidden bg-muted">
+                <article key={project.id} className={styles.card}>
+                  <div className={styles.cardVisual}>
                     {project.cover ? (
                       <Image
                         src={project.cover.url}
                         alt={t(project.cover.altText)}
                         fill
                         quality={82}
-                        sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw"
-                        className="object-contain transition-opacity duration-300 group-hover:opacity-95"
+                        sizes="(min-width: 1280px) 22vw, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"
+                        className={styles.cardImage}
                       />
                     ) : (
-                      <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(ellipse_at_70%_20%,rgba(164,139,255,0.18),transparent_48%),linear-gradient(145deg,var(--muted),var(--card))]">
-                        <Code2 className="size-9 text-primary/60" aria-hidden="true" />
+                      <div className={styles.cardPlaceholder}>
+                        <Code2 className={styles.placeholderIcon} aria-hidden="true" />
                       </div>
                     )}
-                    <span className="absolute bottom-3 left-3 rounded-full border border-white/25 bg-black/55 px-2.5 py-1 font-mono text-[0.58rem] tracking-[0.12em] text-white backdrop-blur-sm">
+                    <span className={styles.cardNumber} aria-hidden="true">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
 
-                  <div className="flex flex-1 flex-col p-4 sm:p-5">
-                    <div className="flex flex-wrap items-center gap-2">
+                  <div className={styles.cardBody}>
+                    <div className={styles.cardMeta}>
                       {categoryLabel ? (
-                        <span className="rounded-full border border-primary/20 bg-primary/5 px-2.5 py-1 text-[0.65rem] font-semibold text-primary">
-                          {categoryLabel}
-                        </span>
+                        <span className={styles.categoryBadge}>{categoryLabel}</span>
                       ) : null}
                       {project.projectType ? (
-                        <span className="text-[0.65rem] text-muted-foreground">{project.projectType}</span>
+                        <span className={styles.projectType}>{project.projectType}</span>
                       ) : null}
                     </div>
 
-                    <h2 className="mt-3 line-clamp-2 font-display text-xl font-medium leading-snug tracking-[-0.025em] text-foreground">
-                      {project.name}
-                    </h2>
+                    <h2 className={styles.cardTitle}>{project.name}</h2>
+
                     {project.organization || dateRange ? (
-                      <p className="mt-1.5 line-clamp-1 text-xs text-muted-foreground">
+                      <p className={styles.cardOrganization}>
                         {[project.organization, dateRange].filter(Boolean).join(" · ")}
                       </p>
                     ) : null}
-                    <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted-foreground">
-                      {project.shortDescription}
-                    </p>
+
+                    <p className={styles.cardDescription}>{project.shortDescription}</p>
 
                     {project.role ? (
-                      <p className="mt-3 line-clamp-2 text-xs leading-5 text-muted-foreground">
-                        <span className="font-semibold text-foreground">Peran:</span> {project.role}
+                      <p className={styles.cardRole}>
+                        <strong>{t("Peran:")}</strong> {project.role}
                       </p>
                     ) : null}
 
                     {project.technologies.length > 0 ? (
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {project.technologies.slice(0, 4).map((item) => (
-                          <span key={item} className="rounded-md bg-secondary px-2 py-1 font-mono text-[0.6rem] text-secondary-foreground">
+                      <div className={styles.technologyList} role="list" aria-label="Teknologi proyek">
+                        {visibleTechnologies.map((item) => (
+                          <span key={item} className={styles.technologyTag} role="listitem">
                             {item}
                           </span>
                         ))}
-                        {project.technologies.length > 4 ? (
-                          <span className="rounded-md bg-secondary px-2 py-1 font-mono text-[0.6rem] text-muted-foreground">
-                            +{project.technologies.length - 4}
+                        {project.technologies.length > visibleTechnologies.length ? (
+                          <span className={`${styles.technologyTag} ${styles.technologyMore}`} role="listitem">
+                            +{project.technologies.length - visibleTechnologies.length}
                           </span>
                         ) : null}
                       </div>
                     ) : null}
 
-                    <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-4">
-                      {canOpenCaseStudy ? (
-                        <Link
-                          href={`/projects/${project.slug}`}
-                          title="Baca detail studi kasus proyek."
-                          className="editorial-link text-xs"
-                        >
-                          Detail proyek
-                          <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                        </Link>
-                      ) : null}
-                      {project.liveUrl ? (
-                        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="editorial-link text-xs">
-                          Demo
-                          <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                        </a>
-                      ) : null}
-                      {project.repositoryUrl ? (
-                        <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer" className="editorial-link text-xs">
-                          GitHub
-                          <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                        </a>
-                      ) : null}
-                    </div>
+                    {hasActions ? (
+                      <div className={styles.cardActions}>
+                        {canOpenCaseStudy ? (
+                          <Link
+                            href={`/projects/${project.slug}`}
+                            title="Baca detail studi kasus proyek."
+                            className={`editorial-link ${styles.actionLink}`}
+                          >
+                            Detail proyek
+                            <ArrowUpRight size={14} aria-hidden="true" />
+                          </Link>
+                        ) : null}
+                        {project.liveUrl ? (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`editorial-link ${styles.actionLink}`}
+                          >
+                            Demo
+                            <ArrowUpRight size={14} aria-hidden="true" />
+                          </a>
+                        ) : null}
+                        {project.repositoryUrl ? (
+                          <a
+                            href={project.repositoryUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`editorial-link ${styles.actionLink}`}
+                          >
+                            GitHub
+                            <ArrowUpRight size={14} aria-hidden="true" />
+                          </a>
+                        ) : null}
+                      </div>
+                    ) : null}
                   </div>
                 </article>
               );

@@ -11,6 +11,8 @@ import {
 import { getPublicProjects } from "@/features/public/projects/queries";
 import { getPublicSiteShellData } from "@/features/public/site/queries";
 
+import styles from "@/components/public/projects/project-catalog.module.css";
+
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
@@ -60,7 +62,7 @@ export default async function ProjectsPage() {
         <main id="projects-top" className="min-h-screen">
           <ProjectCatalogIntro />
 
-          <section className="editorial-container py-12 sm:py-16">
+          <section className={styles.catalogSection}>
             {projects.length > 0 ? (
               <ProjectCatalog projects={projects} />
             ) : (
