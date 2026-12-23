@@ -1,0 +1,2 @@
+CREATE INDEX "project_images_media_asset_idx" ON "project_images" USING btree ("media_asset_id");--> statement-breakpoint
+CREATE INDEX "projects_status_featured_order_idx" ON "projects" USING btree ("status","is_featured","display_order");

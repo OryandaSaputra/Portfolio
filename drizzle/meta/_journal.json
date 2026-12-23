@@ -29,6 +29,13 @@
       "when": 1794914700000,
       "tag": "0003_project_and_credential_categories",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798019708840,
+      "tag": "0004_add_project_query_and_media_indexes",
+      "breakpoints": true
     }
   ]
 }

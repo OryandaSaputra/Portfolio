@@ -1,6 +1,7 @@
 import "server-only";
 
 import { and, asc, desc, eq, inArray, ne } from "drizzle-orm";
+import { cache } from "react";
 
 import type {
   PublicProjectCaseStudy,
@@ -9,6 +10,7 @@ import type {
   PublicProjectSummary,
 } from "@/features/public/projects/types";
 import { toStringArray } from "@/features/public/projects/utils";
+import { createCachedQuery, PUBLIC_CACHE_TAGS } from "@/server/cache";
 import { db } from "@/server/db/client";
 import {
   mediaAssets,
@@ -30,7 +32,6 @@ function mapTechnologiesByProject(
     const current = map.get(row.projectId) ?? [];
 
     current.push(row.technologyName);
-
     map.set(row.projectId, current);
   }
 
@@ -68,7 +69,7 @@ function mapFirstCoverByProject(
   return map;
 }
 
-export async function getPublicProjects(): Promise<PublicProjectSummary[]> {
+async function fetchPublicProjects(): Promise<PublicProjectSummary[]> {
   const projectRows = await db
     .select({
       id: projects.id,
@@ -134,7 +135,6 @@ export async function getPublicProjects(): Promise<PublicProjectSummary[]> {
   ]);
 
   const technologiesByProject = mapTechnologiesByProject(technologyRows);
-
   const coverByProject = mapFirstCoverByProject(coverRows);
 
   return projectRows.map((project) => ({
@@ -214,9 +214,10 @@ async function getProjectPublicImages(
   }));
 }
 
-export async function getPublicProjectCaseStudyBySlug(
+async function fetchPublicProjectCaseStudyBySlug(
   slug: string,
 ): Promise<PublicProjectCaseStudy | null> {
+  // Ambil seluruh kolom proyek dalam 1 query, lalu sembunyikan detail sensitif di server jika visibility = "limited".
   const [base] = await db
     .select({
       id: projects.id,
@@ -227,6 +228,11 @@ export async function getPublicProjectCaseStudyBySlug(
       organization: projects.organization,
       shortDescription: projects.shortDescription,
       fullDescription: projects.fullDescription,
+      background: projects.background,
+      problem: projects.problem,
+      solution: projects.solution,
+      challenges: projects.challenges,
+      learning: projects.learning,
       role: projects.role,
       keyFeatures: projects.keyFeatures,
       repositoryUrl: projects.repositoryUrl,
@@ -264,40 +270,23 @@ export async function getPublicProjectCaseStudyBySlug(
     getProjectPublicImages(base.id, limited),
   ]);
 
-  let details: PublicProjectCaseStudy["details"] = {
-    background: null,
-    problem: null,
-    solution: null,
-    challenges: null,
-    learning: null,
-  };
-
-  if (!limited) {
-    const [detailRow] = await db
-      .select({
-        background: projects.background,
-        problem: projects.problem,
-        solution: projects.solution,
-        challenges: projects.challenges,
-        learning: projects.learning,
-      })
-      .from(projects)
-      .where(eq(projects.id, base.id))
-      .limit(1);
-
-    if (detailRow) {
-      details = {
-        background: detailRow.background,
-        problem: detailRow.problem,
-        solution: detailRow.solution,
-        challenges: detailRow.challenges,
-        learning: detailRow.learning,
+  const details: PublicProjectCaseStudy["details"] = limited
+    ? {
+        background: null,
+        problem: null,
+        solution: null,
+        challenges: null,
+        learning: null,
+      }
+    : {
+        background: base.background,
+        problem: base.problem,
+        solution: base.solution,
+        challenges: base.challenges,
+        learning: base.learning,
       };
-    }
-  }
 
   const cover = images.find((image) => image.imageType === "cover") ?? null;
-
   const gallery = limited ? [] : images.filter((image) => image.imageType === "screenshot");
 
   return {
@@ -325,9 +314,7 @@ export async function getPublicProjectCaseStudyBySlug(
   };
 }
 
-export async function getPublicProjectSeoBySlug(
-  slug: string,
-): Promise<PublicProjectSeoRecord | null> {
+async function fetchPublicProjectSeoBySlug(slug: string): Promise<PublicProjectSeoRecord | null> {
   const [project] = await db
     .select({
       name: projects.name,
@@ -360,3 +347,39 @@ export async function getPublicProjectSeoBySlug(
     caseStudyVisibility: visibility,
   };
 }
+
+const getCachedPublicProjects = createCachedQuery(fetchPublicProjects, ["public-projects-list"], {
+  tags: [PUBLIC_CACHE_TAGS.projects],
+});
+
+export const getPublicProjects = cache(async (): Promise<PublicProjectSummary[]> => {
+  return getCachedPublicProjects();
+});
+
+export const getPublicProjectCaseStudyBySlug = cache(
+  async (slug: string): Promise<PublicProjectCaseStudy | null> => {
+    const getCachedCaseStudy = createCachedQuery(
+      fetchPublicProjectCaseStudyBySlug,
+      ["public-project-case-study", slug],
+      {
+        tags: [PUBLIC_CACHE_TAGS.projects, PUBLIC_CACHE_TAGS.projectBySlug(slug)],
+      },
+    );
+
+    return getCachedCaseStudy(slug);
+  },
+);
+
+export const getPublicProjectSeoBySlug = cache(
+  async (slug: string): Promise<PublicProjectSeoRecord | null> => {
+    const getCachedSeo = createCachedQuery(
+      fetchPublicProjectSeoBySlug,
+      ["public-project-seo", slug],
+      {
+        tags: [PUBLIC_CACHE_TAGS.projects, PUBLIC_CACHE_TAGS.projectBySlug(slug)],
+      },
+    );
+
+    return getCachedSeo(slug);
+  },
+);
