@@ -4,13 +4,14 @@ import type { ReactNode } from "react";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { cormorant, inter, manrope, plexMono } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
+import { getSiteUrl } from "@/server/env";
 
 import "./globals.css";
 
-const publicSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const siteUrl = new URL(getSiteUrl());
 
 export const metadata: Metadata = {
-  metadataBase: publicSiteUrl ? new URL(publicSiteUrl) : undefined,
+  metadataBase: siteUrl,
   title: {
     default: "Oryanda Saputra | Full-Stack Web Developer",
     template: "%s | Oryanda Saputra",
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
     url: "/",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Oryanda Saputra | Full-Stack Web Developer",
     description:
       "Jelajahi pengalaman, keahlian teknis, pendidikan, sertifikat, sertifikasi, dan proyek pilihan Oryanda Saputra.",
