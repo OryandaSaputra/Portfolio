@@ -1,6 +1,7 @@
-import { Cpu, ExternalLink, FolderKanban, Plus } from "lucide-react";
+import { Cpu, ExternalLink, FolderKanban, Globe, Image as ImageIcon, Plus } from "lucide-react";
 import Link from "next/link";
 
+import { EmptyState } from "@/components/shared/empty-state";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -24,18 +25,18 @@ function statusVariant(status: string): "success" | "secondary" | "outline" {
 
 function statusLabel(status: string): string {
   const labels: Record<string, string> = {
-    draft: "Draft",
-    published: "Published",
-    hidden: "Hidden",
+    draft: "Draf",
+    published: "Terbit",
+    hidden: "Tersembunyi",
   };
   return labels[status] ?? status;
 }
 
 function visibilityLabel(visibility: string): string {
   const labels: Record<string, string> = {
-    public: "Public",
-    limited: "Limited",
-    private: "Private",
+    public: "Publik",
+    limited: "Terbatas",
+    private: "Privat",
   };
   return labels[visibility] ?? visibility;
 }
@@ -46,22 +47,22 @@ export default async function AdminProjectsPage() {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Portfolio Content"
-        title="Projects"
-        description="Manage projects, publication status, case study details, and technologies. Only Published projects appear on the public website. Featured projects receive priority on the homepage."
+        eyebrow="Konten Portofolio"
+        title="Proyek"
+        description="Kelola proyek, status publikasi, studi kasus, media, dan teknologi. Hanya proyek berstatus Terbit yang tampil pada situs publik, dan proyek Unggulan diprioritaskan di beranda."
         actions={
           <>
             <Button asChild variant="outline">
               <Link href="/admin/projects/technologies">
                 <Cpu className="size-4" aria-hidden="true" />
-                Technologies
+                Teknologi
               </Link>
             </Button>
 
             <Button asChild>
               <Link href="/admin/projects/new">
                 <Plus className="size-4" aria-hidden="true" />
-                Add Project
+                Tambah Proyek
               </Link>
             </Button>
           </>
@@ -69,24 +70,25 @@ export default async function AdminProjectsPage() {
       />
 
       {projects.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border bg-card p-10 text-center">
-          <FolderKanban className="mx-auto size-7 text-muted-foreground" />
-
-          <h2 className="mt-4 font-display text-lg font-semibold">No projects yet</h2>
-
-          <p className="mt-2 text-sm text-muted-foreground">
-            Add your first project. Set its publication status to Published to display it on the
-            portfolio.
-          </p>
-
-          <Button asChild className="mt-5">
-            <Link href="/admin/projects/new">Add Project</Link>
-          </Button>
-        </div>
+        <EmptyState
+          icon={FolderKanban}
+          title="Belum ada proyek"
+          description="Tambahkan proyek pertama Anda. Atur status publikasi ke Terbit agar proyek tampil di halaman publik."
+          action={
+            <Button asChild>
+              <Link href="/admin/projects/new">
+                <Plus className="size-4" aria-hidden="true" />
+                Tambah Proyek
+              </Link>
+            </Button>
+          }
+        />
       ) : (
         <div className="grid gap-4">
           {projects.map((project) => {
             const deleteAction = deleteProjectAction.bind(null, project.id);
+            const isPublicCaseStudy =
+              project.status === "published" && project.caseStudyVisibility !== "private";
 
             return (
               <Card key={project.id} className="gap-0 py-0">
@@ -106,10 +108,10 @@ export default async function AdminProjectsPage() {
                         </Badge>
 
                         <Badge variant="outline">
-                          {visibilityLabel(project.caseStudyVisibility)} · case study
+                          Studi kasus · {visibilityLabel(project.caseStudyVisibility)}
                         </Badge>
 
-                        {project.isFeatured ? <Badge variant="success">Featured</Badge> : null}
+                        {project.isFeatured ? <Badge variant="success">Unggulan</Badge> : null}
                       </div>
 
                       {project.organization ? (
@@ -123,34 +125,56 @@ export default async function AdminProjectsPage() {
                       </p>
 
                       <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground">
-                        <span>Technology count: {project.technologyCount}</span>
-
-                        <span>Display Order: {project.displayOrder}</span>
-
+                        <span>Jumlah teknologi: {project.technologyCount}</span>
+                        <span>Urutan tampilan: {project.displayOrder}</span>
                         <span className="break-all">Slug: {project.slug}</span>
                       </div>
 
-                      {project.liveUrl ? (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          title={`Open the ${project.name} project in a new tab.`}
-                          className="mt-4 inline-flex items-center gap-1 text-sm text-primary hover:underline"
-                        >
-                          View Project
-                          <ExternalLink className="size-3.5" aria-hidden="true" />
-                        </a>
-                      ) : null}
+                      <div className="mt-4 flex flex-wrap items-center gap-4">
+                        {isPublicCaseStudy ? (
+                          <Link
+                            href={`/projects/${project.slug}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
+                          >
+                            <Globe className="size-3.5" aria-hidden="true" />
+                            Lihat Halaman Publik
+                          </Link>
+                        ) : null}
+
+                        {project.liveUrl ? (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title={`Buka demo ${project.name} pada tab baru.`}
+                            className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
+                          >
+                            Buka Demo Langsung
+                            <ExternalLink className="size-3.5" aria-hidden="true" />
+                          </a>
+                        ) : null}
+                      </div>
                     </div>
 
                     <div className="flex shrink-0 flex-wrap gap-2">
                       <Button asChild size="sm" variant="outline">
                         <Link
-                          href={`/admin/projects/${project.id}/edit`}
-                          title={`Edit the information, publication status, and details for ${project.name}.`}
+                          href={`/admin/projects/${project.id}/media`}
+                          title={`Kelola gambar sampul dan tangkapan layar untuk ${project.name}.`}
                         >
-                          Edit
+                          <ImageIcon className="size-4" aria-hidden="true" />
+                          Media
+                        </Link>
+                      </Button>
+
+                      <Button asChild size="sm" variant="outline">
+                        <Link
+                          href={`/admin/projects/${project.id}/edit`}
+                          title={`Ubah informasi, status publikasi, dan detail studi kasus ${project.name}.`}
+                        >
+                          Ubah
                         </Link>
                       </Button>
 
