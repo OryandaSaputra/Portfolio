@@ -8,3 +8,7 @@ out
 
 package-lock.json
 next-env.d.ts
+
+# Auto-generated Drizzle metadata & historical archives
+drizzle/
+docs/archive/
