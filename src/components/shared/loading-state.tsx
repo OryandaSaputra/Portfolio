@@ -10,7 +10,7 @@ type LoadingStateProps = {
 export function LoadingState({
   rows = 3,
   className,
-  label = "Loading content",
+  label = "Memuat konten...",
 }: LoadingStateProps) {
   return (
     <div className={cn("space-y-4", className)} role="status" aria-live="polite" aria-label={label}>

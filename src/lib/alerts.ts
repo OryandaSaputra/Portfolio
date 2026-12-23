@@ -6,6 +6,7 @@ type ConfirmationOptions = {
   title: string;
   text: string;
   confirmText?: string;
+  cancelText?: string;
 };
 
 const toast = Swal.mixin({
@@ -38,7 +39,8 @@ export function notifyWarning(title: string, text?: string) {
 export async function confirmDestructiveAction({
   title,
   text,
-  confirmText = "Yes, Continue",
+  confirmText = "Ya, Lanjutkan",
+  cancelText = "Batal",
 }: ConfirmationOptions): Promise<boolean> {
   const result = await Swal.fire({
     icon: "warning",
@@ -46,9 +48,10 @@ export async function confirmDestructiveAction({
     text,
     showCancelButton: true,
     confirmButtonText: confirmText,
-    cancelButtonText: "Cancel",
+    cancelButtonText: cancelText,
     reverseButtons: true,
     focusCancel: true,
+    returnFocus: true,
     allowOutsideClick: false,
     customClass: {
       popup: "portfolio-swal-dialog",

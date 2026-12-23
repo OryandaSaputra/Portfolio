@@ -29,11 +29,13 @@ export function EmptyState({
         <Icon className="size-5" aria-hidden="true" />
       </div>
 
-      <h3 className="mt-4 font-display text-lg font-semibold tracking-tight">{title}</h3>
+      <h2 className="mt-4 font-display text-lg font-semibold tracking-tight">{title}</h2>
 
       <p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground">{description}</p>
 
-      {action ? <div className="mt-5">{action}</div> : null}
+      {action ? (
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-2">{action}</div>
+      ) : null}
     </div>
   );
 }

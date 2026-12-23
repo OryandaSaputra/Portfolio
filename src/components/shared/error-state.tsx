@@ -6,13 +6,15 @@ import { cn } from "@/lib/utils";
 type ErrorStateProps = {
   title?: string;
   description?: string;
+  referenceCode?: string;
   action?: ReactNode;
   className?: string;
 };
 
 export function ErrorState({
-  title = "Something went wrong",
-  description = "The requested content could not be loaded. Please try again.",
+  title = "Terjadi kesalahan",
+  description = "Konten yang diminta tidak dapat dimuat. Silakan coba beberapa saat lagi.",
+  referenceCode,
   action,
   className,
 }: ErrorStateProps) {
@@ -28,11 +30,19 @@ export function ErrorState({
         <TriangleAlert className="size-5" aria-hidden="true" />
       </div>
 
-      <h3 className="mt-4 font-display text-lg font-semibold tracking-tight">{title}</h3>
+      <h2 className="mt-4 font-display text-lg font-semibold tracking-tight">{title}</h2>
 
       <p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground">{description}</p>
 
-      {action ? <div className="mt-5">{action}</div> : null}
+      {referenceCode ? (
+        <p className="mt-3 font-mono text-xs text-muted-foreground">
+          Kode referensi: {referenceCode}
+        </p>
+      ) : null}
+
+      {action ? (
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-2">{action}</div>
+      ) : null}
     </div>
   );
 }
