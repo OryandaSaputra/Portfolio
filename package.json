@@ -24,7 +24,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@hookform/resolvers": "5.9.1",
+    "@hookform/resolvers": "7.0.24",
     "@neondatabase/serverless": "1.1.0",
     "@node-rs/argon2": "2.2.1",
     "@radix-ui/react-dialog": "1.1.23",
