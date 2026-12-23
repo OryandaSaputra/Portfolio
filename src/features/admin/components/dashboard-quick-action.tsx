@@ -32,7 +32,10 @@ export function DashboardQuickAction({
 
         {href ? (
           <Button asChild variant="outline" className="mt-5 w-full justify-between">
-            <Link href={href} title={`Open the ${title.toLowerCase()} module to manage its records.`}>
+            <Link
+              href={href}
+              title={`Open the ${title.toLowerCase()} module to manage its records.`}
+            >
               <span>{actionLabel}</span>
               <span className="text-xs font-normal">Available</span>
             </Link>

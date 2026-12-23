@@ -671,7 +671,6 @@ a {
   font-size: 0.78rem !important;
 }
 
-
 /* Public portfolio refinement: consistent section rhythm, accessible controls and subtle motion. */
 .site-shell {
   --section-space: clamp(2.75rem, 5.8vh, 4.75rem);
@@ -685,7 +684,7 @@ a {
   scroll-margin-top: 4.5rem;
 }
 
-.editorial-section>.editorial-container {
+.editorial-section > .editorial-container {
   width: min(100% - 3rem, 75rem);
 }
 
@@ -787,12 +786,12 @@ a {
   border-color: var(--ring);
 }
 
-.timeline-item>summary {
+.timeline-item > summary {
   min-height: 3.25rem;
   border-radius: 0.5rem;
 }
 
-.timeline-item>summary:focus-visible {
+.timeline-item > summary:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 4px;
 }
@@ -801,7 +800,7 @@ a {
   padding-bottom: 1.5rem;
 }
 
-.contact-section>.ambient-contact {
+.contact-section > .ambient-contact {
   padding-bottom: 5.5rem;
 }
 
@@ -838,9 +837,8 @@ a {
 }
 
 @media (max-width: 767px) {
-
   .editorial-container,
-  .editorial-section>.editorial-container,
+  .editorial-section > .editorial-container,
   .hero-layout {
     width: min(100% - 2.25rem, 75rem);
   }
@@ -872,7 +870,7 @@ a {
     max-width: 21rem;
   }
 
-  .contact-section>.ambient-contact {
+  .contact-section > .ambient-contact {
     min-height: auto;
     padding-bottom: 7rem;
   }
@@ -880,17 +878,14 @@ a {
   .project-card .project-visual {
     min-height: 10rem;
   }
-
 }
 
 @media (max-width: 420px) {
-
   .editorial-container,
-  .editorial-section>.editorial-container,
+  .editorial-section > .editorial-container,
   .hero-layout {
     width: min(100% - 1.75rem, 75rem);
   }
-
 
   .theme-toggle button {
     width: 1.8rem;
@@ -941,15 +936,13 @@ a {
   }
 }
 
-
 @media (max-width: 380px) {
-
   .theme-toggle button {
     width: 1.65rem;
     height: 1.65rem;
   }
 
-  .public-header>div>a .font-display {
+  .public-header > div > a .font-display {
     font-size: 0.94rem;
   }
 
@@ -958,7 +951,6 @@ a {
     height: 2.25rem;
   }
 }
-
 
 .public-language-root {
   display: contents;
@@ -1099,7 +1091,10 @@ a {
 
 .theme-toggle-button {
   background: transparent;
-  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
 }
 
 .theme-toggle-button:hover {
@@ -1219,7 +1214,10 @@ a {
   padding: 0.7rem 1.2rem;
   font-size: 0.78rem;
   font-weight: 600;
-  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
 }
 
 .hero-action-primary:hover,
@@ -1734,7 +1732,10 @@ a {
   border-radius: 0.9rem;
   background: var(--card);
   box-shadow: var(--shadow-card);
-  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
 }
 
 .project-card:hover {
@@ -1880,7 +1881,10 @@ a {
   border-radius: 0.85rem;
   padding: 1rem 1.1rem;
   background: color-mix(in srgb, var(--card) 88%, transparent);
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .skill-category-card:hover {
@@ -2032,7 +2036,9 @@ a {
   color: #2d251e;
   font-size: 0.72rem;
   font-weight: 700;
-  transition: transform 180ms ease, background-color 180ms ease;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease;
 }
 
 .contact-button:hover {
@@ -2156,7 +2162,9 @@ a {
   border: 1px solid var(--border);
   border-radius: 50%;
   color: var(--primary);
-  transition: background-color 180ms ease, transform 180ms ease;
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease;
 }
 
 .back-to-top:hover {

@@ -29,7 +29,11 @@ export function AboutSection({ profile, content }: AboutSectionProps) {
     <section id="about" className="editorial-section">
       <div className="editorial-container grid gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
         <div>
-          <SectionHeading eyebrow={t(content.eyebrow)} index={t(content.index)} title={t(content.title)} />
+          <SectionHeading
+            eyebrow={t(content.eyebrow)}
+            index={t(content.index)}
+            title={t(content.title)}
+          />
           <p className="mt-5 max-w-sm text-sm leading-7 text-muted-foreground">
             {t(content.description)}
           </p>

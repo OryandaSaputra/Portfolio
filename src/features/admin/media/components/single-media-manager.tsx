@@ -162,10 +162,7 @@ export function SingleMediaManager({
         router.refresh();
       } catch (error) {
         console.error("Media upload failed.", error);
-        notifyError(
-          "File upload failed",
-          "Check the media storage configuration and try again.",
-        );
+        notifyError("File upload failed", "Check the media storage configuration and try again.");
       }
     });
   }
@@ -302,9 +299,7 @@ export function SingleMediaManager({
           <div className="space-y-1">
             <progress className="h-2 w-full" value={progress} max={100} />
 
-            <p className="text-xs text-muted-foreground">
-              Uploading: {Math.round(progress)}%
-            </p>
+            <p className="text-xs text-muted-foreground">Uploading: {Math.round(progress)}%</p>
           </div>
         ) : null}
 

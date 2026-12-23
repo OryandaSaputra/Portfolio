@@ -79,14 +79,18 @@ export function FeaturedProjectsSection({ projects, content }: FeaturedProjectsS
                       {project.projectType ? <span>{t(project.projectType)}</span> : null}
                     </div>
                     <h3>{t(project.name)}</h3>
-                    {project.organization ? <p className="project-organization">{project.organization}</p> : null}
+                    {project.organization ? (
+                      <p className="project-organization">{project.organization}</p>
+                    ) : null}
                     <p className="project-description">{t(project.shortDescription)}</p>
                     {project.technologies.length > 0 ? (
                       <div className="project-tags">
                         {project.technologies.slice(0, 3).map((technology) => (
                           <span key={technology}>{technology}</span>
                         ))}
-                        {project.technologies.length > 3 ? <span>+{project.technologies.length - 3}</span> : null}
+                        {project.technologies.length > 3 ? (
+                          <span>+{project.technologies.length - 3}</span>
+                        ) : null}
                       </div>
                     ) : null}
                     <div className="project-card-actions">
@@ -97,7 +101,12 @@ export function FeaturedProjectsSection({ projects, content }: FeaturedProjectsS
                         </Link>
                       ) : null}
                       {project.liveUrl ? (
-                        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="editorial-link text-xs">
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="editorial-link text-xs"
+                        >
                           {t("Demo")}
                           <ArrowUpRight className="size-3.5" aria-hidden="true" />
                         </a>

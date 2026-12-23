@@ -35,10 +35,7 @@ export const certifications = pgTable(
   },
   (table) => [
     index("certifications_visible_order_idx").on(table.isVisible, table.displayOrder),
-    check(
-      "certifications_category_check",
-      sql`${table.category} IN ('sertifikat', 'sertifikasi')`,
-    ),
+    check("certifications_category_check", sql`${table.category} IN ('sertifikat', 'sertifikasi')`),
     check(
       "certifications_date_range_check",
       sql`${table.issueDate} IS NULL OR ${table.expirationDate} IS NULL OR ${table.expirationDate} >= ${table.issueDate}`,

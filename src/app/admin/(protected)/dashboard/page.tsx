@@ -197,7 +197,8 @@ export default async function AdminDashboardPage() {
               <p className="text-sm font-medium">Coming Next</p>
 
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                The Messages inbox is not enabled yet. Public contact links currently open the visitor’s email application.
+                The Messages inbox is not enabled yet. Public contact links currently open the
+                visitor’s email application.
               </p>
             </div>
           </CardContent>

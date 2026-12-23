@@ -146,7 +146,6 @@ Buka **Admin → Settings** dan gunakan judul serta deskripsi dalam Bahasa Indon
 
 The seed scripts use `onConflictDoNothing()` to protect existing records. Running a seed script again will not update a profile or project record that already exists. For an existing production database, use the Admin CMS to update content. The code changes in this package do not connect to or modify your Neon database.
 
-
 ## Kategori Proyek dan Kredensial (Pembaruan November 2026)
 
 ### Kategori Proyek

@@ -56,8 +56,8 @@ export function SiteSettingsForm({ defaultValues }: SiteSettingsFormProps) {
         <CardHeader>
           <CardTitle>Website Identity</CardTitle>
           <CardDescription>
-            This information is used in the website header, footer, and identity. The admin interface
-            is displayed in English.
+            This information is used in the website header, footer, and identity. The admin
+            interface is displayed in English.
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-5 md:grid-cols-2">
@@ -81,8 +81,8 @@ export function SiteSettingsForm({ defaultValues }: SiteSettingsFormProps) {
         <CardHeader>
           <CardTitle>Search Engine Optimization (SEO)</CardTitle>
           <CardDescription>
-            These values are used as homepage metadata when the website is shared or
-            discovered through search engines.
+            These values are used as homepage metadata when the website is shared or discovered
+            through search engines.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-5">

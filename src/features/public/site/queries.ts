@@ -45,16 +45,16 @@ export async function getPublicSiteShellData(): Promise<PublicSiteShellData> {
 
   const links = profile
     ? await db
-      .select({
-        id: socialLinks.id,
-        platform: socialLinks.platform,
-        label: socialLinks.label,
-        url: socialLinks.url,
-        displayOrder: socialLinks.displayOrder,
-      })
-      .from(socialLinks)
-      .where(and(eq(socialLinks.profileId, profile.id), eq(socialLinks.isVisible, true)))
-      .orderBy(asc(socialLinks.displayOrder), asc(socialLinks.label))
+        .select({
+          id: socialLinks.id,
+          platform: socialLinks.platform,
+          label: socialLinks.label,
+          url: socialLinks.url,
+          displayOrder: socialLinks.displayOrder,
+        })
+        .from(socialLinks)
+        .where(and(eq(socialLinks.profileId, profile.id), eq(socialLinks.isVisible, true)))
+        .orderBy(asc(socialLinks.displayOrder), asc(socialLinks.label))
     : [];
 
   return {

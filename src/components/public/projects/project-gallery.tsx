@@ -19,7 +19,9 @@ export function ProjectGallery({ images }: ProjectGalleryProps) {
         eyebrow={t("Tampilan Proyek")}
         index={t("ARSIP VISUAL")}
         title={t("Melihat detail lebih dekat.")}
-        description={t("Kumpulan gambar dan tangkapan layar yang memperlihatkan bagian penting dari proyek.")}
+        description={t(
+          "Kumpulan gambar dan tangkapan layar yang memperlihatkan bagian penting dari proyek.",
+        )}
       />
       <div className="grid gap-5">
         {images.map((image, index) => (

@@ -25,11 +25,11 @@ Struktur schema saat ini sudah memisahkan entitas utama seperti profil, tautan s
 
 ## Migration yang tersedia
 
-| File | Perubahan |
-|---|---|
-| `drizzle/0000_initial_portfolio_schema.sql` | Schema awal portfolio |
-| `drizzle/0001_overjoyed_tattoo.sql` | Tabel dan index login failure throttling |
-| `drizzle/0002_landing_page_content.sql` | Menambahkan kolom `site_settings.landing_content` bertipe JSONB |
+| File                                                 | Perubahan                                                                                                |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `drizzle/0000_initial_portfolio_schema.sql`          | Schema awal portfolio                                                                                    |
+| `drizzle/0001_overjoyed_tattoo.sql`                  | Tabel dan index login failure throttling                                                                 |
+| `drizzle/0002_landing_page_content.sql`              | Menambahkan kolom `site_settings.landing_content` bertipe JSONB                                          |
 | `drizzle/0003_project_and_credential_categories.sql` | Menambahkan kategori proyek dan kredensial serta mengubah default bahasa publik menjadi Bahasa Indonesia |
 
 Pembaruan terakhir menambahkan migration `0003` secara aditif. Data lama dipertahankan dan nilai yang tidak dapat ditentukan dengan aman dibiarkan untuk dikategorikan melalui Admin CMS.
@@ -83,7 +83,6 @@ npm run db:verify
 - Login throttling menyimpan hash identifier email/IP, bukan nilai mentahnya.
 - Input divalidasi melalui Zod sebelum operasi database.
 - Media tidak dihapus dari Blob selama masih direferensikan oleh entitas lain.
-
 
 ## Migration 0003 — Kategori Proyek, Kategori Kredensial, dan Bahasa Indonesia
 

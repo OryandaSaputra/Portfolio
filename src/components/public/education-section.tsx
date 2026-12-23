@@ -19,7 +19,11 @@ export function EducationSection({ educations, content }: EducationSectionProps)
   return (
     <section id="education" className="editorial-section education-section">
       <div className="editorial-container education-layout">
-        <SectionHeading eyebrow={t(content.eyebrow)} index={t(content.index)} title={t(content.title)} />
+        <SectionHeading
+          eyebrow={t(content.eyebrow)}
+          index={t(content.index)}
+          title={t(content.title)}
+        />
         <div className="education-list">
           {educations.map((education) => (
             <article key={education.id} className="education-card">
@@ -30,10 +34,13 @@ export function EducationSection({ educations, content }: EducationSectionProps)
                 <div className="min-w-0">
                   <p className="education-institution">{education.institution}</p>
                   <h3 className="education-degree">
-                    {t(education.degree)}{education.major ? ` · ${t(education.major)}` : ""}
+                    {t(education.degree)}
+                    {education.major ? ` · ${t(education.major)}` : ""}
                   </h3>
                   {education.description ? (
-                    <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">{t(education.description)}</p>
+                    <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
+                      {t(education.description)}
+                    </p>
                   ) : null}
                 </div>
               </div>

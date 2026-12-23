@@ -88,7 +88,9 @@ export function ProjectTechnologyManager({
             className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground shadow-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50"
           >
             <option value="">
-              {available.length > 0 ? "Select a technology" : "All technologies have already been added"}
+              {available.length > 0
+                ? "Select a technology"
+                : "All technologies have already been added"}
             </option>
 
             {available.map((technology) => (

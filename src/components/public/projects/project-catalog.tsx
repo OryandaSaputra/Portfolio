@@ -147,8 +147,9 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
                   type="button"
                   onClick={() => setCategory(filter.value)}
                   aria-pressed={isActive}
-                  className={`${styles.categoryButton} ${isActive ? styles.categoryButtonActive : ""
-                    }`}
+                  className={`${styles.categoryButton} ${
+                    isActive ? styles.categoryButtonActive : ""
+                  }`}
                 >
                   {filter.label}
                   <span className={styles.categoryCount}>{filter.count}</span>
@@ -247,14 +248,21 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
                     ) : null}
 
                     {project.technologies.length > 0 ? (
-                      <div className={styles.technologyList} role="list" aria-label="Teknologi proyek">
+                      <div
+                        className={styles.technologyList}
+                        role="list"
+                        aria-label="Teknologi proyek"
+                      >
                         {visibleTechnologies.map((item) => (
                           <span key={item} className={styles.technologyTag} role="listitem">
                             {item}
                           </span>
                         ))}
                         {project.technologies.length > visibleTechnologies.length ? (
-                          <span className={`${styles.technologyTag} ${styles.technologyMore}`} role="listitem">
+                          <span
+                            className={`${styles.technologyTag} ${styles.technologyMore}`}
+                            role="listitem"
+                          >
                             +{project.technologies.length - visibleTechnologies.length}
                           </span>
                         ) : null}

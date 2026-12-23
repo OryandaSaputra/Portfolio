@@ -103,9 +103,7 @@ export function ProfileForm({ defaultValues }: ProfileFormProps) {
           {...register("showPhonePublicly")}
         />
         <span>
-          <span className="block text-sm font-medium">
-            Show phone number on the public website
-          </span>
+          <span className="block text-sm font-medium">Show phone number on the public website</span>
           <span className="mt-1 block text-sm leading-6 text-muted-foreground">
             Disabled by default to avoid publishing personal contact information unintentionally.
           </span>

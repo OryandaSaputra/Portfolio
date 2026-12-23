@@ -45,10 +45,7 @@ export default async function AdminSkillsPage() {
                 </Link>
               </Button>
             ) : (
-              <Button
-                disabled
-                title="Create a skill category before adding skills."
-              >
+              <Button disabled title="Create a skill category before adding skills.">
                 <Plus className="size-4" aria-hidden="true" />
                 Add Skill
               </Button>
@@ -61,9 +58,7 @@ export default async function AdminSkillsPage() {
         <div className="rounded-2xl border border-dashed border-border bg-card p-10 text-center">
           <Layers3 className="mx-auto size-7 text-muted-foreground" />
 
-          <h2 className="mt-4 font-display text-lg font-semibold">
-            Create a skill category first
-          </h2>
+          <h2 className="mt-4 font-display text-lg font-semibold">Create a skill category first</h2>
 
           <p className="mt-2 text-sm text-muted-foreground">
             Every skill must belong to a category.

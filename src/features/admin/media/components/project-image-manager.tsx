@@ -172,8 +172,8 @@ export function ProjectImageManager({ projectId, images }: ProjectImageManagerPr
           </h2>
 
           <p className="mt-1 text-sm text-muted-foreground">
-            Upload one cover image or multiple screenshots. When a new cover is selected,
-            the previous cover is automatically converted into a screenshot.
+            Upload one cover image or multiple screenshots. When a new cover is selected, the
+            previous cover is automatically converted into a screenshot.
           </p>
         </div>
 
@@ -251,9 +251,7 @@ export function ProjectImageManager({ projectId, images }: ProjectImageManagerPr
           <div className="space-y-1">
             <progress className="h-2 w-full" value={progress} max={100} />
 
-            <p className="text-xs text-muted-foreground">
-              Uploading: {Math.round(progress)}%
-            </p>
+            <p className="text-xs text-muted-foreground">Uploading: {Math.round(progress)}%</p>
           </div>
         ) : null}
 

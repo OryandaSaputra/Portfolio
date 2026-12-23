@@ -62,9 +62,9 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
           : projectId
             ? await updateProjectAction(projectId, values)
             : {
-              ok: false as const,
-              message: "Project ID was not found.",
-            };
+                ok: false as const,
+                message: "Project ID was not found.",
+              };
 
       if (!result.ok) {
         notifyError("Failed to save project", result.message);
@@ -238,9 +238,7 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
             URLs & Dates
           </h2>
 
-          <p className="mt-1 text-sm text-muted-foreground">
-            All URLs and dates are optional.
-          </p>
+          <p className="mt-1 text-sm text-muted-foreground">All URLs and dates are optional.</p>
         </div>
 
         <div className="grid gap-5 md:grid-cols-2">
@@ -334,11 +332,7 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
             </select>
           </Field>
 
-          <Field
-            label="Display Order"
-            htmlFor="displayOrder"
-            error={errors.displayOrder?.message}
-          >
+          <Field label="Display Order" htmlFor="displayOrder" error={errors.displayOrder?.message}>
             <Input
               id="displayOrder"
               type="number"
@@ -356,8 +350,8 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
               <span className="block text-sm font-medium">Featured Project</span>
 
               <span className="mt-1 block text-xs text-muted-foreground">
-                This flag only prioritizes the project on the homepage. Other projects
-                marked Published will still be displayed.
+                This flag only prioritizes the project on the homepage. Other projects marked
+                Published will still be displayed.
               </span>
             </span>
           </label>
@@ -370,8 +364,8 @@ export function ProjectForm({ mode, projectId, defaultValues }: ProjectFormProps
 
           <AlertDescription>
             Published status allows a project to appear on the public website. Visibility settings
-            determine whether visitors can open the project case study. The Featured flag only changes
-            the project’s priority on the homepage.
+            determine whether visitors can open the project case study. The Featured flag only
+            changes the project’s priority on the homepage.
           </AlertDescription>
         </Alert>
       </section>

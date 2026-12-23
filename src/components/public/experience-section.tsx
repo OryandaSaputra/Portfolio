@@ -90,17 +90,19 @@ export function ExperienceSection({ experiences, organizations, content }: Exper
     <section id="experience" className="editorial-section experience-section">
       <div className="editorial-container experience-layout">
         <div className="experience-intro">
-          <SectionHeading eyebrow={t(content.eyebrow)} index={t(content.index)} title={t(content.title)} />
-          <p className="mt-5 max-w-sm text-sm leading-7 text-muted-foreground">{t(content.description)}</p>
+          <SectionHeading
+            eyebrow={t(content.eyebrow)}
+            index={t(content.index)}
+            title={t(content.title)}
+          />
+          <p className="mt-5 max-w-sm text-sm leading-7 text-muted-foreground">
+            {t(content.description)}
+          </p>
         </div>
 
         <div className="experience-list">
           {entries.map((entry, index) => (
-            <details
-              key={`${entry.kind}-${entry.id}`}
-              className="timeline-item"
-              open={index === 0}
-            >
+            <details key={`${entry.kind}-${entry.id}`} className="timeline-item" open={index === 0}>
               <summary className="experience-summary">
                 <div className="experience-summary-main">
                   <span className="experience-kind">
@@ -117,14 +119,21 @@ export function ExperienceSection({ experiences, organizations, content }: Exper
                 <div className="experience-summary-meta">
                   <span>
                     <CalendarDays className="size-3.5" aria-hidden="true" />
-                    {formatPublicDateRange(entry.startDate, entry.endDate, entry.isCurrent, language)}
+                    {formatPublicDateRange(
+                      entry.startDate,
+                      entry.endDate,
+                      entry.isCurrent,
+                      language,
+                    )}
                   </span>
                   <ArrowDown className="experience-chevron size-4" aria-hidden="true" />
                 </div>
               </summary>
 
               <div className="experience-details">
-                {entry.description ? <p className="experience-description">{entry.description}</p> : null}
+                {entry.description ? (
+                  <p className="experience-description">{entry.description}</p>
+                ) : null}
                 <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground">
                   {entry.location ? (
                     <span className="inline-flex items-center gap-1.5">
@@ -145,13 +154,17 @@ export function ExperienceSection({ experiences, organizations, content }: Exper
                   <div className="experience-achievements">
                     <p className="eyebrow">{t("Kontribusi Utama")}</p>
                     <ul>
-                      {entry.achievements.map((item) => <li key={item}>{item}</li>)}
+                      {entry.achievements.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
                     </ul>
                   </div>
                 ) : null}
                 {entry.technologies.length > 0 ? (
                   <div className="experience-tags">
-                    {entry.technologies.map((item) => <span key={item}>{item}</span>)}
+                    {entry.technologies.map((item) => (
+                      <span key={item}>{item}</span>
+                    ))}
                   </div>
                 ) : null}
                 <a href="#contact" className="editorial-link w-fit text-xs">

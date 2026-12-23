@@ -192,7 +192,9 @@ export function mergeLandingPageContent(value: unknown): LandingPageContent {
       isRecord(candidate) &&
       candidate.index === legacyIndices[key as LandingSectionKey]
     ) {
-      const defaultIndex = (DEFAULT_LANDING_PAGE_CONTENT as unknown as Record<string, { index?: string }>)[String(key)]?.index;
+      const defaultIndex = (
+        DEFAULT_LANDING_PAGE_CONTENT as unknown as Record<string, { index?: string }>
+      )[String(key)]?.index;
       if (defaultIndex) merged.index = defaultIndex;
     }
 
@@ -239,7 +241,9 @@ export function mergeLandingPageContent(value: unknown): LandingPageContent {
     };
     const previousCopy = legacyCopy[String(key)];
     if (previousCopy && isRecord(candidate)) {
-      const defaultSection = (DEFAULT_LANDING_PAGE_CONTENT as unknown as Record<string, Record<string, unknown>>)[String(key)];
+      const defaultSection = (
+        DEFAULT_LANDING_PAGE_CONTENT as unknown as Record<string, Record<string, unknown>>
+      )[String(key)];
       for (const [field, legacyValue] of Object.entries(previousCopy)) {
         if (candidate[field] === legacyValue) {
           const replacement = defaultSection?.[field];
@@ -283,10 +287,10 @@ export function mergeLandingPageContent(value: unknown): LandingPageContent {
           return [
             key,
             !isPreviousDefault &&
-              typeof candidate === "number" &&
-              Number.isInteger(candidate) &&
-              candidate >= 1 &&
-              candidate <= 7
+            typeof candidate === "number" &&
+            Number.isInteger(candidate) &&
+            candidate >= 1 &&
+            candidate <= 7
               ? candidate
               : fallback,
           ];

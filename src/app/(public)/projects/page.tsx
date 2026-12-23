@@ -63,11 +63,7 @@ export default async function ProjectsPage() {
           <ProjectCatalogIntro />
 
           <section className={styles.catalogSection}>
-            {projects.length > 0 ? (
-              <ProjectCatalog projects={projects} />
-            ) : (
-              <EmptyProjectCatalog />
-            )}
+            {projects.length > 0 ? <ProjectCatalog projects={projects} /> : <EmptyProjectCatalog />}
           </section>
         </main>
 

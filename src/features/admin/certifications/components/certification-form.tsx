@@ -54,9 +54,9 @@ export function CertificationForm({
           : certificationId
             ? await updateCertificationAction(certificationId, values)
             : {
-              ok: false as const,
-              message: "ID dokumen tidak ditemukan.",
-            };
+                ok: false as const,
+                message: "ID dokumen tidak ditemukan.",
+              };
 
       if (!result.ok) {
         notifyError("Gagal menyimpan dokumen", result.message);
@@ -118,8 +118,14 @@ export function CertificationForm({
             ))}
           </select>
           <div className="grid gap-2 text-xs leading-5 text-muted-foreground sm:grid-cols-2">
-            <p><strong className="font-semibold text-foreground">Sertifikat:</strong> {CREDENTIAL_CATEGORY_DESCRIPTIONS.sertifikat}</p>
-            <p><strong className="font-semibold text-foreground">Sertifikasi:</strong> {CREDENTIAL_CATEGORY_DESCRIPTIONS.sertifikasi}</p>
+            <p>
+              <strong className="font-semibold text-foreground">Sertifikat:</strong>{" "}
+              {CREDENTIAL_CATEGORY_DESCRIPTIONS.sertifikat}
+            </p>
+            <p>
+              <strong className="font-semibold text-foreground">Sertifikasi:</strong>{" "}
+              {CREDENTIAL_CATEGORY_DESCRIPTIONS.sertifikasi}
+            </p>
           </div>
           {errors.category?.message ? (
             <p className="text-sm text-destructive" role="alert">

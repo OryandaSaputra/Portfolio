@@ -25,10 +25,10 @@ export default async function AdminLandingPageContentPage() {
         }
       />
       <div className="rounded-xl border border-border bg-muted/30 p-4 text-sm leading-6 text-muted-foreground">
-        Changes will appear on the public website after saving. Profile, experience,
-        projects, education, skills, certifications, photos, and résumé files are managed in their respective sections. Disabling a section only hides it from the public website;
-        
-        it does not delete its data.
+        Changes will appear on the public website after saving. Profile, experience, projects,
+        education, skills, certifications, photos, and résumé files are managed in their respective
+        sections. Disabling a section only hides it from the public website; it does not delete its
+        data.
       </div>
       <LandingPageForm defaultValues={content} />
     </div>
