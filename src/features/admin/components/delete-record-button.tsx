@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
 import { Button } from "@/components/ui/button";
-import { confirmDestructiveAction, notifyError, notifySuccess } from "@/lib/alerts";
 import type { AdminMutationResult } from "@/features/admin/content/types";
+import { confirmDestructiveAction, notifyError, notifySuccess } from "@/lib/alerts";
 
 type DeleteRecordButtonProps = {
   itemLabel: string;
@@ -24,9 +24,10 @@ export function DeleteRecordButton({ itemLabel, action }: DeleteRecordButtonProp
 
     try {
       const confirmed = await confirmDestructiveAction({
-        title: "Delete this record?",
-        text: `“${itemLabel}” will be permanently deleted. This action cannot be undone.`,
-        confirmText: "Yes, Delete Record",
+        title: "Hapus data ini?",
+        text: `“${itemLabel}” akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.`,
+        confirmText: "Ya, Hapus Data",
+        cancelText: "Batal",
       });
 
       if (!confirmed) return;
@@ -35,16 +36,16 @@ export function DeleteRecordButton({ itemLabel, action }: DeleteRecordButtonProp
         try {
           const result = await action();
           if (!result.ok) {
-            notifyError("Failed to delete record", result.message);
+            notifyError("Gagal menghapus data", result.message);
             return;
           }
 
-          notifySuccess("Record deleted successfully", result.message);
+          notifySuccess("Data berhasil dihapus", result.message);
           router.refresh();
         } catch {
           notifyError(
-            "Failed to delete record",
-            "A problem occurred while contacting the server. Please try again.",
+            "Gagal menghapus data",
+            "Terjadi kendala saat menghubungi server. Silakan coba lagi.",
           );
         }
       });
@@ -60,15 +61,16 @@ export function DeleteRecordButton({ itemLabel, action }: DeleteRecordButtonProp
       size="sm"
       onClick={handleDelete}
       disabled={isPending || confirming}
-      title={`Delete ${itemLabel}. You will be asked to confirm before it is removed.`}
-      aria-label={`Delete ${itemLabel}`}
+      className="border-destructive/30 text-destructive hover:bg-destructive/10 hover:text-destructive"
+      title={`Hapus ${itemLabel}. Anda akan diminta konfirmasi sebelum data dihapus.`}
+      aria-label={`Hapus ${itemLabel}`}
     >
       {isPending || confirming ? (
         <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
       ) : (
         <Trash2 className="size-4" aria-hidden="true" />
       )}
-      {isPending ? "Deleting..." : confirming ? "Waiting for confirmation..." : "Delete"}
+      {isPending ? "Menghapus..." : confirming ? "Menunggu konfirmasi..." : "Hapus"}
     </Button>
   );
 }

@@ -1,12 +1,12 @@
-import type { ReactNode } from "react";
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 
 import { AdminHeader } from "@/features/admin/components/admin-header";
 import { AdminSidebar } from "@/features/admin/components/admin-sidebar";
 import { requireAdmin } from "@/server/auth/guards";
 
 export const metadata: Metadata = {
-  title: { default: "Admin Dashboard", template: "%s | Oryanda Admin" },
+  title: { default: "Dasbor Admin", template: "%s | Oryanda Admin" },
   robots: { index: false, follow: false },
 };
 
@@ -23,7 +23,7 @@ export default async function ProtectedAdminLayout({ children }: ProtectedAdminL
         href="#admin-main-content"
         className="sr-only z-[100] rounded-md bg-background px-4 py-2 text-sm font-medium text-foreground shadow-lg focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:outline-2 focus:outline-offset-2 focus:outline-ring"
       >
-        Skip to admin content
+        Lewati ke konten admin
       </a>
 
       <AdminSidebar adminEmail={admin.email} />
