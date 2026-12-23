@@ -69,6 +69,11 @@ export const projects = pgTable(
   (table) => [
     index("projects_status_order_idx").on(table.status, table.displayOrder),
     index("projects_featured_order_idx").on(table.isFeatured, table.displayOrder),
+    index("projects_status_featured_order_idx").on(
+      table.status,
+      table.isFeatured,
+      table.displayOrder,
+    ),
     check("projects_slug_format_check", sql`${table.slug} ~ '^[a-z0-9]+(-[a-z0-9]+)*$'`),
     check(
       "projects_project_category_check",
@@ -129,6 +134,7 @@ export const projectImages = pgTable(
   },
   (table) => [
     index("project_images_project_order_idx").on(table.projectId, table.displayOrder),
+    index("project_images_media_asset_idx").on(table.mediaAssetId),
     uniqueIndex("project_images_single_cover_idx")
       .on(table.projectId)
       .where(sql`${table.imageType} = 'cover'`),

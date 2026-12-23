@@ -1,10 +1,14 @@
 import "server-only";
 
 import { and, asc, eq } from "drizzle-orm";
+import { cache } from "react";
 
 import { translatePortfolioText } from "@/features/public/i18n/translations";
+import { createCachedQuery, PUBLIC_CACHE_TAGS } from "@/server/cache";
 import { db } from "@/server/db/client";
 import { profiles, siteSettings, socialLinks } from "@/server/db/schema";
+
+const SINGLETON_ID = 1;
 
 export type PublicSiteShellData = {
   siteName: string;
@@ -18,14 +22,15 @@ export type PublicSiteShellData = {
   }>;
 };
 
-export async function getPublicSiteShellData(): Promise<PublicSiteShellData> {
-  const [settingsRows, profileRows] = await Promise.all([
+async function fetchPublicSiteShellData(): Promise<PublicSiteShellData> {
+  const [settingsRows, profileRows, linkRows] = await Promise.all([
     db
       .select({
         siteName: siteSettings.siteName,
         siteTagline: siteSettings.siteTagline,
       })
       .from(siteSettings)
+      .where(eq(siteSettings.id, SINGLETON_ID))
       .limit(1),
 
     db
@@ -36,44 +41,41 @@ export async function getPublicSiteShellData(): Promise<PublicSiteShellData> {
         email: profiles.email,
       })
       .from(profiles)
+      .where(eq(profiles.id, SINGLETON_ID))
       .limit(1),
+
+    db
+      .select({
+        id: socialLinks.id,
+        platform: socialLinks.platform,
+        label: socialLinks.label,
+        url: socialLinks.url,
+        displayOrder: socialLinks.displayOrder,
+      })
+      .from(socialLinks)
+      .where(and(eq(socialLinks.profileId, SINGLETON_ID), eq(socialLinks.isVisible, true)))
+      .orderBy(asc(socialLinks.displayOrder), asc(socialLinks.label)),
   ]);
 
   const settings = settingsRows[0] ?? null;
-
   const profile = profileRows[0] ?? null;
-
-  const links = profile
-    ? await db
-        .select({
-          id: socialLinks.id,
-          platform: socialLinks.platform,
-          label: socialLinks.label,
-          url: socialLinks.url,
-          displayOrder: socialLinks.displayOrder,
-        })
-        .from(socialLinks)
-        .where(and(eq(socialLinks.profileId, profile.id), eq(socialLinks.isVisible, true)))
-        .orderBy(asc(socialLinks.displayOrder), asc(socialLinks.label))
-    : [];
 
   return {
     siteName: settings?.siteName ?? profile?.fullName ?? "Portofolio",
-
     siteTagline: settings?.siteTagline ?? profile?.professionalTitle ?? null,
-
     email: profile?.email ?? null,
-
-    socialLinks: links.map((link) => ({
-      id: link.id,
-      platform: link.platform,
-      label: link.label,
-      url: link.url,
-    })),
+    socialLinks: profile
+      ? linkRows.map((link) => ({
+          id: link.id,
+          platform: link.platform,
+          label: link.label,
+          url: link.url,
+        }))
+      : [],
   };
 }
 
-export async function getPublicSiteSeoSettings() {
+async function fetchPublicSiteSeoSettings() {
   const [settings] = await db
     .select({
       siteName: siteSettings.siteName,
@@ -81,7 +83,7 @@ export async function getPublicSiteSeoSettings() {
       defaultSeoDescription: siteSettings.defaultSeoDescription,
     })
     .from(siteSettings)
-    .where(eq(siteSettings.id, 1))
+    .where(eq(siteSettings.id, SINGLETON_ID))
     .limit(1);
 
   const title =
@@ -96,3 +98,27 @@ export async function getPublicSiteSeoSettings() {
     description: translatePortfolioText(description, "id"),
   };
 }
+
+const getCachedPublicSiteShellData = createCachedQuery(
+  fetchPublicSiteShellData,
+  ["public-site-shell-data"],
+  {
+    tags: [PUBLIC_CACHE_TAGS.site],
+  },
+);
+
+const getCachedPublicSiteSeoSettings = createCachedQuery(
+  fetchPublicSiteSeoSettings,
+  ["public-site-seo-settings"],
+  {
+    tags: [PUBLIC_CACHE_TAGS.site],
+  },
+);
+
+export const getPublicSiteShellData = cache(async (): Promise<PublicSiteShellData> => {
+  return getCachedPublicSiteShellData();
+});
+
+export const getPublicSiteSeoSettings = cache(async () => {
+  return getCachedPublicSiteSeoSettings();
+});

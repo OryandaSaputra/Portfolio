@@ -1,9 +1,8 @@
 import "server-only";
 
 import { and, asc, desc, eq, inArray } from "drizzle-orm";
+import { cache } from "react";
 
-import { toStringArray } from "@/features/public/home/utils";
-import { mergeLandingPageContent } from "@/features/public/site/landing-content";
 import type {
   PublicCertification,
   PublicEducation,
@@ -16,6 +15,9 @@ import type {
   PublicSkillCategory,
   PublicSocialLink,
 } from "@/features/public/home/types";
+import { toStringArray } from "@/features/public/home/utils";
+import { mergeLandingPageContent } from "@/features/public/site/landing-content";
+import { createCachedQuery, PUBLIC_CACHE_TAGS } from "@/server/cache";
 import { db } from "@/server/db/client";
 import {
   certifications,
@@ -34,66 +36,14 @@ import {
   technologies,
 } from "@/server/db/schema";
 
-// Semua proyek berstatus Terbit masuk ke daftar ini; isFeatured hanya menjadi pengurutan.
-// Semua proyek berstatus Terbit ditampilkan; penanda unggulan hanya memengaruhi urutan.
+const SINGLETON_PROFILE_ID = 1;
 const HOME_PROJECT_PREVIEW_LIMIT = 6;
 
-export async function getPublicHomePageData(): Promise<PublicHomePageData> {
-  const [profileRows, settingsRows] = await Promise.all([
-    db
-      .select({
-        id: profiles.id,
-
-        fullName: profiles.fullName,
-
-        professionalTitle: profiles.professionalTitle,
-
-        shortIntroduction: profiles.shortIntroduction,
-
-        about: profiles.about,
-
-        location: profiles.location,
-
-        email: profiles.email,
-
-        phone: profiles.phone,
-
-        showPhonePublicly: profiles.showPhonePublicly,
-
-        careerFocus: profiles.careerFocus,
-
-        heroTagline: profiles.heroTagline,
-
-        profileImageMediaId: profiles.profileImageMediaId,
-
-        cvMediaId: profiles.cvMediaId,
-      })
-      .from(profiles)
-      .limit(1),
-
-    db
-      .select({
-        siteName: siteSettings.siteName,
-
-        siteTagline: siteSettings.siteTagline,
-
-        contactFormEnabled: siteSettings.contactFormEnabled,
-
-        defaultSeoTitle: siteSettings.defaultSeoTitle,
-
-        defaultSeoDescription: siteSettings.defaultSeoDescription,
-
-        landingContent: siteSettings.landingContent,
-      })
-      .from(siteSettings)
-      .limit(1),
-  ]);
-
-  const profileRow = profileRows[0] ?? null;
-
-  const settingsRow = settingsRows[0] ?? null;
-
+async function fetchPublicHomePageData(): Promise<PublicHomePageData> {
+  // Wave 1: seluruh tabel independen (profiles & site_settings dijamin singleton id = 1 oleh DB check).
   const [
+    profileRows,
+    settingsRows,
     socialRows,
     experienceRows,
     organizationRows,
@@ -102,50 +52,65 @@ export async function getPublicHomePageData(): Promise<PublicHomePageData> {
     certificationRows,
     projectRows,
   ] = await Promise.all([
-    profileRow
-      ? db
-          .select({
-            id: socialLinks.id,
+    db
+      .select({
+        id: profiles.id,
+        fullName: profiles.fullName,
+        professionalTitle: profiles.professionalTitle,
+        shortIntroduction: profiles.shortIntroduction,
+        about: profiles.about,
+        location: profiles.location,
+        email: profiles.email,
+        phone: profiles.phone,
+        showPhonePublicly: profiles.showPhonePublicly,
+        careerFocus: profiles.careerFocus,
+        heroTagline: profiles.heroTagline,
+        profileImageMediaId: profiles.profileImageMediaId,
+        cvMediaId: profiles.cvMediaId,
+      })
+      .from(profiles)
+      .where(eq(profiles.id, SINGLETON_PROFILE_ID))
+      .limit(1),
 
-            platform: socialLinks.platform,
+    db
+      .select({
+        siteName: siteSettings.siteName,
+        siteTagline: siteSettings.siteTagline,
+        contactFormEnabled: siteSettings.contactFormEnabled,
+        defaultSeoTitle: siteSettings.defaultSeoTitle,
+        defaultSeoDescription: siteSettings.defaultSeoDescription,
+        landingContent: siteSettings.landingContent,
+      })
+      .from(siteSettings)
+      .where(eq(siteSettings.id, SINGLETON_PROFILE_ID))
+      .limit(1),
 
-            label: socialLinks.label,
-
-            url: socialLinks.url,
-
-            displayOrder: socialLinks.displayOrder,
-          })
-          .from(socialLinks)
-          .where(and(eq(socialLinks.profileId, profileRow.id), eq(socialLinks.isVisible, true)))
-          .orderBy(asc(socialLinks.displayOrder), asc(socialLinks.label))
-      : Promise.resolve([]),
+    db
+      .select({
+        id: socialLinks.id,
+        platform: socialLinks.platform,
+        label: socialLinks.label,
+        url: socialLinks.url,
+        displayOrder: socialLinks.displayOrder,
+      })
+      .from(socialLinks)
+      .where(and(eq(socialLinks.profileId, SINGLETON_PROFILE_ID), eq(socialLinks.isVisible, true)))
+      .orderBy(asc(socialLinks.displayOrder), asc(socialLinks.label)),
 
     db
       .select({
         id: experiences.id,
-
         company: experiences.company,
-
         position: experiences.position,
-
         employmentType: experiences.employmentType,
-
         location: experiences.location,
-
         startDate: experiences.startDate,
-
         endDate: experiences.endDate,
-
         isCurrent: experiences.isCurrent,
-
         description: experiences.description,
-
         responsibilities: experiences.responsibilities,
-
         technologies: experiences.technologies,
-
         achievements: experiences.achievements,
-
         displayOrder: experiences.displayOrder,
       })
       .from(experiences)
@@ -155,21 +120,13 @@ export async function getPublicHomePageData(): Promise<PublicHomePageData> {
     db
       .select({
         id: organizationExperiences.id,
-
         organization: organizationExperiences.organization,
-
         position: organizationExperiences.position,
-
         startDate: organizationExperiences.startDate,
-
         endDate: organizationExperiences.endDate,
-
         isCurrent: organizationExperiences.isCurrent,
-
         description: organizationExperiences.description,
-
         responsibilities: organizationExperiences.responsibilities,
-
         displayOrder: organizationExperiences.displayOrder,
       })
       .from(organizationExperiences)
@@ -179,23 +136,14 @@ export async function getPublicHomePageData(): Promise<PublicHomePageData> {
     db
       .select({
         id: educations.id,
-
         institution: educations.institution,
-
         degree: educations.degree,
-
         major: educations.major,
-
         startYear: educations.startYear,
-
         graduationYear: educations.graduationYear,
-
         gpa: educations.gpa,
-
         gpaScale: educations.gpaScale,
-
         description: educations.description,
-
         displayOrder: educations.displayOrder,
       })
       .from(educations)
@@ -205,19 +153,12 @@ export async function getPublicHomePageData(): Promise<PublicHomePageData> {
     db
       .select({
         categoryId: skillCategories.id,
-
         categoryName: skillCategories.name,
-
         categorySlug: skillCategories.slug,
-
         categoryDisplayOrder: skillCategories.displayOrder,
-
         skillId: skills.id,
-
         skillName: skills.name,
-
         skillIcon: skills.icon,
-
         skillDisplayOrder: skills.displayOrder,
       })
       .from(skillCategories)
@@ -228,61 +169,38 @@ export async function getPublicHomePageData(): Promise<PublicHomePageData> {
     db
       .select({
         id: certifications.id,
-
         name: certifications.name,
-
         issuer: certifications.issuer,
-
         category: certifications.category,
-
         status: certifications.status,
-
         issueDate: certifications.issueDate,
-
         expirationDate: certifications.expirationDate,
-
         credentialId: certifications.credentialId,
-
         credentialUrl: certifications.credentialUrl,
-
         certificateMediaId: certifications.certificateMediaId,
-
         displayOrder: certifications.displayOrder,
       })
       .from(certifications)
       .where(eq(certifications.isVisible, true))
       .orderBy(asc(certifications.displayOrder), asc(certifications.name)),
 
+    // Semua proyek berstatus Terbit ditampilkan; isFeatured hanya memengaruhi urutan.
     db
       .select({
         id: projects.id,
-
         name: projects.name,
-
         slug: projects.slug,
-
         projectType: projects.projectType,
-
         projectCategory: projects.projectCategory,
-
         organization: projects.organization,
-
         shortDescription: projects.shortDescription,
-
         role: projects.role,
-
         repositoryUrl: projects.repositoryUrl,
-
         liveUrl: projects.liveUrl,
-
         caseStudyVisibility: projects.caseStudyVisibility,
-
         isFeatured: projects.isFeatured,
-
         displayOrder: projects.displayOrder,
-
         publishedAt: projects.publishedAt,
-
         createdAt: projects.createdAt,
       })
       .from(projects)
@@ -296,97 +214,84 @@ export async function getPublicHomePageData(): Promise<PublicHomePageData> {
       .limit(HOME_PROJECT_PREVIEW_LIMIT),
   ]);
 
+  const profileRow = profileRows[0] ?? null;
+  const settingsRow = settingsRows[0] ?? null;
+
   const projectIds = projectRows.map((project) => project.id);
 
-  const certificationMediaIds = certificationRows
-    .map((certification) => certification.certificateMediaId)
-    .filter((value): value is string => value !== null);
+  // Gabungkan lookup media sertifikasi & profil menjadi satu query tunggal ke media_assets.
+  const mediaIdSet = new Set<string>();
 
-  const profileMediaIds = profileRow
-    ? [profileRow.profileImageMediaId, profileRow.cvMediaId].filter(
-        (value): value is string => value !== null,
-      )
-    : [];
+  for (const certification of certificationRows) {
+    if (certification.certificateMediaId) {
+      mediaIdSet.add(certification.certificateMediaId);
+    }
+  }
 
-  const [projectTechnologyRows, projectCoverRows, certificationMediaRows, profileMediaRows] =
-    await Promise.all([
-      projectIds.length > 0
-        ? db
-            .select({
-              projectId: projectTechnologies.projectId,
+  if (profileRow?.profileImageMediaId) {
+    mediaIdSet.add(profileRow.profileImageMediaId);
+  }
 
-              technologyName: technologies.name,
+  if (profileRow?.cvMediaId) {
+    mediaIdSet.add(profileRow.cvMediaId);
+  }
 
-              displayOrder: projectTechnologies.displayOrder,
-            })
-            .from(projectTechnologies)
-            .innerJoin(technologies, eq(projectTechnologies.technologyId, technologies.id))
-            .where(inArray(projectTechnologies.projectId, projectIds))
-            .orderBy(asc(projectTechnologies.displayOrder), asc(technologies.name))
-        : Promise.resolve([]),
+  const allReferencedMediaIds = Array.from(mediaIdSet);
 
-      projectIds.length > 0
-        ? db
-            .select({
-              projectId: projectImages.projectId,
+  // Wave 2: seluruh relasi sekunder berdasarkan hasil Wave 1.
+  const [projectTechnologyRows, projectCoverRows, publicMediaRows] = await Promise.all([
+    projectIds.length > 0
+      ? db
+          .select({
+            projectId: projectTechnologies.projectId,
+            technologyName: technologies.name,
+            displayOrder: projectTechnologies.displayOrder,
+          })
+          .from(projectTechnologies)
+          .innerJoin(technologies, eq(projectTechnologies.technologyId, technologies.id))
+          .where(inArray(projectTechnologies.projectId, projectIds))
+          .orderBy(asc(projectTechnologies.displayOrder), asc(technologies.name))
+      : Promise.resolve([]),
 
-              altText: projectImages.altText,
+    projectIds.length > 0
+      ? db
+          .select({
+            projectId: projectImages.projectId,
+            altText: projectImages.altText,
+            displayOrder: projectImages.displayOrder,
+            createdAt: projectImages.createdAt,
+            url: mediaAssets.storageKey,
+          })
+          .from(projectImages)
+          .innerJoin(mediaAssets, eq(projectImages.mediaAssetId, mediaAssets.id))
+          .where(
+            and(
+              inArray(projectImages.projectId, projectIds),
+              eq(projectImages.imageType, "cover"),
+              eq(mediaAssets.visibility, "public"),
+            ),
+          )
+          .orderBy(asc(projectImages.displayOrder), asc(projectImages.createdAt))
+      : Promise.resolve([]),
 
-              displayOrder: projectImages.displayOrder,
+    allReferencedMediaIds.length > 0
+      ? db
+          .select({
+            id: mediaAssets.id,
+            url: mediaAssets.storageKey,
+            mimeType: mediaAssets.mimeType,
+          })
+          .from(mediaAssets)
+          .where(
+            and(
+              inArray(mediaAssets.id, allReferencedMediaIds),
+              eq(mediaAssets.visibility, "public"),
+            ),
+          )
+      : Promise.resolve([]),
+  ]);
 
-              createdAt: projectImages.createdAt,
-
-              url: mediaAssets.storageKey,
-            })
-            .from(projectImages)
-            .innerJoin(mediaAssets, eq(projectImages.mediaAssetId, mediaAssets.id))
-            .where(
-              and(
-                inArray(projectImages.projectId, projectIds),
-                eq(projectImages.imageType, "cover"),
-                eq(mediaAssets.visibility, "public"),
-              ),
-            )
-            .orderBy(asc(projectImages.displayOrder), asc(projectImages.createdAt))
-        : Promise.resolve([]),
-
-      certificationMediaIds.length > 0
-        ? db
-            .select({
-              id: mediaAssets.id,
-
-              url: mediaAssets.storageKey,
-
-              mimeType: mediaAssets.mimeType,
-            })
-            .from(mediaAssets)
-            .where(
-              and(
-                inArray(mediaAssets.id, certificationMediaIds),
-                eq(mediaAssets.visibility, "public"),
-              ),
-            )
-        : Promise.resolve([]),
-
-      profileMediaIds.length > 0
-        ? db
-            .select({
-              id: mediaAssets.id,
-
-              url: mediaAssets.storageKey,
-
-              mimeType: mediaAssets.mimeType,
-            })
-            .from(mediaAssets)
-            .where(
-              and(inArray(mediaAssets.id, profileMediaIds), eq(mediaAssets.visibility, "public")),
-            )
-        : Promise.resolve([]),
-    ]);
-
-  const profileMediaById = new Map(profileMediaRows.map((media) => [media.id, media]));
-
-  const certificationMediaById = new Map(certificationMediaRows.map((media) => [media.id, media]));
+  const publicMediaById = new Map(publicMediaRows.map((media) => [media.id, media]));
 
   const technologiesByProjectId = new Map<string, string[]>();
 
@@ -394,23 +299,15 @@ export async function getPublicHomePageData(): Promise<PublicHomePageData> {
     const current = technologiesByProjectId.get(row.projectId) ?? [];
 
     current.push(row.technologyName);
-
     technologiesByProjectId.set(row.projectId, current);
   }
 
-  const coverByProjectId = new Map<
-    string,
-    {
-      url: string;
-      altText: string;
-    }
-  >();
+  const coverByProjectId = new Map<string, { url: string; altText: string }>();
 
   for (const cover of projectCoverRows) {
     if (!coverByProjectId.has(cover.projectId)) {
       coverByProjectId.set(cover.projectId, {
         url: cover.url,
-
         altText: cover.altText,
       });
     }
@@ -424,22 +321,16 @@ export async function getPublicHomePageData(): Promise<PublicHomePageData> {
     if (!category) {
       category = {
         id: row.categoryId,
-
         name: row.categoryName,
-
         slug: row.categorySlug,
-
         skills: [],
       };
-
       categoriesById.set(row.categoryId, category);
     }
 
     category.skills.push({
       id: row.skillId,
-
       name: row.skillName,
-
       icon: row.skillIcon,
     });
   }
@@ -447,34 +338,24 @@ export async function getPublicHomePageData(): Promise<PublicHomePageData> {
   const profile: PublicProfile | null = profileRow
     ? {
         fullName: profileRow.fullName,
-
         professionalTitle: profileRow.professionalTitle,
-
         shortIntroduction: profileRow.shortIntroduction,
-
         about: profileRow.about,
-
         location: profileRow.location,
-
         email: profileRow.email,
-
         phone: profileRow.showPhonePublicly ? profileRow.phone : null,
-
         careerFocus: profileRow.careerFocus,
-
         heroTagline: profileRow.heroTagline,
-
         profileImageUrl: profileRow.profileImageMediaId
           ? (() => {
-              const media = profileMediaById.get(profileRow.profileImageMediaId);
+              const media = publicMediaById.get(profileRow.profileImageMediaId);
 
               return media?.mimeType.startsWith("image/") ? media.url : null;
             })()
           : null,
-
         cvUrl: profileRow.cvMediaId
           ? (() => {
-              const media = profileMediaById.get(profileRow.cvMediaId);
+              const media = publicMediaById.get(profileRow.cvMediaId);
 
               return media?.mimeType === "application/pdf" ? media.url : null;
             })()
@@ -484,118 +365,76 @@ export async function getPublicHomePageData(): Promise<PublicHomePageData> {
 
   const settings: PublicSiteSettings = {
     siteName: settingsRow?.siteName ?? profile?.fullName ?? "Portofolio",
-
     siteTagline: settingsRow?.siteTagline ?? null,
-
     defaultLanguage: "id",
-
     contactFormEnabled: settingsRow?.contactFormEnabled ?? false,
-
     defaultSeoTitle: settingsRow?.defaultSeoTitle ?? null,
-
     defaultSeoDescription: settingsRow?.defaultSeoDescription ?? null,
-
     landingContent: mergeLandingPageContent(settingsRow?.landingContent),
   };
 
-  const publicSocialLinks: PublicSocialLink[] = socialRows.map((row) => ({
-    id: row.id,
-
-    platform: row.platform,
-
-    label: row.label,
-
-    url: row.url,
-  }));
+  const publicSocialLinks: PublicSocialLink[] = profileRow
+    ? socialRows.map((row) => ({
+        id: row.id,
+        platform: row.platform,
+        label: row.label,
+        url: row.url,
+      }))
+    : [];
 
   const publicExperiences: PublicExperience[] = experienceRows.map((row) => ({
     id: row.id,
-
     company: row.company,
-
     position: row.position,
-
     employmentType: row.employmentType,
-
     location: row.location,
-
     startDate: row.startDate,
-
     endDate: row.endDate,
-
     isCurrent: row.isCurrent,
-
     description: row.description,
-
     responsibilities: toStringArray(row.responsibilities),
-
     technologies: toStringArray(row.technologies),
-
     achievements: toStringArray(row.achievements),
   }));
 
   const publicOrganizations: PublicOrganizationExperience[] = organizationRows.map((row) => ({
     id: row.id,
-
     organization: row.organization,
-
     position: row.position,
-
     startDate: row.startDate,
-
     endDate: row.endDate,
-
     isCurrent: row.isCurrent,
-
     description: row.description,
-
     responsibilities: toStringArray(row.responsibilities),
   }));
 
   const publicEducations: PublicEducation[] = educationRows.map((row) => ({
     id: row.id,
-
     institution: row.institution,
-
     degree: row.degree,
-
     major: row.major,
-
     startYear: row.startYear,
-
     graduationYear: row.graduationYear,
-
     gpa: row.gpa,
-
     gpaScale: row.gpaScale,
-
     description: row.description,
   }));
 
   const publicCertifications: PublicCertification[] = certificationRows.map((row) => {
     const certificateMedia = row.certificateMediaId
-      ? certificationMediaById.get(row.certificateMediaId)
+      ? publicMediaById.get(row.certificateMediaId)
       : undefined;
 
     return {
       id: row.id,
-
       name: row.name,
-
       issuer: row.issuer,
-
       category: row.category as PublicCertification["category"],
-
       status: row.status,
-
       issueDate: row.issueDate,
-
       expirationDate: row.expirationDate,
-
       credentialId: row.credentialId,
-
       credentialUrl: row.credentialUrl,
-
       certificateImageUrl: certificateMedia?.mimeType.startsWith("image/")
         ? certificateMedia.url
         : null,
@@ -604,31 +443,18 @@ export async function getPublicHomePageData(): Promise<PublicHomePageData> {
 
   const publicFeaturedProjects: PublicFeaturedProject[] = projectRows.map((row) => ({
     id: row.id,
-
     name: row.name,
-
     slug: row.slug,
-
     projectType: row.projectType,
-
     projectCategory: row.projectCategory as PublicFeaturedProject["projectCategory"],
-
     organization: row.organization,
-
     shortDescription: row.shortDescription,
-
     role: row.role,
-
     repositoryUrl: row.repositoryUrl,
-
     liveUrl: row.liveUrl,
-
     caseStudyVisibility: row.caseStudyVisibility,
-
     isFeatured: row.isFeatured,
-
     technologies: technologiesByProjectId.get(row.id) ?? [],
-
     cover: coverByProjectId.get(row.id) ?? null,
   }));
 
@@ -644,3 +470,15 @@ export async function getPublicHomePageData(): Promise<PublicHomePageData> {
     certifications: publicCertifications,
   };
 }
+
+const getCachedPublicHomePageData = createCachedQuery(
+  fetchPublicHomePageData,
+  ["public-home-page-data"],
+  {
+    tags: [PUBLIC_CACHE_TAGS.home, PUBLIC_CACHE_TAGS.projects, PUBLIC_CACHE_TAGS.site],
+  },
+);
+
+export const getPublicHomePageData = cache(async (): Promise<PublicHomePageData> => {
+  return getCachedPublicHomePageData();
+});
