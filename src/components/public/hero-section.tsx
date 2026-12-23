@@ -1,12 +1,12 @@
-// File: src/components/public/hero-section.tsx
 "use client";
 
 import Image from "next/image";
 import { ArrowUpRight, Download, Mail } from "lucide-react";
 
 import { usePublicI18n } from "@/components/public/public-i18n-provider";
-import { getInitials } from "@/features/public/home/utils";
+import { normalizeSocialLabel } from "@/features/public/home/formatters";
 import type { PublicProfile, PublicSocialLink } from "@/features/public/home/types";
+import { getInitials } from "@/features/public/home/utils";
 import type { LandingPageContent } from "@/features/public/site/landing-content";
 import { getEmailComposeHref } from "@/lib/contact-links";
 
@@ -48,16 +48,14 @@ export function HeroSection({ profile, socialLinks, content }: HeroSectionProps)
 
           <p className="hero-tagline">{headline}</p>
 
-          <p className="hero-intro" title={intro}>
-            {intro}
-          </p>
+          <p className="hero-intro">{intro}</p>
 
           <div className="hero-actions">
             <a
               href={primaryHref}
               title={primaryDescription}
               aria-label={`${primaryLabel}. ${primaryDescription}`}
-              className="portfolio-primary-button hero-action-primary"
+              className="portfolio-primary-button hero-action-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
             >
               {primaryLabel}
               <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -68,7 +66,7 @@ export function HeroSection({ profile, socialLinks, content }: HeroSectionProps)
               rel="noopener noreferrer"
               title={t("Buka Gmail untuk menulis email.")}
               aria-label={t("Kirim email untuk menghubungi saya")}
-              className="hero-action-secondary"
+              className="hero-action-secondary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
             >
               <Mail className="size-4" aria-hidden="true" />
               {t("Hubungi Saya")}
@@ -82,25 +80,30 @@ export function HeroSection({ profile, socialLinks, content }: HeroSectionProps)
                   href={profile.cvUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hero-social-link"
+                  className="hero-social-link rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
                   <Download className="size-3.5" aria-hidden="true" />
                   {t(content.cvCtaLabel)}
                   <ArrowUpRight className="size-3" aria-hidden="true" />
                 </a>
               ) : null}
-              {socialLinks.slice(0, 3).map((link) => (
-                <a
-                  key={link.id}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hero-social-link"
-                >
-                  {link.label}
-                  <ArrowUpRight className="size-3" aria-hidden="true" />
-                </a>
-              ))}
+              {socialLinks.slice(0, 3).map((link) => {
+                const label = normalizeSocialLabel(link.label, link.platform);
+
+                return (
+                  <a
+                    key={link.id}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${label} (buka di tab baru)`}
+                    className="hero-social-link rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+                  >
+                    {label}
+                    <ArrowUpRight className="size-3" aria-hidden="true" />
+                  </a>
+                );
+              })}
             </div>
           ) : null}
         </div>

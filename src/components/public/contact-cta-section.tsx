@@ -3,6 +3,7 @@
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 
 import { usePublicI18n } from "@/components/public/public-i18n-provider";
+import { normalizeSocialLabel } from "@/features/public/home/formatters";
 import type { PublicProfile, PublicSocialLink } from "@/features/public/home/types";
 import type { LandingPageContent } from "@/features/public/site/landing-content";
 import { getEmailComposeHref } from "@/lib/contact-links";
@@ -34,7 +35,7 @@ export function ContactCtaSection({ profile, socialLinks, content }: ContactCtaS
                   href={emailHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="contact-button"
+                  className="contact-button focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
                   <Mail className="size-4" aria-hidden="true" />
                   {buttonLabel}
@@ -47,12 +48,23 @@ export function ContactCtaSection({ profile, socialLinks, content }: ContactCtaS
               <div className="contact-social-group">
                 <p className="contact-social-label">{t(content.socialLabel)}</p>
                 <div className="contact-socials">
-                  {socialLinks.map((link) => (
-                    <a key={link.id} href={link.url} target="_blank" rel="noopener noreferrer">
-                      {link.label}
-                      <ArrowUpRight className="size-3" aria-hidden="true" />
-                    </a>
-                  ))}
+                  {socialLinks.map((link) => {
+                    const label = normalizeSocialLabel(link.label, link.platform);
+
+                    return (
+                      <a
+                        key={link.id}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${label} (buka di tab baru)`}
+                        className="rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+                      >
+                        {label}
+                        <ArrowUpRight className="size-3" aria-hidden="true" />
+                      </a>
+                    );
+                  })}
                   {profile.location ? (
                     <span>
                       <MapPin className="size-3.5" aria-hidden="true" />
@@ -60,7 +72,10 @@ export function ContactCtaSection({ profile, socialLinks, content }: ContactCtaS
                     </span>
                   ) : null}
                   {profile.phone ? (
-                    <a href={`tel:${profile.phone.replace(/[^\d+]/g, "")}`}>
+                    <a
+                      href={`tel:${profile.phone.replace(/[^\d+]/g, "")}`}
+                      className="rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+                    >
                       <Phone className="size-3.5" aria-hidden="true" />
                       {profile.phone}
                     </a>
