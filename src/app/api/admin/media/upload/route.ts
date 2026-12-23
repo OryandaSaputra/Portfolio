@@ -5,15 +5,20 @@ import { NextResponse } from "next/server";
 
 import { getMediaUploadRules, getUploadPathPrefix } from "@/features/admin/media/config";
 import { mediaUploadIntentSchema, type MediaUploadIntent } from "@/features/admin/media/validation";
-import { requireAdmin } from "@/server/auth/guards";
+import { requireAdminApi } from "@/server/auth/guards";
 import { db } from "@/server/db/client";
 import { certifications, profiles, projects } from "@/server/db/schema";
+import { AppError, extractAppError, NotFoundError, ValidationError } from "@/server/errors";
 
 export const runtime = "nodejs";
 
+const NO_STORE_HEADERS = {
+  "Cache-Control": "private, no-store, max-age=0",
+} as const;
+
 function parseClientPayload(clientPayload: string | null | undefined): MediaUploadIntent {
   if (!clientPayload) {
-    throw new Error("Tujuan pengunggahan tidak ditemukan.");
+    throw new ValidationError("Tujuan pengunggahan tidak ditemukan.");
   }
 
   let raw: unknown;
@@ -21,13 +26,13 @@ function parseClientPayload(clientPayload: string | null | undefined): MediaUplo
   try {
     raw = JSON.parse(clientPayload);
   } catch {
-    throw new Error("Tujuan pengunggahan tidak valid.");
+    throw new ValidationError("Tujuan pengunggahan tidak valid.");
   }
 
   const parsed = mediaUploadIntentSchema.safeParse(raw);
 
   if (!parsed.success) {
-    throw new Error("Tujuan pengunggahan tidak valid.");
+    throw new ValidationError("Tujuan pengunggahan tidak valid.");
   }
 
   return parsed.data;
@@ -43,7 +48,7 @@ async function assertTargetExists(intent: MediaUploadIntent): Promise<void> {
       .limit(1);
 
     if (!profile) {
-      throw new Error("Profil harus tersedia sebelum media dapat diunggah.");
+      throw new NotFoundError("Profil harus tersedia sebelum media dapat diunggah.");
     }
 
     return;
@@ -59,7 +64,7 @@ async function assertTargetExists(intent: MediaUploadIntent): Promise<void> {
       .limit(1);
 
     if (!certification) {
-      throw new Error("Data sertifikasi tidak ditemukan.");
+      throw new NotFoundError("Data sertifikasi tidak ditemukan.");
     }
 
     return;
@@ -74,74 +79,101 @@ async function assertTargetExists(intent: MediaUploadIntent): Promise<void> {
     .limit(1);
 
   if (!project) {
-    throw new Error("Data proyek tidak ditemukan.");
+    throw new NotFoundError("Data proyek tidak ditemukan.");
   }
 }
 
 function assertSafePathname(pathname: string, intent: MediaUploadIntent): void {
   const targetId = "targetId" in intent ? intent.targetId : undefined;
-
   const prefix = getUploadPathPrefix(intent.kind, targetId);
 
   if (
     !pathname.startsWith(prefix) ||
+    pathname.startsWith("/") ||
+    pathname.endsWith("/") ||
     pathname.includes("..") ||
+    pathname.includes("//") ||
     pathname.length > 500 ||
     !/^[a-zA-Z0-9/_\-.]+$/.test(pathname)
   ) {
-    throw new Error("Lokasi penyimpanan berkas tidak valid.");
+    throw new ValidationError("Lokasi penyimpanan berkas tidak valid.");
   }
 }
 
 export async function POST(request: Request): Promise<NextResponse> {
-  try {
-    const body = (await request.json()) as HandleUploadPresignedBody;
+  let body: HandleUploadPresignedBody;
 
+  try {
+    body = (await request.json()) as HandleUploadPresignedBody;
+  } catch {
+    return NextResponse.json(
+      {
+        error: "Payload permintaan tidak valid.",
+      },
+      {
+        status: 400,
+        headers: NO_STORE_HEADERS,
+      },
+    );
+  }
+
+  // Simpan AppError jika SDK @vercel/blob/client membungkus ulang error dari getSignedToken.
+  let capturedAppError: AppError | null = null;
+
+  try {
     const response = await handleUploadPresigned({
       body,
       request,
 
       getSignedToken: async (pathname, clientPayload) => {
-        // Pastikan hanya administrator yang dapat meminta URL upload.
-        await requireAdmin();
+        try {
+          // Pastikan hanya administrator terautentikasi yang dapat meminta URL upload.
+          await requireAdminApi();
 
-        // Validasi tujuan pengunggahan.
-        const intent = parseClientPayload(clientPayload);
+          // Validasi tujuan pengunggahan.
+          const intent = parseClientPayload(clientPayload);
 
-        // Pastikan data tujuan benar-benar tersedia di database.
-        await assertTargetExists(intent);
+          // Pastikan data tujuan benar-benar tersedia di database.
+          await assertTargetExists(intent);
 
-        // Pastikan file hanya dapat disimpan pada folder yang diizinkan.
-        assertSafePathname(pathname, intent);
+          // Pastikan file hanya dapat disimpan pada folder yang diizinkan.
+          assertSafePathname(pathname, intent);
 
-        const rules = getMediaUploadRules(intent.kind);
-        const allowedContentTypes = [...rules.allowedContentTypes];
+          const rules = getMediaUploadRules(intent.kind);
+          const allowedContentTypes = [...rules.allowedContentTypes];
 
-        // URL upload berlaku selama 15 menit.
-        const validUntil = Date.now() + 15 * 60 * 1000;
+          // URL upload berlaku selama 15 menit.
+          const validUntil = Date.now() + 15 * 60 * 1000;
 
-        // Buat signed token menggunakan autentikasi OIDC Vercel.
-        const token = await issueSignedToken({
-          pathname,
-          operations: ["put"],
-          allowedContentTypes,
-          maximumSizeInBytes: rules.maximumSizeInBytes,
-          validUntil,
-        });
-
-        return {
-          token,
-
-          // Batasan diterapkan pada URL upload yang diberikan kepada browser.
-          urlOptions: {
+          // Buat signed token menggunakan autentikasi OIDC Vercel.
+          const token = await issueSignedToken({
+            pathname,
+            operations: ["put"],
             allowedContentTypes,
             maximumSizeInBytes: rules.maximumSizeInBytes,
             validUntil,
-            addRandomSuffix: true,
-            allowOverwrite: false,
-            cacheControlMaxAge: 31_536_000,
-          },
-        };
+          });
+
+          return {
+            token,
+            urlOptions: {
+              allowedContentTypes,
+              maximumSizeInBytes: rules.maximumSizeInBytes,
+              validUntil,
+              addRandomSuffix: true,
+              allowOverwrite: false,
+              cacheControlMaxAge: 31_536_000,
+            },
+          };
+        } catch (innerError) {
+          const appError = extractAppError(innerError);
+
+          if (appError) {
+            capturedAppError = appError;
+          }
+
+          throw innerError;
+        }
       },
 
       onUploadCompleted: async () => {
@@ -154,8 +186,23 @@ export async function POST(request: Request): Promise<NextResponse> {
       },
     });
 
-    return NextResponse.json(response);
+    return NextResponse.json(response, { headers: NO_STORE_HEADERS });
   } catch (error) {
+    const appError = capturedAppError ?? extractAppError(error);
+
+    if (appError) {
+      return NextResponse.json(
+        {
+          error: appError.message,
+          code: appError.code,
+        },
+        {
+          status: appError.statusCode,
+          headers: NO_STORE_HEADERS,
+        },
+      );
+    }
+
     console.error("Otorisasi pengunggahan media gagal.", error);
 
     return NextResponse.json(
@@ -164,6 +211,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       },
       {
         status: 400,
+        headers: NO_STORE_HEADERS,
       },
     );
   }
