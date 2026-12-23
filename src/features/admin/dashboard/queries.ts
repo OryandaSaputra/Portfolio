@@ -1,11 +1,12 @@
 import "server-only";
 
-import { count, eq } from "drizzle-orm";
+import { count } from "drizzle-orm";
 import { cache } from "react";
 
 import { db } from "@/server/db/client";
 import {
   certifications,
+  contactMessages,
   experiences,
   organizationExperiences,
   profiles,
@@ -16,25 +17,25 @@ import {
 export type AdminDashboardSummary = {
   totalProjects: number;
   publishedProjects: number;
+  draftProjects: number;
+  hiddenProjects: number;
   totalExperiences: number;
   totalSkills: number;
   totalCertifications: number;
   totalOrganizations: number;
+  totalMessages: number;
+  unreadMessages: number;
   profileConfigured: boolean;
 };
 
-function readCount(
-  result: Array<{
-    value: number;
-  }>,
-): number {
+function readCount(result: Array<{ value: number }>): number {
   return result[0]?.value ?? 0;
 }
 
 export const getAdminDashboardSummary = cache(async (): Promise<AdminDashboardSummary> => {
   const [
-    totalProjectsResult,
-    publishedProjectsResult,
+    projectStatusRows,
+    messageStatusRows,
     totalExperiencesResult,
     totalSkillsResult,
     totalCertificationsResult,
@@ -43,16 +44,19 @@ export const getAdminDashboardSummary = cache(async (): Promise<AdminDashboardSu
   ] = await Promise.all([
     db
       .select({
-        value: count(),
+        status: projects.status,
+        total: count(),
       })
-      .from(projects),
+      .from(projects)
+      .groupBy(projects.status),
 
     db
       .select({
-        value: count(),
+        status: contactMessages.status,
+        total: count(),
       })
-      .from(projects)
-      .where(eq(projects.status, "published")),
+      .from(contactMessages)
+      .groupBy(contactMessages.status),
 
     db
       .select({
@@ -86,13 +90,35 @@ export const getAdminDashboardSummary = cache(async (): Promise<AdminDashboardSu
       .limit(1),
   ]);
 
+  let publishedProjects = 0;
+  let draftProjects = 0;
+  let hiddenProjects = 0;
+
+  for (const row of projectStatusRows) {
+    if (row.status === "published") publishedProjects = row.total;
+    if (row.status === "draft") draftProjects = row.total;
+    if (row.status === "hidden") hiddenProjects = row.total;
+  }
+
+  let totalMessages = 0;
+  let unreadMessages = 0;
+
+  for (const row of messageStatusRows) {
+    totalMessages += row.total;
+    if (row.status === "unread") unreadMessages = row.total;
+  }
+
   return {
-    totalProjects: readCount(totalProjectsResult),
-    publishedProjects: readCount(publishedProjectsResult),
+    totalProjects: publishedProjects + draftProjects + hiddenProjects,
+    publishedProjects,
+    draftProjects,
+    hiddenProjects,
     totalExperiences: readCount(totalExperiencesResult),
     totalSkills: readCount(totalSkillsResult),
     totalCertifications: readCount(totalCertificationsResult),
     totalOrganizations: readCount(totalOrganizationsResult),
+    totalMessages,
+    unreadMessages,
     profileConfigured: profileResult.length > 0,
   };
 });

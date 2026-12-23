@@ -29,10 +29,10 @@ export type AdminNavigationGroup = {
 
 export const ADMIN_NAVIGATION_GROUPS: AdminNavigationGroup[] = [
   {
-    label: "Overview",
+    label: "Ringkasan",
     items: [
       {
-        label: "Dashboard",
+        label: "Dasbor",
         href: "/admin/dashboard",
         icon: LayoutDashboard,
         available: true,
@@ -40,46 +40,46 @@ export const ADMIN_NAVIGATION_GROUPS: AdminNavigationGroup[] = [
     ],
   },
   {
-    label: "Portfolio Content",
+    label: "Konten Portofolio",
     items: [
       {
-        label: "Profile",
+        label: "Profil",
         href: "/admin/profile",
         icon: UserRound,
         available: true,
       },
       {
-        label: "Landing Page Content",
+        label: "Konten Landing Page",
         href: "/admin/landing-page",
         icon: PanelsTopLeft,
         available: true,
       },
       {
-        label: "Experience",
+        label: "Pengalaman Kerja",
         href: "/admin/experience",
         icon: BriefcaseBusiness,
         available: true,
       },
       {
-        label: "Organizations",
+        label: "Organisasi",
         href: "/admin/organizations",
         icon: UsersRound,
         available: true,
       },
       {
-        label: "Education",
+        label: "Pendidikan",
         href: "/admin/education",
         icon: GraduationCap,
         available: true,
       },
       {
-        label: "Skills",
+        label: "Keahlian",
         href: "/admin/skills",
         icon: Sparkles,
         available: true,
       },
       {
-        label: "Projects",
+        label: "Proyek",
         href: "/admin/projects",
         icon: FolderKanban,
         available: true,
@@ -93,19 +93,18 @@ export const ADMIN_NAVIGATION_GROUPS: AdminNavigationGroup[] = [
     ],
   },
   {
-    label: "Communication",
+    label: "Komunikasi",
     items: [
       {
-        label: "Messages",
+        label: "Pesan Masuk",
         href: "/admin/messages",
         icon: Mail,
-        available: false,
-        availabilityLabel: "Stage 12",
+        available: true,
       },
     ],
   },
   {
-    label: "System",
+    label: "Sistem",
     items: [
       {
         label: "Media",
@@ -114,7 +113,7 @@ export const ADMIN_NAVIGATION_GROUPS: AdminNavigationGroup[] = [
         available: true,
       },
       {
-        label: "Settings",
+        label: "Pengaturan",
         href: "/admin/settings",
         icon: Settings,
         available: true,
@@ -126,35 +125,35 @@ export const ADMIN_NAVIGATION_GROUPS: AdminNavigationGroup[] = [
 const ADMIN_PAGE_TITLES = [
   {
     prefix: "/admin/dashboard",
-    title: "Dashboard",
+    title: "Dasbor",
   },
   {
     prefix: "/admin/profile",
-    title: "Profile",
+    title: "Profil",
   },
   {
     prefix: "/admin/landing-page",
-    title: "Landing Page Content",
+    title: "Konten Landing Page",
   },
   {
     prefix: "/admin/experience",
-    title: "Experience",
+    title: "Pengalaman Kerja",
   },
   {
     prefix: "/admin/organizations",
-    title: "Organizations",
+    title: "Organisasi",
   },
   {
     prefix: "/admin/education",
-    title: "Education",
+    title: "Pendidikan",
   },
   {
     prefix: "/admin/skills",
-    title: "Skills",
+    title: "Keahlian",
   },
   {
     prefix: "/admin/projects",
-    title: "Projects",
+    title: "Proyek",
   },
   {
     prefix: "/admin/certifications",
@@ -162,7 +161,7 @@ const ADMIN_PAGE_TITLES = [
   },
   {
     prefix: "/admin/messages",
-    title: "Messages",
+    title: "Pesan Masuk",
   },
   {
     prefix: "/admin/media",
@@ -170,7 +169,7 @@ const ADMIN_PAGE_TITLES = [
   },
   {
     prefix: "/admin/settings",
-    title: "Settings",
+    title: "Pengaturan",
   },
 ] as const;
 
@@ -179,5 +178,5 @@ export function getAdminPageTitle(pathname: string): string {
     ({ prefix }) => pathname === prefix || pathname.startsWith(`${prefix}/`),
   );
 
-  return match?.title ?? "Administration";
+  return match?.title ?? "Administrasi";
 }
