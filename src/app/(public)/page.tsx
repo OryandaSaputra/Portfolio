@@ -2,22 +2,23 @@ import type { Metadata } from "next";
 import { Fragment, type ReactNode } from "react";
 
 import { AboutSection } from "@/components/public/about-section";
-import { PublicI18nProvider } from "@/components/public/public-i18n-provider";
-import { ProfileSetupNotice } from "@/components/public/profile-setup-notice";
 import { CertificationsSection } from "@/components/public/certifications-section";
 import { ContactCtaSection } from "@/components/public/contact-cta-section";
 import { EducationSection } from "@/components/public/education-section";
 import { ExperienceSection } from "@/components/public/experience-section";
 import { FeaturedProjectsSection } from "@/components/public/featured-projects-section";
 import { HeroSection } from "@/components/public/hero-section";
+import { ProfileSetupNotice } from "@/components/public/profile-setup-notice";
 import { PublicFooter } from "@/components/public/public-footer";
 import { PublicHeader } from "@/components/public/public-header";
+import { PublicI18nProvider } from "@/components/public/public-i18n-provider";
 import { ScrollReveal } from "@/components/public/scroll-reveal";
 import { SkillsSection } from "@/components/public/skills-section";
 import { getPublicHomePageData } from "@/features/public/home/queries";
 import type { PublicNavigationItem } from "@/features/public/home/types";
-import { getPublicSiteSeoSettings } from "@/features/public/site/queries";
 import type { LandingSectionKey } from "@/features/public/site/landing-content";
+import { getPublicSiteSeoSettings } from "@/features/public/site/queries";
+import { getSiteUrl } from "@/server/env";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +29,9 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { absolute: seo.title },
     description: seo.description,
     applicationName: seo.siteName,
+    alternates: {
+      canonical: "/",
+    },
     openGraph: {
       title: seo.title,
       description: seo.description,
@@ -37,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
       url: "/",
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: seo.title,
       description: seo.description,
     },
@@ -165,18 +169,24 @@ export default async function PublicHomePage() {
     ) : null,
   };
 
+  const knowsAbout = Array.from(
+    new Set(data.skillCategories.flatMap((category) => category.skills.map((skill) => skill.name))),
+  ).slice(0, 15);
+
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: profile.fullName,
     jobTitle: profile.professionalTitle,
     description: profile.shortIntroduction ?? profile.careerFocus ?? undefined,
+    image: profile.profileImageUrl ?? undefined,
     email: `mailto:${profile.email}`,
     address: profile.location
       ? { "@type": "PostalAddress", addressLocality: profile.location }
       : undefined,
-    url: process.env.NEXT_PUBLIC_SITE_URL,
+    url: getSiteUrl(),
     sameAs: data.socialLinks.map((link) => link.url),
+    knowsAbout: knowsAbout.length > 0 ? knowsAbout : undefined,
   };
 
   return (
