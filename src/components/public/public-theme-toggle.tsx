@@ -35,7 +35,11 @@ export function PublicThemeToggle() {
       aria-pressed={isDark}
       title={isDark ? "Beralih ke tema terang" : "Beralih ke tema gelap"}
     >
-      {isDark ? <Sun className="size-4" aria-hidden="true" /> : <Moon className="size-4" aria-hidden="true" />}
+      {isDark ? (
+        <Sun className="size-4" aria-hidden="true" />
+      ) : (
+        <Moon className="size-4" aria-hidden="true" />
+      )}
     </button>
   );
 }

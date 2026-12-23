@@ -68,8 +68,7 @@ export async function updateOrganizationAction(
       .where(eq(organizationExperiences.id, id))
       .returning({ id: organizationExperiences.id });
 
-    if (updated.length === 0)
-      return { ok: false, message: "Organization experience not found." };
+    if (updated.length === 0) return { ok: false, message: "Organization experience not found." };
     revalidateOrganizationPaths();
     return { ok: true, message: "Organization experience updated successfully." };
   } catch (error) {
@@ -89,8 +88,7 @@ export async function deleteOrganizationAction(id: string): Promise<AdminMutatio
       .where(eq(organizationExperiences.id, id))
       .returning({ id: organizationExperiences.id });
 
-    if (deleted.length === 0)
-      return { ok: false, message: "Organization experience not found." };
+    if (deleted.length === 0) return { ok: false, message: "Organization experience not found." };
     revalidateOrganizationPaths();
     return { ok: true, message: "Organization experience deleted successfully." };
   } catch (error) {

@@ -30,8 +30,12 @@ export function ProjectCaseStudyContent({ project }: ProjectCaseStudyContentProp
         </h2>
         <p className="mt-3 text-sm leading-7 text-muted-foreground">
           {isLimited
-            ? t("Proyek ini ditampilkan dengan informasi terbatas. Hanya informasi yang aman untuk dipublikasikan yang tersedia.")
-            : t("Uraian terstruktur mengenai latar belakang, tantangan, pendekatan, penerapan, dan pembelajaran dari proyek ini.")}
+            ? t(
+                "Proyek ini ditampilkan dengan informasi terbatas. Hanya informasi yang aman untuk dipublikasikan yang tersedia.",
+              )
+            : t(
+                "Uraian terstruktur mengenai latar belakang, tantangan, pendekatan, penerapan, dan pembelajaran dari proyek ini.",
+              )}
         </p>
         {project.keyFeatures.length > 0 ? (
           <div className="mt-6 border-t border-border pt-5">

@@ -68,7 +68,11 @@ export function CertificationsSection({ certifications, content }: Certification
           </p>
         </div>
 
-        <div className="mt-7 flex flex-wrap items-center gap-2" role="group" aria-label="Filter kategori dokumen">
+        <div
+          className="mt-7 flex flex-wrap items-center gap-2"
+          role="group"
+          aria-label="Filter kategori dokumen"
+        >
           {filters.map((filter) => {
             const isActive = activeCategory === filter.value;
             const count =
@@ -127,8 +131,8 @@ export function CertificationsSection({ certifications, content }: Certification
                           </span>
                         ) : null}
                       </div>
-                      <p className="mt-2 eyebrow text-muted-foreground">{certification.issuer}</p>
-                      <h3 className="mt-1.5 font-display text-xl font-medium leading-snug text-foreground sm:text-2xl">
+                      <p className="eyebrow mt-2 text-muted-foreground">{certification.issuer}</p>
+                      <h3 className="mt-1.5 font-display text-xl leading-snug font-medium text-foreground sm:text-2xl">
                         {t(certification.name)}
                       </h3>
                       <p className="mt-2 text-xs leading-5 text-muted-foreground">
@@ -175,7 +179,9 @@ export function CertificationsSection({ certifications, content }: Certification
                         href={certification.credentialUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        title={t("Buka halaman resmi penerbit untuk memeriksa keabsahan sertifikat.")}
+                        title={t(
+                          "Buka halaman resmi penerbit untuk memeriksa keabsahan sertifikat.",
+                        )}
                         aria-label={t("Verifikasi sertifikat {name} pada situs penerbit").replace(
                           "{name}",
                           certification.name,
@@ -196,7 +202,8 @@ export function CertificationsSection({ certifications, content }: Certification
           </div>
         ) : (
           <p className="mt-5 rounded-xl border border-dashed border-border px-5 py-8 text-center text-sm text-muted-foreground">
-            Belum ada {activeCategory === "sertifikat" ? "sertifikat" : "sertifikasi"} yang ditampilkan.
+            Belum ada {activeCategory === "sertifikat" ? "sertifikat" : "sertifikasi"} yang
+            ditampilkan.
           </p>
         )}
       </div>

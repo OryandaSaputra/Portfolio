@@ -77,7 +77,6 @@ export async function getPublicHomePageData(): Promise<PublicHomePageData> {
 
         siteTagline: siteSettings.siteTagline,
 
-
         contactFormEnabled: siteSettings.contactFormEnabled,
 
         defaultSeoTitle: siteSettings.defaultSeoTitle,

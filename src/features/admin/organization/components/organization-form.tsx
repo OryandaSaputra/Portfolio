@@ -102,9 +102,7 @@ export function OrganizationForm({ mode, organizationId, defaultValues }: Organi
             />
 
             <span>
-              <span className="block text-sm font-medium">
-                This organization role is ongoing
-              </span>
+              <span className="block text-sm font-medium">This organization role is ongoing</span>
 
               <span className="mt-1 block text-xs text-muted-foreground">
                 An ongoing position cannot have an end date.

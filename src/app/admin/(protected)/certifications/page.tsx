@@ -8,7 +8,10 @@ import { AdminPageHeader } from "@/features/admin/components/admin-page-header";
 import { DeleteRecordButton } from "@/features/admin/components/delete-record-button";
 import { deleteCertificationAction } from "@/features/admin/certifications/actions";
 import { getAdminCertifications } from "@/features/admin/certifications/queries";
-import { CREDENTIAL_CATEGORY_LABELS, type CredentialCategory } from "@/features/certifications/categories";
+import {
+  CREDENTIAL_CATEGORY_LABELS,
+  type CredentialCategory,
+} from "@/features/certifications/categories";
 
 function certificationStatusLabel(status: string): string {
   const labels: Record<string, string> = {
@@ -87,7 +90,9 @@ export default async function AdminCertificationsPage() {
                     <div className="mt-3 space-y-1 text-sm text-muted-foreground">
                       <p>Diterbitkan: {certification.issueDate ?? "Tidak dicantumkan"}</p>
 
-                      <p>Berlaku sampai: {certification.expirationDate ?? "Tidak ada tanggal akhir"}</p>
+                      <p>
+                        Berlaku sampai: {certification.expirationDate ?? "Tidak ada tanggal akhir"}
+                      </p>
 
                       {certification.credentialId ? (
                         <p>ID kredensial: {certification.credentialId}</p>

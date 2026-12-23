@@ -20,8 +20,14 @@ export function SkillsSection({ categories, content }: SkillsSectionProps) {
     <section id="expertise" className="editorial-section skills-section">
       <div className="editorial-container skills-layout">
         <div className="skills-intro">
-          <SectionHeading eyebrow={t(content.eyebrow)} index={t(content.index)} title={t(content.title)} />
-          <p className="mt-5 max-w-sm text-sm leading-7 text-muted-foreground">{t(content.description)}</p>
+          <SectionHeading
+            eyebrow={t(content.eyebrow)}
+            index={t(content.index)}
+            title={t(content.title)}
+          />
+          <p className="mt-5 max-w-sm text-sm leading-7 text-muted-foreground">
+            {t(content.description)}
+          </p>
         </div>
 
         <div className="skills-grid">
@@ -32,7 +38,9 @@ export function SkillsSection({ categories, content }: SkillsSectionProps) {
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </div>
               <h3>{t(category.name)}</h3>
-              <p className="skill-count">{category.skills.length} {t("keahlian")}</p>
+              <p className="skill-count">
+                {category.skills.length} {t("keahlian")}
+              </p>
               <div className="skill-tags">
                 {category.skills.map((skill) => (
                   <span key={skill.id}>{t(skill.name)}</span>

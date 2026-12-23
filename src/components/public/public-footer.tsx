@@ -30,7 +30,8 @@ export function PublicFooter({
       <div className="editorial-container public-footer-inner">
         <div>
           <a href={backToTopHref} className="public-footer-brand">
-            {brandName}<span>.</span>
+            {brandName}
+            <span>.</span>
           </a>
           {siteTagline ? <p className="public-footer-tagline">{t(siteTagline)}</p> : null}
         </div>
@@ -38,12 +39,20 @@ export function PublicFooter({
           <div className="public-footer-socials">
             {socialLinks.slice(0, 5).map((link) => (
               <a key={link.id} href={link.url} target="_blank" rel="noopener noreferrer">
-                {link.label}<ArrowUpRight className="size-3" aria-hidden="true" />
+                {link.label}
+                <ArrowUpRight className="size-3" aria-hidden="true" />
               </a>
             ))}
           </div>
-          <p>© {new Date().getFullYear()} {brandName}. {t("Seluruh hak dilindungi.")}</p>
-          <a href={backToTopHref} className="back-to-top" aria-label={t("Kembali ke bagian atas")} title={t("Kembali ke bagian atas")}>
+          <p>
+            © {new Date().getFullYear()} {brandName}. {t("Seluruh hak dilindungi.")}
+          </p>
+          <a
+            href={backToTopHref}
+            className="back-to-top"
+            aria-label={t("Kembali ke bagian atas")}
+            title={t("Kembali ke bagian atas")}
+          >
             <ArrowUp className="size-4" aria-hidden="true" />
           </a>
         </div>

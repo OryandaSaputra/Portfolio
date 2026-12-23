@@ -56,8 +56,9 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
         <CardHeader>
           <CardTitle>Hero & Primary Actions</CardTitle>
           <CardDescription>
-            Configure the professional headline, introduction, and button copy shown in the homepage hero. Manage the
-            name, professional title, photo, and longer biography in the Profile and Media sections.
+            Configure the professional headline, introduction, and button copy shown in the homepage
+            hero. Manage the name, professional title, photo, and longer biography in the Profile
+            and Media sections.
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-5 md:grid-cols-2">
@@ -78,11 +79,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
               error={errors.hero?.introduction?.message}
               hint="Keep this concise. Explain the type of solutions you build and the value they support."
             >
-              <Textarea
-                id="hero-introduction"
-                rows={3}
-                {...register("hero.introduction")}
-              />
+              <Textarea id="hero-introduction" rows={3} {...register("hero.introduction")} />
             </Field>
           </div>
           <Field
@@ -272,14 +269,14 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
         visibleLabel="Show About Section"
       >
         <div className="grid gap-5 md:grid-cols-2">
-          <Field label="Eyebrow Label" htmlFor="about-eyebrow" error={errors.about?.eyebrow?.message}>
+          <Field
+            label="Eyebrow Label"
+            htmlFor="about-eyebrow"
+            error={errors.about?.eyebrow?.message}
+          >
             <Input id="about-eyebrow" {...register("about.eyebrow")} />
           </Field>
-          <Field
-            label="Section Index"
-            htmlFor="about-index"
-            error={errors.about?.index?.message}
-          >
+          <Field label="Section Index" htmlFor="about-index" error={errors.about?.index?.message}>
             <Input id="about-index" {...register("about.index")} />
           </Field>
           <div className="md:col-span-2">
@@ -460,11 +457,7 @@ export function LandingPageForm({ defaultValues }: LandingPageFormProps) {
           >
             <Input id="skills-eyebrow" {...register("skills.eyebrow")} />
           </Field>
-          <Field
-            label="Section Index"
-            htmlFor="skills-index"
-            error={errors.skills?.index?.message}
-          >
+          <Field label="Section Index" htmlFor="skills-index" error={errors.skills?.index?.message}>
             <Input id="skills-index" {...register("skills.index")} />
           </Field>
           <div className="md:col-span-2">

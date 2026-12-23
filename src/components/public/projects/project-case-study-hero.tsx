@@ -89,7 +89,8 @@ export function ProjectCaseStudyHero({ project }: ProjectCaseStudyHeroProps) {
                     title={t("Buka hasil proyek secara langsung pada tab baru.")}
                     className="portfolio-primary-button inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-xs font-semibold"
                   >
-                    {t("Kunjungi situs proyek")} <ArrowUpRight className="size-4" aria-hidden="true" />
+                    {t("Kunjungi situs proyek")}{" "}
+                    <ArrowUpRight className="size-4" aria-hidden="true" />
                   </a>
                 ) : null}
                 {project.repositoryUrl ? (

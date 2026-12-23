@@ -55,7 +55,6 @@ Seluruh konten publik ditampilkan dalam Bahasa Indonesia. Tidak ada preferensi b
 
 Messages inbox belum diimplementasikan. Menu Messages tetap disabled dan tautan kontak publik saat ini mengarahkan pengunjung ke aplikasi email mereka.
 
-
 ## 8. Hero copy dan studi kasus proyek
 
 - Headline dan introduction Hero dapat diubah melalui **Landing Page Content → Hero & Primary Actions**.
@@ -64,7 +63,6 @@ Messages inbox belum diimplementasikan. Menu Messages tetap disabled dan tautan 
 - Isi kontribusi pribadi, tanggal, URL demo, repository, dan hasil proyek hanya dengan informasi yang dapat diverifikasi.
 - Lihat `CONTENT-UPDATE-GUIDE.md` untuk copy yang disarankan dan panduan pengisian.
 - Seed script melindungi record yang sudah ada dengan `onConflictDoNothing()`. Untuk database yang sudah berisi data, lakukan perubahan melalui Admin CMS; menjalankan seed ulang tidak akan menimpa record lama.
-
 
 ## 9. Kategori proyek dan kredensial
 

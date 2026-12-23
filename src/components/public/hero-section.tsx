@@ -24,9 +24,9 @@ export function HeroSection({ profile, socialLinks, content }: HeroSectionProps)
   const headline = t(content.headline);
   const intro = t(
     content.introduction ||
-    profile.shortIntroduction ||
-    profile.careerFocus ||
-    profile.professionalTitle,
+      profile.shortIntroduction ||
+      profile.careerFocus ||
+      profile.professionalTitle,
   );
   const emailHref = getEmailComposeHref(profile.email);
 

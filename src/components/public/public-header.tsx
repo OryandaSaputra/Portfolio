@@ -87,14 +87,12 @@ export function PublicHeader({
         const section =
           document.getElementById(sectionId) ??
           (sectionId === "credentials"
-            ? document.getElementById("education") ?? document.getElementById("certifications")
+            ? (document.getElementById("education") ?? document.getElementById("certifications"))
             : null);
 
         return section ? { href: item.href, section } : null;
       })
-      .filter(
-        (target): target is { href: string; section: HTMLElement } => target !== null,
-      );
+      .filter((target): target is { href: string; section: HTMLElement } => target !== null);
 
     if (sectionTargets.length === 0) {
       scheduleUpdate(() => setActiveHref(""));
@@ -162,20 +160,27 @@ export function PublicHeader({
           </span>
         </a>
 
-        <nav aria-label={t("Navigasi utama")} className="hidden items-center gap-3 lg:flex 2xl:gap-5">
+        <nav
+          aria-label={t("Navigasi utama")}
+          className="hidden items-center gap-3 lg:flex 2xl:gap-5"
+        >
           {items.map((item) => (
             <a
               key={item.href}
               href={item.href}
               title={`${t("Buka bagian")} ${t(item.label)}.`}
               aria-current={activeHref === item.href ? "location" : undefined}
-              className={`group relative py-2 text-[0.76rem] font-medium whitespace-nowrap transition-colors focus-visible:outline-none ${activeHref === item.href ? "text-foreground" : "text-muted-foreground hover:text-foreground"
-                }`}
+              className={`group relative py-2 text-[0.76rem] font-medium whitespace-nowrap transition-colors focus-visible:outline-none ${
+                activeHref === item.href
+                  ? "text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
             >
               {t(item.label)}
               <span
-                className={`absolute inset-x-0 -bottom-0.5 h-px origin-left bg-primary transition-transform duration-200 ${activeHref === item.href ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-                  }`}
+                className={`absolute inset-x-0 -bottom-0.5 h-px origin-left bg-primary transition-transform duration-200 ${
+                  activeHref === item.href ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                }`}
               />
             </a>
           ))}
@@ -228,8 +233,11 @@ export function PublicHeader({
                 key={item.href}
                 href={item.href}
                 aria-current={activeHref === item.href ? "location" : undefined}
-                className={`flex min-h-11 items-center justify-between border-b border-border/70 py-2 text-sm transition-colors focus-visible:outline-none ${activeHref === item.href ? "font-semibold text-primary" : "text-foreground hover:text-primary"
-                  }`}
+                className={`flex min-h-11 items-center justify-between border-b border-border/70 py-2 text-sm transition-colors focus-visible:outline-none ${
+                  activeHref === item.href
+                    ? "font-semibold text-primary"
+                    : "text-foreground hover:text-primary"
+                }`}
                 onClick={() => setMobileOpen(false)}
               >
                 <span>{t(item.label)}</span>

@@ -30,7 +30,12 @@ export function ContactCtaSection({ profile, socialLinks, content }: ContactCtaS
             <p>{t(content.description)}</p>
             <div className="contact-actions">
               <div className="contact-button-wrap">
-                <a href={emailHref} target="_blank" rel="noopener noreferrer" className="contact-button">
+                <a
+                  href={emailHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-button"
+                >
                   <Mail className="size-4" aria-hidden="true" />
                   {buttonLabel}
                   <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -42,20 +47,24 @@ export function ContactCtaSection({ profile, socialLinks, content }: ContactCtaS
               <div className="contact-social-group">
                 <p className="contact-social-label">{t(content.socialLabel)}</p>
                 <div className="contact-socials">
-                {socialLinks.map((link) => (
-                  <a key={link.id} href={link.url} target="_blank" rel="noopener noreferrer">
-                    {link.label}
-                    <ArrowUpRight className="size-3" aria-hidden="true" />
-                  </a>
-                ))}
-                {profile.location ? (
-                  <span><MapPin className="size-3.5" aria-hidden="true" />{profile.location}</span>
-                ) : null}
-                {profile.phone ? (
-                  <a href={`tel:${profile.phone.replace(/[^\d+]/g, "")}`}>
-                    <Phone className="size-3.5" aria-hidden="true" />{profile.phone}
-                  </a>
-                ) : null}
+                  {socialLinks.map((link) => (
+                    <a key={link.id} href={link.url} target="_blank" rel="noopener noreferrer">
+                      {link.label}
+                      <ArrowUpRight className="size-3" aria-hidden="true" />
+                    </a>
+                  ))}
+                  {profile.location ? (
+                    <span>
+                      <MapPin className="size-3.5" aria-hidden="true" />
+                      {profile.location}
+                    </span>
+                  ) : null}
+                  {profile.phone ? (
+                    <a href={`tel:${profile.phone.replace(/[^\d+]/g, "")}`}>
+                      <Phone className="size-3.5" aria-hidden="true" />
+                      {profile.phone}
+                    </a>
+                  ) : null}
                 </div>
               </div>
             </div>

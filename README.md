@@ -37,28 +37,28 @@ Before running migrations or provisioning an admin account, configure `DATABASE_
 
 ## Environment variables
 
-| Variable | Purpose | Required |
-|---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Canonical public website URL | Yes |
-| `DATABASE_URL` | Pooled Neon connection for runtime queries | Yes |
-| `DATABASE_URL_DIRECT` | Direct Neon connection for migrations and admin provisioning | For database maintenance |
-| `AUTH_SESSION_SECRET` | HMAC secret for session tokens and login-throttling identifiers | Yes |
-| `BLOB_READ_WRITE_TOKEN` | Server-side Vercel Blob upload and cleanup | For media operations |
+| Variable                | Purpose                                                         | Required                 |
+| ----------------------- | --------------------------------------------------------------- | ------------------------ |
+| `NEXT_PUBLIC_SITE_URL`  | Canonical public website URL                                    | Yes                      |
+| `DATABASE_URL`          | Pooled Neon connection for runtime queries                      | Yes                      |
+| `DATABASE_URL_DIRECT`   | Direct Neon connection for migrations and admin provisioning    | For database maintenance |
+| `AUTH_SESSION_SECRET`   | HMAC secret for session tokens and login-throttling identifiers | Yes                      |
+| `BLOB_READ_WRITE_TOKEN` | Server-side Vercel Blob upload and cleanup                      | For media operations     |
 
 Never commit `.env.local`, database URLs, tokens, or passwords.
 
 ## Useful scripts
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Start the local development server |
-| `npm run build` | Create a production build |
-| `npm run start` | Start the production server locally |
-| `npm run check` | Run formatting, ESLint, TypeScript, and production build checks |
-| `npm run db:check` | Check the Drizzle migration journal |
-| `npm run db:migrate` | Apply pending database migrations |
-| `npm run db:verify` | Verify basic Neon connectivity and Drizzle query execution |
-| `npm run auth:provision` | Create the single admin account if one does not exist |
+| Command                  | Description                                                     |
+| ------------------------ | --------------------------------------------------------------- |
+| `npm run dev`            | Start the local development server                              |
+| `npm run build`          | Create a production build                                       |
+| `npm run start`          | Start the production server locally                             |
+| `npm run check`          | Run formatting, ESLint, TypeScript, and production build checks |
+| `npm run db:check`       | Check the Drizzle migration journal                             |
+| `npm run db:migrate`     | Apply pending database migrations                               |
+| `npm run db:verify`      | Verify basic Neon connectivity and Drizzle query execution      |
+| `npm run auth:provision` | Create the single admin account if one does not exist           |
 
 ## Documentation
 
@@ -91,7 +91,6 @@ drizzle/               PostgreSQL schema migrations and snapshots
 - Konten portofolio disimpan sebagai data CMS. Perubahan konten publik dilakukan melalui panel administrasi.
 - The Messages inbox is not implemented yet. The corresponding admin navigation item remains disabled. The existing `contact_messages` table is retained for a future implementation.
 - Migration `0003_project_and_credential_categories.sql` adds project and credential categories and changes the website language default to Indonesian. No new runtime dependency is required.
-
 
 ## Penyesuaian Portofolio Terbaru
 

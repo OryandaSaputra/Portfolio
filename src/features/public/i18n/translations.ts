@@ -2,13 +2,13 @@ export type PublicLanguage = "id" | "en";
 
 const ENGLISH: Record<string, string> = {
   // Navigation and shared controls
-  "Beranda": "Home",
-  "Proyek": "Projects",
-  "Tentang": "About",
-  "Pengalaman": "Experience",
-  "Keahlian": "Skills",
+  Beranda: "Home",
+  Proyek: "Projects",
+  Tentang: "About",
+  Pengalaman: "Experience",
+  Keahlian: "Skills",
   "Pendidikan & Sertifikasi": "Education & Certifications",
-  "Kontak": "Contact",
+  Kontak: "Contact",
   "Hubungi Saya": "Contact Me",
   "Kirim Pesan": "Send a Message",
   "Kirim Email": "Send an Email",
@@ -41,59 +41,78 @@ const ENGLISH: Record<string, string> = {
   "Kirim email untuk menghubungi saya": "Send me an email",
   "Buka Gmail untuk menulis email.": "Open Gmail to compose an email.",
   "Buka aplikasi email untuk mengirim pesan.": "Open your email application to send a message.",
-  "Buka aplikasi email dengan alamat tujuan yang sudah disiapkan.": "Open your email application with the recipient address ready.",
+  "Buka aplikasi email dengan alamat tujuan yang sudah disiapkan.":
+    "Open your email application with the recipient address ready.",
   "Buka dokumen daftar riwayat hidup dalam format PDF.": "Open the résumé document in PDF format.",
-  "Lihat atau unduh daftar riwayat hidup dalam format PDF": "View or download my résumé in PDF format",
-  "Hubungi saya untuk pertanyaan atau peluang kerja sama.": "Contact me for inquiries or collaboration opportunities.",
-  "Hubungi saya melalui email untuk pertanyaan atau peluang kerja sama.": "Email me with questions or collaboration opportunities.",
+  "Lihat atau unduh daftar riwayat hidup dalam format PDF":
+    "View or download my résumé in PDF format",
+  "Hubungi saya untuk pertanyaan atau peluang kerja sama.":
+    "Contact me for inquiries or collaboration opportunities.",
+  "Hubungi saya melalui email untuk pertanyaan atau peluang kerja sama.":
+    "Email me with questions or collaboration opportunities.",
   "Buka profil LinkedIn pada tab baru.": "Open the LinkedIn profile in a new tab.",
   "Buka profil {label} pada tab baru.": "Open {label}'s profile in a new tab.",
   "Pindah ke bagian kontak untuk mengirim pesan.": "Go to the contact section to send a message.",
-  "Pindah ke bagian kontak untuk mengirim pesan atau membahas peluang kerja sama.": "Go to the contact section to send a message or discuss collaboration opportunities.",
+  "Pindah ke bagian kontak untuk mengirim pesan atau membahas peluang kerja sama.":
+    "Go to the contact section to send a message or discuss collaboration opportunities.",
   "Baca penjelasan lengkap mengenai proyek ini.": "Read the full overview of this project.",
-  "Baca penjelasan tentang latar belakang, proses, peran, dan hasil proyek.": "Read about the project's background, process, role, and outcomes.",
-  "Baca penjelasan tentang latar belakang, proses, peran, dan hasil proyek ini.": "Read about this project's background, process, role, and outcomes.",
+  "Baca penjelasan tentang latar belakang, proses, peran, dan hasil proyek.":
+    "Read about the project's background, process, role, and outcomes.",
+  "Baca penjelasan tentang latar belakang, proses, peran, dan hasil proyek ini.":
+    "Read about this project's background, process, role, and outcomes.",
   "Buka repositori kode proyek pada tab baru.": "Open the project code repository in a new tab.",
-  "Buka repositori untuk melihat kode sumber proyek.": "Open the repository to view the project source code.",
+  "Buka repositori untuk melihat kode sumber proyek.":
+    "Open the repository to view the project source code.",
   "Buka hasil proyek secara langsung pada tab baru.": "Open the project output in a new tab.",
   "Buka situs atau hasil proyek pada tab baru.": "Open the project website or output in a new tab.",
-  "Buka dokumen pendukung proyek pada tab baru.": "Open the supporting project document in a new tab.",
-  "Buka halaman resmi penerbit untuk memeriksa keabsahan sertifikat.": "Open the issuer's official page to verify the certificate.",
-  "Buka gambar sertifikat {name} dalam ukuran penuh.": "Open the full-size image of the {name} certificate.",
+  "Buka dokumen pendukung proyek pada tab baru.":
+    "Open the supporting project document in a new tab.",
+  "Buka halaman resmi penerbit untuk memeriksa keabsahan sertifikat.":
+    "Open the issuer's official page to verify the certificate.",
+  "Buka gambar sertifikat {name} dalam ukuran penuh.":
+    "Open the full-size image of the {name} certificate.",
   "Lihat gambar sertifikat {name}": "View the {name} certificate image",
-  "Verifikasi sertifikat {name} pada situs penerbit": "Verify the {name} certificate on the issuer's website",
+  "Verifikasi sertifikat {name} pada situs penerbit":
+    "Verify the {name} certificate on the issuer's website",
   "Hubungi melalui telepon.": "Call by phone.",
   "Cari proyek": "Search projects",
   "Nama proyek, organisasi, atau teknologi...": "Project, organization, or technology...",
-  "Masukkan kata kunci untuk menemukan proyek yang sesuai.": "Enter a keyword to find relevant projects.",
+  "Masukkan kata kunci untuk menemukan proyek yang sesuai.":
+    "Enter a keyword to find relevant projects.",
   "Saring berdasarkan teknologi": "Filter by technology",
   "Semua teknologi": "All technologies",
-  "Pilih teknologi untuk menyaring daftar proyek.": "Choose a technology to filter the project list.",
+  "Pilih teknologi untuk menyaring daftar proyek.":
+    "Choose a technology to filter the project list.",
   "Hapus filter": "Clear filters",
-  "Hapus kata kunci dan pilihan saringan untuk menampilkan semua proyek.": "Clear the keyword and selected filters to show all projects.",
-  "Menampilkan": "Showing",
-  "dari": "of",
+  "Hapus kata kunci dan pilihan saringan untuk menampilkan semua proyek.":
+    "Clear the keyword and selected filters to show all projects.",
+  Menampilkan: "Showing",
+  dari: "of",
   "proyek yang dipublikasikan.": "published projects.",
   "Proyek tidak ditemukan.": "No projects found.",
-  "Coba kata kunci lain atau hapus saringan untuk melihat seluruh proyek.": "Try another keyword or clear the filters to see all projects.",
+  "Coba kata kunci lain atau hapus saringan untuk melihat seluruh proyek.":
+    "Try another keyword or clear the filters to see all projects.",
   "Belum ada proyek yang dipublikasikan.": "No projects have been published yet.",
-  "Proyek akan ditampilkan di halaman ini setelah siap dipublikasikan.": "Projects will appear here once they are ready for publication.",
+  "Proyek akan ditampilkan di halaman ini setelah siap dipublikasikan.":
+    "Projects will appear here once they are ready for publication.",
   "Peran:": "Role:",
-  "IPK": "GPA",
+  IPK: "GPA",
   "Tanggal terbit tidak dicantumkan": "Issue date not provided",
-  "Diterbitkan": "Issued",
-  "Berakhir": "Expires",
+  Diterbitkan: "Issued",
+  Berakhir: "Expires",
   "ID Sertifikat:": "Credential ID:",
-  "Aktif": "Active",
-  "Kedaluwarsa": "Expired",
+  Aktif: "Active",
+  Kedaluwarsa: "Expired",
   "Dalam proses": "In progress",
   "Fitur Utama": "Key Features",
   "Gambaran Umum": "Overview",
   "Tentang proyek ini.": "About this project.",
   "Studi Proyek / Ringkasan": "Project Case Study / Overview",
   "Mengenal proyek lebih dekat.": "A Closer Look at the Project.",
-  "Proyek ini ditampilkan dengan informasi terbatas. Hanya informasi yang aman untuk dipublikasikan yang tersedia.": "This project is presented with limited information. Only details approved for public sharing are available.",
-  "Uraian terstruktur mengenai latar belakang, tantangan, pendekatan, penerapan, dan pembelajaran dari proyek ini.": "A structured overview of the project's background, challenges, approach, implementation, and key learnings.",
+  "Proyek ini ditampilkan dengan informasi terbatas. Hanya informasi yang aman untuk dipublikasikan yang tersedia.":
+    "This project is presented with limited information. Only details approved for public sharing are available.",
+  "Uraian terstruktur mengenai latar belakang, tantangan, pendekatan, penerapan, dan pembelajaran dari proyek ini.":
+    "A structured overview of the project's background, challenges, approach, implementation, and key learnings.",
   "Tentang proyek ini": "About this project",
   "01 / Latar Belakang": "01 / Background",
   "02 / Tantangan": "02 / Challenge",
@@ -101,8 +120,8 @@ const ENGLISH: Record<string, string> = {
   "04 / Penerapan": "04 / Implementation",
   "05 / Refleksi": "05 / Learnings",
   "Konteks Proyek": "Project Context",
-  "Permasalahan": "Challenge",
-  "Solusi": "Solution",
+  Permasalahan: "Challenge",
+  Solusi: "Solution",
   "Tantangan Pelaksanaan": "Implementation Challenges",
   "Pertimbangan Implementasi": "Implementation Considerations",
   "04 / Pertimbangan Implementasi": "04 / Implementation Considerations",
@@ -145,23 +164,25 @@ const ENGLISH: Record<string, string> = {
     "The multi-role web application supports extracurricular member management, training schedules, attendance, activity submissions and verification, notifications, reporting, and activity history.",
   "Pertimbangan implementasi meliputi pembagian hak akses sesuai peran pengguna dan konsistensi informasi antara jadwal, absensi, pengajuan kegiatan, proses verifikasi, notifikasi, serta laporan.":
     "Implementation considerations include assigning access permissions according to user roles and maintaining consistency across schedules, attendance, activity submissions, verification, notifications, and reports.",
-  "Pembelajaran": "Key Learnings",
+  Pembelajaran: "Key Learnings",
   "Studi proyek terbatas": "Limited case study",
   "PROYEK UNGGULAN": "FEATURED PROJECT",
-  "PROYEK": "PROJECT",
+  PROYEK: "PROJECT",
   "Peran dan kontribusi": "Role & Contribution",
   "Peran dan kontribusi saya": "My Role & Contribution",
   "Kontribusi Utama": "Key Contributions",
   "Lihat hasil proyek secara langsung.": "Explore the project outcome.",
-  "Pelajari tujuan, proses, kontribusi, dan hasil pekerjaan.": "Explore the project's goals, process, contributions, and outcomes.",
-  "Pelajari proses dan kontribusi pada proyek ini.": "Learn about the process and my contribution to this project.",
+  "Pelajari tujuan, proses, kontribusi, dan hasil pekerjaan.":
+    "Explore the project's goals, process, contributions, and outcomes.",
+  "Pelajari proses dan kontribusi pada proyek ini.":
+    "Learn about the process and my contribution to this project.",
   "Telusuri kode dan implementasinya.": "Explore the code and implementation.",
   "Telusuri struktur dan implementasi kode.": "Explore the code structure and implementation.",
   "Baca dokumen teknis atau panduan proyek.": "Read the technical documentation or project guide.",
   "Lihat proses dan kontribusi proyek.": "Explore the project's process and contributions.",
   "Lihat hasil akhir proyek secara langsung.": "View the final project output.",
   "Tanggal terbit": "Issue date",
-  "Sekarang": "Present",
+  Sekarang: "Present",
   "Portofolio profesional": "Professional portfolio",
   "Portofolio Profesional": "Professional Portfolio",
   "SELURUH HAK DILINDUNGI.": "ALL RIGHTS RESERVED.",
@@ -169,14 +190,13 @@ const ENGLISH: Record<string, string> = {
   "Fokus Profesional": "Professional Focus",
   "Berdomisili di": "Based in",
   "Pengalaman Kerja": "Work Experience",
-  "Organisasi": "Organization",
-  "keahlian": "skills",
+  Organisasi: "Organization",
+  keahlian: "skills",
   "Fokus Saat Ini": "Current Focus",
   "Fokus Karier": "Career Focus",
 
   // SEO metadata
-  "Oryanda Saputra | Portofolio Profesional":
-    "Oryanda Saputra | Full-Stack Web Developer",
+  "Oryanda Saputra | Portofolio Profesional": "Oryanda Saputra | Full-Stack Web Developer",
   "Jelajahi pengalaman, keahlian, pendidikan, sertifikasi, dan proyek pilihan Oryanda Saputra.":
     "Explore Oryanda Saputra's experience, technical skills, education, certifications, and selected projects.",
   "Portofolio profesional Oryanda Saputra, lulusan Teknik Informatika yang berfokus pada pengembangan aplikasi web, sistem informasi, dan rekayasa perangkat lunak.":
@@ -199,39 +219,51 @@ const ENGLISH: Record<string, string> = {
     "I aim to build structured, usable solutions that align with user needs.",
 
   // Landing page default content
-  "Buka daftar karya, peran, dan teknologi yang pernah saya kerjakan.": "Explore selected work, my roles, and the technologies I have used.",
-  "Buka atau simpan dokumen riwayat hidup saya dalam format PDF.": "Open or save my résumé in PDF format.",
+  "Buka daftar karya, peran, dan teknologi yang pernah saya kerjakan.":
+    "Explore selected work, my roles, and the technologies I have used.",
+  "Buka atau simpan dokumen riwayat hidup saya dalam format PDF.":
+    "Open or save my résumé in PDF format.",
   "02 / PROFIL": "02 / PROFILE",
   "Lebih dari sekadar pekerjaan.": "More Than Just a Job.",
-  "Mengenal sudut pandang, rasa ingin tahu, dan prinsip yang membentuk cara saya merancang serta mengembangkan solusi digital.": "Discover the perspective, curiosity, and principles that shape how I design and build digital solutions.",
+  "Mengenal sudut pandang, rasa ingin tahu, dan prinsip yang membentuk cara saya merancang serta mengembangkan solusi digital.":
+    "Discover the perspective, curiosity, and principles that shape how I design and build digital solutions.",
   "Proyek pilihan": "Selected Projects",
   "01 / PORTOFOLIO": "01 / PORTFOLIO",
   "Gagasan yang diwujudkan.": "Ideas Brought to Life.",
-  "Pilihan proyek yang menunjukkan proses berpikir, kemampuan teknis, dan solusi yang saya kembangkan.": "A selection of projects that reflects my problem-solving approach, technical skills, and the solutions I build.",
+  "Pilihan proyek yang menunjukkan proses berpikir, kemampuan teknis, dan solusi yang saya kembangkan.":
+    "A selection of projects that reflects my problem-solving approach, technical skills, and the solutions I build.",
   "Proyek yang sedang disiapkan.": "Projects in Progress.",
-  "Bagian ini akan menampilkan karya, proses, dan kontribusi pada proyek yang telah dipublikasikan.": "This section showcases published work, project processes, and my contributions.",
-  "Belum ada proyek yang dipublikasikan. Proyek akan muncul di sini setelah statusnya diatur menjadi Terbit melalui panel administrasi.": "No projects have been published yet. They will appear here once their status is set to Published in the admin panel.",
-  "Buka katalog untuk melihat seluruh proyek yang sudah diterbitkan.": "Browse the catalog to explore all published projects.",
+  "Bagian ini akan menampilkan karya, proses, dan kontribusi pada proyek yang telah dipublikasikan.":
+    "This section showcases published work, project processes, and my contributions.",
+  "Belum ada proyek yang dipublikasikan. Proyek akan muncul di sini setelah statusnya diatur menjadi Terbit melalui panel administrasi.":
+    "No projects have been published yet. They will appear here once their status is set to Published in the admin panel.",
+  "Buka katalog untuk melihat seluruh proyek yang sudah diterbitkan.":
+    "Browse the catalog to explore all published projects.",
   "Perjalanan Profesional": "Professional Journey",
   "03 / PENGALAMAN": "03 / EXPERIENCE",
   "Perjalanan yang dibentuk oleh pengalaman.": "A Journey Shaped by Experience.",
-  "Pengalaman kerja dan kegiatan organisasi disusun dalam satu linimasa agar perjalanan profesional mudah ditelusuri.": "Work and organizational experience are presented in one timeline to make my professional journey easy to explore.",
+  "Pengalaman kerja dan kegiatan organisasi disusun dalam satu linimasa agar perjalanan profesional mudah ditelusuri.":
+    "Work and organizational experience are presented in one timeline to make my professional journey easy to explore.",
   "Keahlian & Perangkat": "Skills & Tools",
   "04 / KEMAMPUAN": "04 / SKILLS",
   "Bekal untuk menghasilkan karya bermakna.": "The Skills Behind Meaningful Work.",
-  "Keahlian dikelompokkan berdasarkan bidang dan konteks penggunaannya. Tanpa persentase yang dibuat-buat, hanya kemampuan dan perangkat yang digunakan dalam pekerjaan.": "Skills are grouped by discipline and practical use. No made-up proficiency percentages, just the capabilities and tools I apply in my work.",
+  "Keahlian dikelompokkan berdasarkan bidang dan konteks penggunaannya. Tanpa persentase yang dibuat-buat, hanya kemampuan dan perangkat yang digunakan dalam pekerjaan.":
+    "Skills are grouped by discipline and practical use. No made-up proficiency percentages, just the capabilities and tools I apply in my work.",
   "Latar Belakang Pendidikan": "Education",
   "05 / PENDIDIKAN": "05 / EDUCATION",
   "Landasan untuk terus berkembang.": "A Foundation for Continuous Growth.",
   "Sertifikasi Profesional": "Professional Certifications",
   "06 / SERTIFIKASI": "06 / CERTIFICATIONS",
   "Komitmen belajar yang terverifikasi.": "A Verified Commitment to Learning.",
-  "Sertifikasi dan kredensial yang melengkapi pengalaman serta keahlian profesional.": "Certifications and credentials that complement my professional experience and technical skills.",
+  "Sertifikasi dan kredensial yang melengkapi pengalaman serta keahlian profesional.":
+    "Certifications and credentials that complement my professional experience and technical skills.",
   "Punya ide atau rencana proyek?": "Have an Idea or Project in Mind?",
   "Mari wujudkan sesuatu yang bermakna.": "Let's Build Something Meaningful.",
-  "Saya terbuka untuk berdiskusi, berkolaborasi, dan menjajaki kesempatan untuk membangun solusi digital yang bermanfaat.": "I'm open to discussions, collaboration, and opportunities to build useful digital solutions.",
+  "Saya terbuka untuk berdiskusi, berkolaborasi, dan menjajaki kesempatan untuk membangun solusi digital yang bermanfaat.":
+    "I'm open to discussions, collaboration, and opportunities to build useful digital solutions.",
   "Temukan Saya di Platform Lain": "Find Me on Other Platforms",
-  "Tombol ini membuka aplikasi email agar Anda dapat mengirim pesan langsung.": "This button opens your email application so you can contact me directly.",
+  "Tombol ini membuka aplikasi email agar Anda dapat mengirim pesan langsung.":
+    "This button opens your email application so you can contact me directly.",
 
   // Profile and CV-based content
   "Pengembangan web dan rekayasa perangkat lunak": "Web Development and Software Engineering",
@@ -244,14 +276,16 @@ const ENGLISH: Record<string, string> = {
     "I am an Applied Informatics Engineering graduate from Politeknik Caltex Riau, focused on web application development and software engineering. During two internship periods at PT Perkebunan Nusantara IV Regional III, I contributed to internal applications for fertilizer and rainfall monitoring, contract management, and fertilizer receipt tracking. I have also developed an information system for SMAN 2 Pekanbaru and an activity management system for HIMA ITSA. My development experience includes Next.js, React, Laravel, TypeScript, PHP, PostgreSQL, and MySQL, as well as analytics dashboards, multi-role systems, data validation, reporting, and structured workflows. I aim to keep building practical, user-friendly digital solutions that address real needs.",
   "Mengembangkan aplikasi web yang membantu proses operasional dan pengelolaan data menjadi lebih terstruktur.":
     "Building web applications that make operational processes and data management more structured.",
-  "Full-Stack Web Developer Intern - Divisi Tanaman": "Full-Stack Web Developer Intern – Plantation Division",
-  "Full-Stack Web Developer Intern – Divisi Tanaman": "Full-Stack Web Developer Intern – Plantation Division",
+  "Full-Stack Web Developer Intern - Divisi Tanaman":
+    "Full-Stack Web Developer Intern – Plantation Division",
+  "Full-Stack Web Developer Intern – Divisi Tanaman":
+    "Full-Stack Web Developer Intern – Plantation Division",
   "Peserta Magang Pengembang Web Full-Stack": "Full-Stack Web Developer Intern",
   "Pengembang Web Full-Stack": "Full-Stack Web Developer",
   "Pengembangan Web": "Web Development",
   "Rekayasa Perangkat Lunak": "Software Engineering",
   "Teknik Informatika": "Informatics Engineering",
-  "D4": "Applied Bachelor's Degree",
+  D4: "Applied Bachelor's Degree",
   "Ketua Umum": "Chairperson",
   "Kepala Bidang Sarana dan Prasarana": "Head of Facilities and Infrastructure",
   "Konfigurasi dan Troubleshooting Jaringan": "Network Configuration and Troubleshooting",
@@ -303,15 +337,18 @@ const ENGLISH: Record<string, string> = {
   // Project seed text
   "Dashboard Monitoring Pemupukan dan Curah Hujan": "Fertilizer and Rainfall Monitoring Dashboard",
   "Sistem Pemantauan Pemupukan dan Curah Hujan": "Fertilizer and Rainfall Monitoring System",
-  "Sistem Pengelolaan Pasokan, Kontrak, dan Penerimaan Pupuk": "Fertilizer Supply, Contract, and Receipt Management System",
+  "Sistem Pengelolaan Pasokan, Kontrak, dan Penerimaan Pupuk":
+    "Fertilizer Supply, Contract, and Receipt Management System",
   "Sistem Kegiatan HIMA ITSA": "HIMA ITSA Activity Management System",
   "Sistem Pengelolaan Kegiatan Ekstrakurikuler": "Extracurricular Activity Management System",
   "Aplikasi web internal untuk monitoring pemupukan dan curah hujan dengan dashboard rencana dan realisasi, filter data, impor Excel, ekspor laporan, serta kontrol akses berbasis peran.":
     "An internal web application for monitoring fertilizer application and rainfall, featuring planned-versus-actual dashboards, data filters, Excel imports, report exports, and role-based access control.",
   "Aplikasi internal berbasis web yang membantu monitoring pemupukan dan curah hujan pada operasional Divisi Tanaman. Sistem menyediakan visualisasi rencana dan realisasi pemupukan melalui grafik, tabel, dan filter bertingkat, serta mendukung pengelolaan data curah hujan, impor dan validasi Excel, ekspor laporan, pencatatan aktivitas pengguna, dan pengelolaan hak akses berbasis peran.":
     "An internal web application supporting fertilizer application and rainfall monitoring within the Plantation Division. The system visualizes planned and actual fertilizer application through charts, tables, and cascading filters, while supporting rainfall data management, Excel import and validation, report exports, user activity logging, and role-based access control.",
-  "Dashboard rencana dan realisasi pemupukan": "Planned and actual fertilizer application dashboard",
-  "Visualisasi grafik dan tabel dengan filter bertingkat": "Charts and tables with cascading filters",
+  "Dashboard rencana dan realisasi pemupukan":
+    "Planned and actual fertilizer application dashboard",
+  "Visualisasi grafik dan tabel dengan filter bertingkat":
+    "Charts and tables with cascading filters",
   "Monitoring data curah hujan": "Rainfall data monitoring",
   "Impor dan validasi data berbasis Excel": "Excel-based data import and validation",
   "Ekspor laporan Excel dan PDF": "Excel and PDF report exports",
@@ -323,13 +360,14 @@ const ENGLISH: Record<string, string> = {
     "A web-based information system developed to support extracurricular activity management at SMAN 2 Pekanbaru. It provides member management, training schedules, attendance, activity submissions, verification workflows, notifications, reports, and activity history, with access rights assigned by user role.",
   "Pengelolaan anggota": "Member management",
   "Pengelolaan jadwal pelatihan": "Training schedule management",
-  "Presensi": "Attendance",
+  Presensi: "Attendance",
   "Pengajuan kegiatan": "Activity submissions",
   "Verifikasi kegiatan": "Activity verification",
-  "Notifikasi": "Notifications",
-  "Laporan": "Reports",
+  Notifikasi: "Notifications",
+  Laporan: "Reports",
   "Riwayat aktivitas": "Activity history",
-  "Hak akses Admin, Pelatih, Siswa, dan pihak sekolah": "Role-based access for administrators, coaches, students, and school staff",
+  "Hak akses Admin, Pelatih, Siswa, dan pihak sekolah":
+    "Role-based access for administrators, coaches, students, and school staff",
   "Sistem pengelolaan kegiatan organisasi untuk mendukung proposal, pendanaan, proses review dan revisi, approval, dokumen kegiatan, serta laporan pertanggungjawaban melalui workflow multi-peran.":
     "An organizational activity management system supporting proposals, funding requests, reviews and revisions, approvals, activity documents, and accountability reports through a multi-role workflow.",
   "Sistem kegiatan HIMA ITSA yang mendukung pengelolaan proposal kegiatan, pendanaan, proses review, revisi, approval, dokumen, dan laporan pertanggungjawaban. Sistem dirancang dengan workflow multi-peran untuk membantu proses administrasi kegiatan organisasi secara terstruktur.":
@@ -338,7 +376,7 @@ const ENGLISH: Record<string, string> = {
   "Pengajuan dana": "Funding requests",
   "Pemeriksaan pengajuan": "Submission review",
   "Revisi pengajuan": "Submission revisions",
-  "Persetujuan": "Approvals",
+  Persetujuan: "Approvals",
   "Penyusunan Laporan Pertanggungjawaban (LPJ)": "Accountability report preparation",
   "Pengelolaan dokumen": "Document management",
   "Sistem multi-peran": "Multi-role system",
@@ -364,9 +402,9 @@ const ENGLISH: Record<string, string> = {
   "Telusuri proyek berdasarkan teknologi, organisasi, peran, atau konteks pengerjaannya. Setiap proyek memuat gambaran mengenai proses dan kontribusi di balik hasilnya.":
     "Explore projects by technology, organization, role, or context. Each project offers insight into the process and contributions behind the outcome.",
   "Latar Belakang": "Background",
-  "Konteks": "Context",
-  "Pendekatan": "Approach",
-  "Hasil": "Outcomes",
+  Konteks: "Context",
+  Pendekatan: "Approach",
+  Hasil: "Outcomes",
 
   "Buka bagian": "Go to",
   "Foto profil": "Profile photo",
@@ -380,15 +418,19 @@ const ENGLISH: Record<string, string> = {
     "A collection of images and screenshots highlighting key parts of the project.",
   "Buka gambar ukuran penuh": "Open full-size image",
   "Buka gambar dalam ukuran penuh pada tab baru.": "Open the full-size image in a new tab.",
-  "Portofolio pengembangan web dan rekayasa perangkat lunak.": "A portfolio focused on web development and software engineering.",
-  "Portofolio pengembangan aplikasi web dan rekayasa perangkat lunak.": "A portfolio of web application development and software engineering.",
+  "Portofolio pengembangan web dan rekayasa perangkat lunak.":
+    "A portfolio focused on web development and software engineering.",
+  "Portofolio pengembangan aplikasi web dan rekayasa perangkat lunak.":
+    "A portfolio of web application development and software engineering.",
   "Framework & Library": "Frameworks & Libraries",
   "Tools Pengembangan": "Development Tools",
   "Tools Pendukung": "Productivity Tools",
   "Aplikasi Web Internal": "Internal Web Application",
   "Sistem Informasi Web": "Web-based Information System",
-  "Sistem Pengelolaan Kegiatan Ekstrakurikuler — SMAN 2 PEKANBARU": "Extracurricular Activity Management System — SMAN 2 PEKANBARU",
-  "Sistem Kegiatan HIMA ITSA — Politeknik Caltex Riau": "HIMA ITSA Activity Management System — Politeknik Caltex Riau",
+  "Sistem Pengelolaan Kegiatan Ekstrakurikuler — SMAN 2 PEKANBARU":
+    "Extracurricular Activity Management System — SMAN 2 PEKANBARU",
+  "Sistem Kegiatan HIMA ITSA — Politeknik Caltex Riau":
+    "HIMA ITSA Activity Management System — Politeknik Caltex Riau",
   "Mengembangkan sistem informasi multi-peran untuk mendukung pengelolaan kegiatan ekstrakurikuler di SMAN 2 Pekanbaru.":
     "Developed a multi-role information system to support extracurricular activity management at SMAN 2 Pekanbaru.",
   "Mengembangkan sistem informasi pengelolaan kegiatan himpunan mahasiswa ITSA Politeknik Caltex Riau.":
@@ -401,8 +443,10 @@ const ENGLISH: Record<string, string> = {
     "Designed role-based access and workflows for administrators, coaches, students, and school staff.",
   "Mengembangkan sistem multi-peran, pengelolaan dokumen, dan alur persetujuan terstruktur untuk mendukung administrasi organisasi.":
     "Developed a multi-role system, document management, and structured approval workflows to support organizational administration.",
-  "Membangun solusi digital untuk kebutuhan nyata.": "Building Digital Solutions for Real-World Needs.",
-  "Mengembangkan solusi digital untuk kebutuhan nyata.": "Developing Digital Solutions for Real-World Needs.",
+  "Membangun solusi digital untuk kebutuhan nyata.":
+    "Building Digital Solutions for Real-World Needs.",
+  "Mengembangkan solusi digital untuk kebutuhan nyata.":
+    "Developing Digital Solutions for Real-World Needs.",
   "Jelajahi pengalaman, keahlian, pendidikan, sertifikasi, dan proyek Oryanda Saputra.":
     "Explore Oryanda Saputra's experience, skills, education, certifications, and projects.",
   "Jelajahi proyek Oryanda Saputra, termasuk peran, teknologi, proses pengerjaan, dan hasil yang dikembangkan.":
@@ -410,37 +454,39 @@ const ENGLISH: Record<string, string> = {
   "Proyek dan Karya": "Projects & Work",
   "Proyek Tidak Ditemukan": "Project Not Found",
 
-
   "Awal dari kehadiran digital yang bermakna.": "The Beginning of a Meaningful Digital Presence.",
   "Profil publik belum diatur. Lengkapi informasi profil melalui panel administrasi agar portofolio dapat ditampilkan.":
     "The public profile has not been set up yet. Complete the profile information in the admin panel to publish the portfolio.",
-
 
   "Aplikasi web internal untuk pengelolaan pasokan, kontrak, dan penerimaan pupuk dengan dashboard analitik, validasi volume kontrak, autentikasi, serta pembatasan akses berdasarkan peran dan cakupan kebun.":
     "An internal web application for managing fertilizer supplies, contracts, and receipts, featuring analytics dashboards, contract-volume validation, authentication, and role- and estate-scoped access control.",
   "Aplikasi internal berbasis web untuk membantu pengelolaan pasokan, kontrak, dan penerimaan pupuk pada operasional perkebunan. Sistem mengelola data kontrak SPPBJ, kebun, jenis pupuk, pemasok, jumlah pasokan, periode kontrak, jenis anggaran, biaya, dan realisasi penerimaan, serta menyediakan dashboard analitik untuk kontrak aktif, outstanding, overdue, progres penerimaan, performa pemasok, dan realisasi terhadap target.":
     "An internal web application supporting fertilizer supply, contract, and receipt management across plantation operations. It manages SPPBJ contract data, estates, fertilizer types, suppliers, supply quantities, contract periods, budget types, costs, and receipt realization. It also provides analytics dashboards for active, outstanding, and overdue contracts, receipt progress, supplier performance, and actual results against targets.",
   "Pengelolaan kontrak SPPBJ": "SPPBJ contract management",
-  "Pengelolaan kebun, jenis pupuk, pemasok, pasokan, periode kontrak, anggaran, dan biaya": "Management of estates, fertilizer types, suppliers, supplies, contract periods, budgets, and costs",
+  "Pengelolaan kebun, jenis pupuk, pemasok, pasokan, periode kontrak, anggaran, dan biaya":
+    "Management of estates, fertilizer types, suppliers, supplies, contract periods, budgets, and costs",
   "Pencatatan realisasi penerimaan pupuk": "Fertilizer receipt realization tracking",
-  "Dashboard kontrak aktif, outstanding, dan overdue": "Dashboard for active, outstanding, and overdue contracts",
+  "Dashboard kontrak aktif, outstanding, dan overdue":
+    "Dashboard for active, outstanding, and overdue contracts",
   "Monitoring progres penerimaan": "Receipt progress monitoring",
   "Analisis performa pemasok": "Supplier performance analysis",
   "Analisis realisasi terhadap target": "Actual-versus-target analysis",
-  "Autentikasi dan hak akses berdasarkan peran serta cakupan kebun": "Authentication and role- and estate-scoped access control",
-  "Validasi penerimaan agar tidak melebihi sisa volume kontrak": "Receipt validation to prevent exceeding the remaining contract volume",
+  "Autentikasi dan hak akses berdasarkan peran serta cakupan kebun":
+    "Authentication and role- and estate-scoped access control",
+  "Validasi penerimaan agar tidak melebihi sisa volume kontrak":
+    "Receipt validation to prevent exceeding the remaining contract volume",
   "Aplikasi web internal untuk membantu monitoring pemupukan dan curah hujan dengan dashboard rencana dan realisasi, filter data, impor Excel, ekspor laporan, serta kontrol akses berbasis peran.":
     "An internal web application for monitoring fertilizer application and rainfall, with planned-versus-actual dashboards, data filters, Excel imports, report exports, and role-based access control.",
-  "Pengelolaan pasokan, kontrak, dan penerimaan pupuk": "Fertilizer supply, contract, and receipt management",
+  "Pengelolaan pasokan, kontrak, dan penerimaan pupuk":
+    "Fertilizer supply, contract, and receipt management",
   "Pengelolaan Kegiatan Ekstrakurikuler": "Extracurricular Activity Management",
   "Sistem informasi pengelolaan kegiatan HIMA ITSA Politeknik Caltex Riau.":
     "An information system for managing HIMA ITSA activities at Politeknik Caltex Riau.",
 
-
   "Halaman tidak ditemukan": "Page Not Found",
-  "Halaman yang Anda cari tidak tersedia atau mungkin telah dipindahkan.": "The page you are looking for is unavailable or may have been moved.",
+  "Halaman yang Anda cari tidak tersedia atau mungkin telah dipindahkan.":
+    "The page you are looking for is unavailable or may have been moved.",
   "Kembali ke beranda": "Back to Home",
-
 
   "Saya berfokus pada pengembangan aplikasi web, sistem informasi, dan dashboard analitik. Pengalaman magang serta proyek akademik membentuk cara saya memahami kebutuhan pengguna, mengelola data, dan merancang alur kerja yang terstruktur.":
     "I focus on web application development, information systems, and analytics dashboards. My internships and academic projects have shaped how I understand user needs, manage data, and design structured workflows.",
@@ -448,40 +494,43 @@ const ENGLISH: Record<string, string> = {
   "Pilihan proyek yang menunjukkan pengalaman saya membangun aplikasi web, dashboard analitik, dan sistem informasi multi-peran untuk mendukung proses operasional.":
     "A selection of projects that demonstrates my experience building web applications, analytics dashboards, and multi-role information systems for operational workflows.",
   "Proyek sedang disiapkan": "Projects in Preparation",
-  "Pengalaman mengembangkan sistem untuk kebutuhan operasional.": "Experience Building Systems for Operational Needs.",
+  "Pengalaman mengembangkan sistem untuk kebutuhan operasional.":
+    "Experience Building Systems for Operational Needs.",
   "Dua periode magang di PT Perkebunan Nusantara IV Regional III memberi saya pengalaman membangun aplikasi internal, dashboard analitik, pengelolaan data, dan alur kerja operasional.":
     "Two internship periods at PT Perkebunan Nusantara IV Regional III gave me hands-on experience building internal applications, analytics dashboards, data management tools, and operational workflows.",
-  "Kemampuan teknis untuk membangun solusi digital.": "Technical Skills for Building Digital Solutions.",
+  "Kemampuan teknis untuk membangun solusi digital.":
+    "Technical Skills for Building Digital Solutions.",
   "Keahlian saya mencakup pemrograman, pengembangan aplikasi web, basis data, jaringan komputer, serta perangkat pendukung pengembangan dan analisis.":
     "My skills cover programming, web application development, databases, computer networking, and supporting tools for development and analysis.",
   "Pendidikan sebagai landasan pengembangan.": "Education as a Foundation for Growth.",
-  "Sertifikasi yang mendukung kompetensi teknis.": "Certifications That Strengthen My Technical Skills.",
+  "Sertifikasi yang mendukung kompetensi teknis.":
+    "Certifications That Strengthen My Technical Skills.",
   "Kredensial di bidang administrasi jaringan komputer yang melengkapi latar belakang pendidikan dan pengalaman pengembangan teknologi.":
     "Credentials in computer network administration that complement my education and technology development experience.",
   "Terbuka untuk peluang dan kolaborasi.": "Open to Opportunities and Collaboration.",
   "Saya terbuka untuk kesempatan di bidang pengembangan web dan rekayasa perangkat lunak, kolaborasi proyek, serta diskusi mengenai solusi digital yang bermanfaat.":
     "I am open to opportunities in web development and software engineering, project collaborations, and conversations about building useful digital solutions.",
-  "Jelajahi karya, peran, dan teknologi yang pernah saya kerjakan.": "Explore my work, roles, and the technologies I have used.",
-  "Kirim email untuk membahas peluang kerja, kolaborasi, atau kebutuhan pengembangan aplikasi.": "Email me to discuss job opportunities, collaborations, or application development needs.",
+  "Jelajahi karya, peran, dan teknologi yang pernah saya kerjakan.":
+    "Explore my work, roles, and the technologies I have used.",
+  "Kirim email untuk membahas peluang kerja, kolaborasi, atau kebutuhan pengembangan aplikasi.":
+    "Email me to discuss job opportunities, collaborations, or application development needs.",
   "Terhubung melalui LinkedIn": "Connect with me on LinkedIn",
   "Latar Belakang Akademik": "Academic Background",
   "Keahlian & Teknologi": "Skills & Technologies",
 
-
-  "Magang": "Internship",
+  Magang: "Internship",
   "Sarjana Terapan (D4)": "Applied Bachelor's Degree (D4)",
   "Divisi Tanaman": "Plantation Division",
   "Sub-Divisi Pemupukan": "Fertilizer Subdivision",
   "Sub Divisi Pemupukan": "Fertilizer Subdivision",
   "Teknologi Informasi": "Information Technology",
-
 };
 
 const NORMALIZED_ENGLISH = new Map<string, string>(
-  Object.entries(ENGLISH).map(([source, translated]) => [
-    source.trim().replace(/\s+/g, " ").toLocaleLowerCase("id-ID"),
-    translated,
-  ] as const),
+  Object.entries(ENGLISH).map(
+    ([source, translated]) =>
+      [source.trim().replace(/\s+/g, " ").toLocaleLowerCase("id-ID"), translated] as const,
+  ),
 );
 
 export function translatePortfolioText(
@@ -497,7 +546,10 @@ export function translatePortfolioText(
 
   // Preserve brand names and technical terms while translating common role labels.
   const phraseReplacements: Array<[RegExp, string]> = [
-    [/Full-Stack Web Developer Intern\s*[-–]\s*Divisi Tanaman/gi, "Full-Stack Web Developer Intern – Plantation Division"],
+    [
+      /Full-Stack Web Developer Intern\s*[-–]\s*Divisi Tanaman/gi,
+      "Full-Stack Web Developer Intern – Plantation Division",
+    ],
     [/Full-Stack Web Developer Intern/gi, "Full-Stack Web Developer Intern"],
     [/Pengembangan web dan rekayasa perangkat lunak/gi, "Web Development and Software Engineering"],
     [/Teknik Informatika/gi, "Informatics Engineering"],

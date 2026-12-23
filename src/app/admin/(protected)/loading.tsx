@@ -2,12 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function ProtectedAdminLoading() {
   return (
-    <div
-      className="space-y-10"
-      role="status"
-      aria-live="polite"
-      aria-label="Loading admin content"
-    >
+    <div className="space-y-10" role="status" aria-live="polite" aria-label="Loading admin content">
       <span className="sr-only">Loading admin content</span>
 
       <div className="space-y-3" aria-hidden="true">

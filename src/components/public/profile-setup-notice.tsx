@@ -15,7 +15,9 @@ export function ProfileSetupNotice() {
           {t("Awal dari kehadiran digital yang bermakna.")}
         </h1>
         <p className="mt-5 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8">
-          {t("Profil publik belum diatur. Lengkapi informasi profil melalui panel administrasi agar portofolio dapat ditampilkan.")}
+          {t(
+            "Profil publik belum diatur. Lengkapi informasi profil melalui panel administrasi agar portofolio dapat ditampilkan.",
+          )}
         </p>
         <a href="/admin" className="editorial-link mt-7">
           {t("Buka panel administrasi")} <ArrowUpRight className="size-4" aria-hidden="true" />

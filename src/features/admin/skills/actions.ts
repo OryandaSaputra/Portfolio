@@ -204,8 +204,7 @@ export async function deleteSkillCategoryAction(id: string): Promise<AdminMutati
     if ((result?.total ?? 0) > 0) {
       return {
         ok: false,
-        message:
-          "Move or delete all skills in this category before deleting the category.",
+        message: "Move or delete all skills in this category before deleting the category.",
       };
     }
 
