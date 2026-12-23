@@ -1,6 +1,7 @@
-import { CalendarDays, Plus } from "lucide-react";
+import { BriefcaseBusiness, CalendarDays, Plus } from "lucide-react";
 import Link from "next/link";
 
+import { EmptyState } from "@/components/shared/empty-state";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -15,26 +16,33 @@ export default async function AdminExperiencePage() {
   return (
     <div className="space-y-8">
       <AdminPageHeader
-        eyebrow="Portfolio Content"
-        title="Experience"
-        description="Manage work and internship experience."
+        eyebrow="Konten Portofolio"
+        title="Pengalaman Kerja"
+        description="Kelola riwayat pengalaman kerja dan magang yang ditampilkan pada halaman portofolio."
         actions={
           <Button asChild>
             <Link href="/admin/experience/new">
               <Plus className="size-4" aria-hidden="true" />
-              Add Work Experience
+              Tambah Pengalaman Kerja
             </Link>
           </Button>
         }
       />
 
       {records.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border bg-card p-10 text-center">
-          <p className="font-display text-lg font-semibold">No work experience records yet</p>
-          <Button asChild className="mt-5">
-            <Link href="/admin/experience/new">Add Work Experience</Link>
-          </Button>
-        </div>
+        <EmptyState
+          icon={BriefcaseBusiness}
+          title="Belum ada pengalaman kerja"
+          description="Tambahkan riwayat magang atau pengalaman kerja profesional Anda agar tampil pada bagian Pengalaman."
+          action={
+            <Button asChild>
+              <Link href="/admin/experience/new">
+                <Plus className="size-4" aria-hidden="true" />
+                Tambah Pengalaman Kerja
+              </Link>
+            </Button>
+          }
+        />
       ) : (
         <div className="grid gap-4">
           {records.map((record) => {
@@ -46,23 +54,23 @@ export default async function AdminExperiencePage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <h2 className="font-display text-lg font-semibold">{record.position}</h2>
                       <Badge variant={record.isVisible ? "success" : "secondary"}>
-                        {record.isVisible ? "Visible" : "Hidden"}
+                        {record.isVisible ? "Tampil" : "Tersembunyi"}
                       </Badge>
                     </div>
                     <p className="mt-1 text-sm font-medium text-primary">{record.company}</p>
                     <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
                       <CalendarDays className="size-4" aria-hidden="true" />
                       {record.startDate} —{" "}
-                      {record.isCurrent ? "Sekarang" : (record.endDate ?? "Not specified")}
+                      {record.isCurrent ? "Sekarang" : (record.endDate ?? "Belum ditentukan")}
                     </p>
                   </div>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex shrink-0 flex-wrap gap-2">
                     <Button asChild variant="outline" size="sm">
                       <Link
                         href={`/admin/experience/${record.id}/edit`}
-                        title={`Edit ${record.position} at ${record.company}.`}
+                        title={`Ubah ${record.position} di ${record.company}.`}
                       >
-                        Edit
+                        Ubah
                       </Link>
                     </Button>
                     <DeleteRecordButton

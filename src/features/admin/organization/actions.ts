@@ -10,13 +10,20 @@ import {
   organizationFormSchema,
   type OrganizationFormValues,
 } from "@/features/admin/organization/validation";
+import { stripLeadingBullet } from "@/features/public/home/formatters";
 import { requireAdmin } from "@/server/auth/guards";
+import { PUBLIC_CACHE_TAGS, revalidatePublicPortfolioCache } from "@/server/cache";
 import { db } from "@/server/db/client";
 import { organizationExperiences } from "@/server/db/schema";
 
 function revalidateOrganizationPaths() {
   revalidatePath("/admin/organizations");
   revalidatePath("/admin/dashboard");
+
+  revalidatePublicPortfolioCache({
+    tags: [PUBLIC_CACHE_TAGS.home],
+    paths: ["/"],
+  });
 }
 
 function buildValues(input: OrganizationFormValues) {
@@ -27,7 +34,9 @@ function buildValues(input: OrganizationFormValues) {
     endDate: input.isCurrent ? null : toNullableText(input.endDate),
     isCurrent: input.isCurrent,
     description: toNullableText(input.description),
-    responsibilities: multilineTextToList(input.responsibilitiesText),
+    responsibilities: multilineTextToList(input.responsibilitiesText)
+      .map(stripLeadingBullet)
+      .filter(Boolean),
     displayOrder: input.displayOrder,
     isVisible: input.isVisible,
   };
@@ -38,15 +47,20 @@ export async function createOrganizationAction(
 ): Promise<AdminMutationResult> {
   await requireAdmin();
   const validation = organizationFormSchema.safeParse(input);
-  if (!validation.success) return { ok: false, message: "Invalid organization data." };
+  if (!validation.success) {
+    return {
+      ok: false,
+      message: validation.error.issues[0]?.message ?? "Data pengalaman organisasi tidak valid.",
+    };
+  }
 
   try {
     await db.insert(organizationExperiences).values(buildValues(validation.data));
     revalidateOrganizationPaths();
-    return { ok: true, message: "Organization experience added successfully." };
+    return { ok: true, message: "Pengalaman organisasi berhasil ditambahkan." };
   } catch (error) {
     console.error("Failed to create organization experience.", error);
-    return { ok: false, message: "Failed to add organization experience." };
+    return { ok: false, message: "Gagal menambahkan pengalaman organisasi." };
   }
 }
 
@@ -55,11 +69,17 @@ export async function updateOrganizationAction(
   input: OrganizationFormValues,
 ): Promise<AdminMutationResult> {
   await requireAdmin();
-  if (!z.string().uuid().safeParse(id).success)
-    return { ok: false, message: "Invalid organization ID." };
+  if (!z.string().uuid().safeParse(id).success) {
+    return { ok: false, message: "ID organisasi tidak valid." };
+  }
 
   const validation = organizationFormSchema.safeParse(input);
-  if (!validation.success) return { ok: false, message: "Invalid organization data." };
+  if (!validation.success) {
+    return {
+      ok: false,
+      message: validation.error.issues[0]?.message ?? "Data pengalaman organisasi tidak valid.",
+    };
+  }
 
   try {
     const updated = await db
@@ -68,19 +88,22 @@ export async function updateOrganizationAction(
       .where(eq(organizationExperiences.id, id))
       .returning({ id: organizationExperiences.id });
 
-    if (updated.length === 0) return { ok: false, message: "Organization experience not found." };
+    if (updated.length === 0) {
+      return { ok: false, message: "Pengalaman organisasi tidak ditemukan." };
+    }
     revalidateOrganizationPaths();
-    return { ok: true, message: "Organization experience updated successfully." };
+    return { ok: true, message: "Pengalaman organisasi berhasil diperbarui." };
   } catch (error) {
     console.error("Failed to update organization experience.", error);
-    return { ok: false, message: "Failed to update organization experience." };
+    return { ok: false, message: "Gagal memperbarui pengalaman organisasi." };
   }
 }
 
 export async function deleteOrganizationAction(id: string): Promise<AdminMutationResult> {
   await requireAdmin();
-  if (!z.string().uuid().safeParse(id).success)
-    return { ok: false, message: "Invalid organization ID." };
+  if (!z.string().uuid().safeParse(id).success) {
+    return { ok: false, message: "ID organisasi tidak valid." };
+  }
 
   try {
     const deleted = await db
@@ -88,11 +111,13 @@ export async function deleteOrganizationAction(id: string): Promise<AdminMutatio
       .where(eq(organizationExperiences.id, id))
       .returning({ id: organizationExperiences.id });
 
-    if (deleted.length === 0) return { ok: false, message: "Organization experience not found." };
+    if (deleted.length === 0) {
+      return { ok: false, message: "Pengalaman organisasi tidak ditemukan." };
+    }
     revalidateOrganizationPaths();
-    return { ok: true, message: "Organization experience deleted successfully." };
+    return { ok: true, message: "Pengalaman organisasi berhasil dihapus." };
   } catch (error) {
     console.error("Failed to delete organization experience.", error);
-    return { ok: false, message: "Failed to delete organization experience." };
+    return { ok: false, message: "Gagal menghapus pengalaman organisasi." };
   }
 }
