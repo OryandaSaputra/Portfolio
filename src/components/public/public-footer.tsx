@@ -3,6 +3,7 @@
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 
 import { usePublicI18n } from "@/components/public/public-i18n-provider";
+import { normalizeSocialLabel } from "@/features/public/home/formatters";
 import type { PublicSocialLink } from "@/features/public/home/types";
 
 type PublicFooterProps = {
@@ -29,7 +30,10 @@ export function PublicFooter({
     <footer className="public-footer">
       <div className="editorial-container public-footer-inner">
         <div>
-          <a href={backToTopHref} className="public-footer-brand">
+          <a
+            href={backToTopHref}
+            className="public-footer-brand rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+          >
             {brandName}
             <span>.</span>
           </a>
@@ -37,19 +41,30 @@ export function PublicFooter({
         </div>
         <div className="public-footer-meta">
           <div className="public-footer-socials">
-            {socialLinks.slice(0, 5).map((link) => (
-              <a key={link.id} href={link.url} target="_blank" rel="noopener noreferrer">
-                {link.label}
-                <ArrowUpRight className="size-3" aria-hidden="true" />
-              </a>
-            ))}
+            {socialLinks.slice(0, 5).map((link) => {
+              const label = normalizeSocialLabel(link.label, link.platform);
+
+              return (
+                <a
+                  key={link.id}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${label} (buka di tab baru)`}
+                  className="rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+                >
+                  {label}
+                  <ArrowUpRight className="size-3" aria-hidden="true" />
+                </a>
+              );
+            })}
           </div>
           <p>
             © {new Date().getFullYear()} {brandName}. {t("Seluruh hak dilindungi.")}
           </p>
           <a
             href={backToTopHref}
-            className="back-to-top"
+            className="back-to-top focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
             aria-label={t("Kembali ke bagian atas")}
             title={t("Kembali ke bagian atas")}
           >

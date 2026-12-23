@@ -4,6 +4,7 @@ import { CalendarDays, GraduationCap, Star } from "lucide-react";
 
 import { SectionHeading } from "@/components/public/section-heading";
 import { usePublicI18n } from "@/components/public/public-i18n-provider";
+import { formatGpaDisplay } from "@/features/public/home/formatters";
 import type { PublicEducation } from "@/features/public/home/types";
 import type { LandingPageContent } from "@/features/public/site/landing-content";
 
@@ -52,7 +53,7 @@ export function EducationSection({ educations, content }: EducationSectionProps)
                 {education.gpa !== null ? (
                   <span>
                     <Star className="size-3.5" aria-hidden="true" />
-                    {t("IPK")} {education.gpa}/{education.gpaScale}
+                    {t("IPK")} {formatGpaDisplay(education.gpa, education.gpaScale)}
                   </span>
                 ) : null}
               </div>
