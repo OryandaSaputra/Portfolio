@@ -1,101 +1,59 @@
-# Oryanda Personal Website
+# Oryanda Saputra — Personal Portfolio & Admin CMS
 
-Personal portfolio website built with Next.js App Router, React, TypeScript, Tailwind CSS, Neon PostgreSQL, Drizzle ORM, and Vercel Blob.
+Situs portofolio personal dan Admin CMS internal milik **Oryanda Saputra** (`https://www.oryanda.my.id/`), dibangun dengan **Next.js App Router (Next.js 16)**, **React 19**, **TypeScript (strict)**, **Tailwind CSS v4**, **Neon PostgreSQL**, **Drizzle ORM**, dan **Vercel Blob**.
 
-## Main capabilities
+---
 
-- Public portfolio with responsive sections for profile, experience, organizations, education, skills, projects, certifications, and contact.
-- Project catalog and project case-study pages.
-- Public interface in Bahasa Indonesia without a language switcher.
-- CMS-managed hero headline and introduction.
-- English-only admin interface for portfolio content, landing-page content, settings, and media.
-- Private admin authentication with Argon2 password hashing, signed session tokens, secure cookies, and login throttling.
-- Server-side database access through Neon; the browser does not connect directly to PostgreSQL.
-- Media upload and management through Vercel Blob.
+## Ringkasan Kapabilitas
 
-## Requirements
+### Halaman Publik (`/`, `/projects`, `/projects/[slug]`)
 
-- Node.js `24.x` (see `.nvmrc` and `package.json`).
-- npm compatible with Node.js 24.
-- Neon PostgreSQL database.
-- Vercel Blob store for media upload functionality.
+- **Landing Page Editorial & Responsif:** Menampilkan profil, tentang, pengalaman kerja & organisasi (daftar semantik otomatis), pendidikan, keahlian teknis, proyek pilihan, sertifikat & sertifikasi berfilter, serta CTA kontak.
+- **Katalog & Studi Kasus Proyek:** Mendukung kategori proyek (`Magang`, `Akademik`, `Pribadi`, `Freelance`), kontrol visibilitas studi kasus (`public`, `limited`, `private`), dan URL kanonis per proyek.
+- **SEO & Performa:** `opengraph-image.tsx` dinamis (1200×630), cover proyek pada OpenGraph studi kasus, `sitemap.xml` & `robots.txt` dinamis, JSON-LD (`Person`, `CollectionPage`, `CreativeWork`, `BreadcrumbList`), optimasi AVIF/WebP, serta data cache terpusat (`unstable_cache` + `React.cache`).
+- **Aksesibilitas (WCAG 2.1 AA):** _Skip link_ pada seluruh rute publik, navigasi _keyboard_ (`Tab`, `Escape`), indikator `focus-visible`, dan pengumuman filter `aria-live`.
 
-## Quick start
+### Admin Dashboard (`/admin/*`)
 
-```powershell
-# From the project root
-node -v
-npm ci
-Copy-Item .env.example .env.local
-# Fill in the environment variables in .env.local
-npm run dev
-```
+- **Autentikasi & Keamanan Berlapis:** Hashing password **Argon2id**, sesi _opaque_ di PostgreSQL dengan cookie `__Host-` (`httpOnly`, `secure`, `sameSite: "strict"`), _rate limiting_ login berbasis HMAC-SHA256, guard terpisah (`requireAdmin` untuk halaman/actions & `requireAdminApi` `401` untuk Route Handlers), serta header keamanan (CSP, HSTS, `X-Frame-Options: DENY`, `Cache-Control: no-store`).
+- **Manajemen Konten Lengkap:** Profil & tautan sosial, konten landing page, pengalaman kerja, organisasi, pendidikan, keahlian, proyek & teknologi, sertifikat & sertifikasi, media (Vercel Blob _presigned upload_), pengaturan situs, dan **Kotak Masuk Pesan (`/admin/messages`)**.
+- **Sinkronisasi Cache Instan:** Mutasi di Admin memicu `revalidatePublicPortfolioCache()` sehingga perubahan konten langsung tampil di situs publik tanpa menunggu TTL cache.
 
-Open `http://localhost:3000` for the public website and `http://localhost:3000/admin` for the admin sign-in page.
+---
 
-Before running migrations or provisioning an admin account, configure `DATABASE_URL_DIRECT` in `.env.local`. Back up the database before applying any pending migration.
+## Arsitektur & Struktur Repositori
 
-## Environment variables
-
-| Variable                | Purpose                                                         | Required                 |
-| ----------------------- | --------------------------------------------------------------- | ------------------------ |
-| `NEXT_PUBLIC_SITE_URL`  | Canonical public website URL                                    | Yes                      |
-| `DATABASE_URL`          | Pooled Neon connection for runtime queries                      | Yes                      |
-| `DATABASE_URL_DIRECT`   | Direct Neon connection for migrations and admin provisioning    | For database maintenance |
-| `AUTH_SESSION_SECRET`   | HMAC secret for session tokens and login-throttling identifiers | Yes                      |
-| `BLOB_READ_WRITE_TOKEN` | Server-side Vercel Blob upload and cleanup                      | For media operations     |
-
-Never commit `.env.local`, database URLs, tokens, or passwords.
-
-## Useful scripts
-
-| Command                  | Description                                                     |
-| ------------------------ | --------------------------------------------------------------- |
-| `npm run dev`            | Start the local development server                              |
-| `npm run build`          | Create a production build                                       |
-| `npm run start`          | Start the production server locally                             |
-| `npm run check`          | Run formatting, ESLint, TypeScript, and production build checks |
-| `npm run db:check`       | Check the Drizzle migration journal                             |
-| `npm run db:migrate`     | Apply pending database migrations                               |
-| `npm run db:verify`      | Verify basic Neon connectivity and Drizzle query execution      |
-| `npm run auth:provision` | Create the single admin account if one does not exist           |
-
-## Documentation
-
-- [Concept B implementation notes](./REDESIGN_IMPLEMENTATION.md)
-- [Approved homepage reference — Concept B, Image 1](./docs/design-reference/concept-b-image-1.png)
-- [UI/UX implementation report](./UI-UX-IMPLEMENTATION-REPORT.md)
-- [Full audit and implementation report](./AUDIT-REPORT.md)
-- [Installation and deployment guide](./INSTALLATION.md)
-- [Database and migration safety guide](./DATABASE-MIGRATION.md)
-- [UI/UX implementation notes](./UI-UX-IMPLEMENTATION-REPORT.md)
-- [CMS usage guide](./PANDUAN-UPDATE-CMS.md)
-- [Portfolio content update guide](./CONTENT-UPDATE-GUIDE.md)
-
-## Project structure
+Proyek ini menerapkan arsitektur **Feature-Based Modular Monolith**:
 
 ```text
+.github/
+  workflows/ci.yml           # Pipeline CI: format, lint, typecheck, test, build
+  ISSUE_TEMPLATE/            # Template Bug Report & Feature/Task
+  PULL_REQUEST_TEMPLATE.md   # Checklist review Pull Request
+  dependabot.yml             # Pembaruan dependensi mingguan terkelompok
+drizzle/                     # Migrasi SQL PostgreSQL & metadata Drizzle Kit
+docs/
+  guides/                    # Panduan instalasi, migrasi DB, dan penggunaan CMS
+  archive/                   # Arsip laporan audit & catatan revisi historis
+  stages/                    # Spesifikasi & catatan perencanaan awal
+scripts/                     # Skrip provisioning admin & seeding konten
 src/
-  app/                 Next.js routes, layouts, metadata, and API routes
-  components/          Shared UI and public-facing components
-  features/            Feature-specific pages, forms, queries, actions, and validation
-  server/              Database, authentication, and server-only utilities
-  lib/                 Shared utilities
-scripts/               Admin provisioning and maintenance scripts
-drizzle/               PostgreSQL schema migrations and snapshots
+  app/
+    (public)/                # Rute publik: /, /projects, /projects/[slug]
+    admin/                   # Login admin & grup rute terproteksi /admin/(protected)/*
+    api/
+      admin/media/upload/    # Otorisasi presigned upload Vercel Blob (requireAdminApi)
+      health/                # Healthcheck aplikasi & konektivitas database
+    global-error.tsx         # Global Error Boundary terintegrasi Sentry
+    opengraph-image.tsx      # Dynamic OpenGraph card (1200x630)
+    robots.ts & sitemap.ts   # Metadata crawling & indexing dinamis
+  components/                # UI primitives (ui/), komponen publik (public/), shared feedback
+  features/                  # Domain modular: admin/*, auth/*, public/*
+  lib/                       # Utilitas lintas-fitur (alerts, fonts, sentry PII scrubber)
+  server/                    # Lapisan server-only: env (Zod), db (lazy Neon), auth, cache, errors
+  instrumentation.ts         # Registrasi Sentry server/edge (opsional via DSN)
+  instrumentation-client.ts  # Registrasi Sentry browser (opsional via DSN)
+tests/
+  unit/                      # Unit test validasi Zod, formatters, ActionResult, env, Argon2
+  integration/               # Integration test auth guard, upload API, /api/health, PII scrubber
 ```
-
-## Notes
-
-- Bahasa antarmuka publik ditetapkan ke Bahasa Indonesia. Tidak ada language toggle pada website publik. Sebagian label dan pesan Admin CMS masih menggunakan bahasa Inggris.
-- Konten portofolio disimpan sebagai data CMS. Perubahan konten publik dilakukan melalui panel administrasi.
-- The Messages inbox is not implemented yet. The corresponding admin navigation item remains disabled. The existing `contact_messages` table is retained for a future implementation.
-- Migration `0003_project_and_credential_categories.sql` adds project and credential categories and changes the website language default to Indonesian. No new runtime dependency is required.
-
-## Penyesuaian Portofolio Terbaru
-
-- Bahasa website publik menggunakan Bahasa Indonesia tanpa language toggle.
-- Kartu proyek menggunakan grid compact dan filter kategori/teknologi.
-- Kategori proyek: Magang, Akademik, Pribadi, dan Freelance.
-- Bagian kredensial ditampilkan sebagai Sertifikat & Sertifikasi, dengan filter Sertifikat dan Sertifikasi.
-- Terapkan migrasi database `0003_project_and_credential_categories.sql` sebelum menjalankan versi ini terhadap database yang sudah ada.
