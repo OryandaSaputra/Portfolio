@@ -4,11 +4,11 @@ import Image from "next/image";
 import { ArrowUpRight, Code2, ImageIcon } from "lucide-react";
 import Link from "next/link";
 
-import { SectionHeading } from "@/components/public/section-heading";
 import { usePublicI18n } from "@/components/public/public-i18n-provider";
+import { SectionHeading } from "@/components/public/section-heading";
+import { PROJECT_CATEGORY_LABELS, type ProjectCategory } from "@/features/projects/categories";
 import type { PublicFeaturedProject } from "@/features/public/home/types";
 import type { LandingPageContent } from "@/features/public/site/landing-content";
-import { PROJECT_CATEGORY_LABELS, type ProjectCategory } from "@/features/projects/categories";
 
 type FeaturedProjectsSectionProps = {
   projects: PublicFeaturedProject[];
@@ -29,7 +29,10 @@ export function FeaturedProjectsSection({ projects, content }: FeaturedProjectsS
             description={t(projects.length > 0 ? content.description : content.emptyDescription)}
           />
           {projects.length > 0 ? (
-            <Link href="/projects" className="editorial-link mt-6 w-fit">
+            <Link
+              href="/projects"
+              className="editorial-link mt-6 w-fit rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+            >
               {t(content.allProjectsLabel)}
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
@@ -39,7 +42,10 @@ export function FeaturedProjectsSection({ projects, content }: FeaturedProjectsS
         {projects.length === 0 ? (
           <div className="featured-projects-empty">
             <p>{t(content.emptyNote)}</p>
-            <Link href="/projects" className="editorial-link mt-4 w-fit">
+            <Link
+              href="/projects"
+              className="editorial-link mt-4 w-fit rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+            >
               {t(content.allProjectsLabel)}
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
@@ -51,6 +57,9 @@ export function FeaturedProjectsSection({ projects, content }: FeaturedProjectsS
               const category = project.projectCategory
                 ? PROJECT_CATEGORY_LABELS[project.projectCategory as ProjectCategory]
                 : null;
+              const coverAlt = project.cover?.altText?.trim()
+                ? t(project.cover.altText)
+                : `${t("Pratinjau proyek")} ${t(project.name)}`;
 
               return (
                 <article key={project.id} className="project-card group">
@@ -58,9 +67,8 @@ export function FeaturedProjectsSection({ projects, content }: FeaturedProjectsS
                     {project.cover ? (
                       <Image
                         src={project.cover.url}
-                        alt={t(project.cover.altText)}
+                        alt={coverAlt}
                         fill
-                        priority={index === 0}
                         sizes="(min-width: 1280px) 29vw, (min-width: 640px) 46vw, 100vw"
                         quality={82}
                         className="object-contain"
@@ -95,7 +103,10 @@ export function FeaturedProjectsSection({ projects, content }: FeaturedProjectsS
                     ) : null}
                     <div className="project-card-actions">
                       {canOpen ? (
-                        <Link href={`/projects/${project.slug}`} className="editorial-link text-xs">
+                        <Link
+                          href={`/projects/${project.slug}`}
+                          className="editorial-link rounded-sm text-xs focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+                        >
                           {t("Lihat detail")}
                           <ArrowUpRight className="size-3.5" aria-hidden="true" />
                         </Link>
@@ -105,7 +116,8 @@ export function FeaturedProjectsSection({ projects, content }: FeaturedProjectsS
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="editorial-link text-xs"
+                          aria-label={`${t("Demo")} ${t(project.name)} (buka di tab baru)`}
+                          className="editorial-link rounded-sm text-xs focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
                         >
                           {t("Demo")}
                           <ArrowUpRight className="size-3.5" aria-hidden="true" />

@@ -3,8 +3,8 @@
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { PublicThemeToggle } from "@/components/public/public-theme-toggle";
 import { usePublicI18n } from "@/components/public/public-i18n-provider";
+import { PublicThemeToggle } from "@/components/public/public-theme-toggle";
 import type { PublicNavigationItem } from "@/features/public/home/types";
 import { getEmailComposeHref } from "@/lib/contact-links";
 
@@ -34,6 +34,22 @@ export function PublicHeader({
     !normalizedBrandName || normalizedBrandName.includes("...") || normalizedBrandName.endsWith("…")
       ? "Oryanda Saputra"
       : normalizedBrandName;
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileOpen]);
 
   useEffect(() => {
     let animationFrameId: number | null = null;
@@ -149,7 +165,7 @@ export function PublicHeader({
       <div className="editorial-container flex min-h-18 items-center justify-between gap-3 sm:gap-4">
         <a
           href={homeHref}
-          className="group inline-flex shrink-0 items-center rounded-sm focus-visible:outline-none"
+          className="group inline-flex shrink-0 items-center rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
           onClick={() => setMobileOpen(false)}
           aria-label={`${brandName}, ${t("Beranda").toLowerCase()}`}
           title={t("Kembali ke halaman beranda")}
@@ -170,7 +186,7 @@ export function PublicHeader({
               href={item.href}
               title={`${t("Buka bagian")} ${t(item.label)}.`}
               aria-current={activeHref === item.href ? "location" : undefined}
-              className={`group relative py-2 text-[0.76rem] font-medium whitespace-nowrap transition-colors focus-visible:outline-none ${
+              className={`group relative rounded-sm py-2 text-[0.76rem] font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none ${
                 activeHref === item.href
                   ? "text-foreground"
                   : "text-muted-foreground hover:text-foreground"
@@ -205,7 +221,7 @@ export function PublicHeader({
           ) : null}
           <button
             type="button"
-            className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none lg:hidden"
+            className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none lg:hidden"
             aria-label={mobileOpen ? t("Tutup menu navigasi") : t("Buka menu navigasi")}
             title={mobileOpen ? t("Tutup menu") : t("Buka menu")}
             aria-expanded={mobileOpen}
@@ -233,7 +249,7 @@ export function PublicHeader({
                 key={item.href}
                 href={item.href}
                 aria-current={activeHref === item.href ? "location" : undefined}
-                className={`flex min-h-11 items-center justify-between border-b border-border/70 py-2 text-sm transition-colors focus-visible:outline-none ${
+                className={`flex min-h-11 items-center justify-between rounded-sm border-b border-border/70 py-2 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none ${
                   activeHref === item.href
                     ? "font-semibold text-primary"
                     : "text-foreground hover:text-primary"
@@ -246,6 +262,10 @@ export function PublicHeader({
                 </span>
               </a>
             ))}
+            <div className="hidden items-center justify-between border-b border-border/70 py-2.5 max-[350px]:flex">
+              <span className="text-sm text-muted-foreground">{t("Tema tampilan")}</span>
+              <PublicThemeToggle />
+            </div>
             {showContactCta ? (
               <a
                 href={contactHref}
@@ -253,7 +273,7 @@ export function PublicHeader({
                 rel={normalizedContactEmail ? "noopener noreferrer" : undefined}
                 title={t("Buka Gmail untuk menulis email.")}
                 aria-label={t("Kirim email untuk menghubungi saya")}
-                className="portfolio-primary-button mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold"
+                className="portfolio-primary-button mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
                 onClick={() => setMobileOpen(false)}
               >
                 {t(contactCtaLabel)} <ArrowUpRight className="size-4" aria-hidden="true" />

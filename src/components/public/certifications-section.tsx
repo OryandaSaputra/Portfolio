@@ -4,16 +4,16 @@ import Image from "next/image";
 import { ArrowUpRight, Award } from "lucide-react";
 import { useMemo, useState } from "react";
 
-import { SectionHeading } from "@/components/public/section-heading";
 import { usePublicI18n } from "@/components/public/public-i18n-provider";
-import type { PublicCertification } from "@/features/public/home/types";
-import type { LandingPageContent } from "@/features/public/site/landing-content";
-import { formatPublicMonthYear } from "@/features/public/i18n/translations";
+import { SectionHeading } from "@/components/public/section-heading";
 import {
   CREDENTIAL_CATEGORIES,
   CREDENTIAL_CATEGORY_LABELS,
   type CredentialCategory,
 } from "@/features/certifications/categories";
+import type { PublicCertification } from "@/features/public/home/types";
+import { formatPublicMonthYear } from "@/features/public/i18n/translations";
+import type { LandingPageContent } from "@/features/public/site/landing-content";
 
 type CertificationsSectionProps = {
   certifications: PublicCertification[];
@@ -54,6 +54,9 @@ export function CertificationsSection({ certifications, content }: Certification
     })),
   ];
 
+  const activeFilterLabel =
+    activeCategory === "semua" ? "Semua" : CREDENTIAL_CATEGORY_LABELS[activeCategory];
+
   return (
     <section id="certifications" className="editorial-section">
       <div className="editorial-container">
@@ -86,7 +89,7 @@ export function CertificationsSection({ certifications, content }: Certification
                 type="button"
                 onClick={() => setActiveCategory(filter.value)}
                 aria-pressed={isActive}
-                className={`inline-flex min-h-9 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+                className={`inline-flex min-h-9 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none ${
                   isActive
                     ? "border-foreground bg-foreground text-background"
                     : "border-border bg-card text-muted-foreground hover:border-primary/50 hover:text-foreground"
@@ -100,6 +103,10 @@ export function CertificationsSection({ certifications, content }: Certification
             );
           })}
         </div>
+
+        <p className="sr-only" aria-live="polite">
+          Menampilkan {filteredCertifications.length} dokumen untuk kategori {activeFilterLabel}.
+        </p>
 
         {filteredCertifications.length > 0 ? (
           <div className="mt-5 grid gap-3 md:grid-cols-2">
@@ -163,7 +170,7 @@ export function CertificationsSection({ certifications, content }: Certification
                           "{name}",
                           certification.name,
                         )}
-                        className="relative size-11 overflow-hidden rounded-lg border border-border bg-muted transition-transform hover:scale-105"
+                        className="relative size-11 overflow-hidden rounded-lg border border-border bg-muted transition-transform hover:scale-105 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
                       >
                         <Image
                           src={certification.certificateImageUrl}
@@ -186,7 +193,7 @@ export function CertificationsSection({ certifications, content }: Certification
                           "{name}",
                           certification.name,
                         )}
-                        className="editorial-link"
+                        className="editorial-link rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
                       >
                         {t("Verifikasi dokumen")}
                         <ArrowUpRight className="size-4" aria-hidden="true" />
