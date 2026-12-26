@@ -50,7 +50,7 @@
     "zod": "4.6.5"
   },
   "devDependencies": {
-    "@inquirer/prompts": "8.7.2",
+    "@inquirer/prompts": "10.0.1",
     "@tailwindcss/postcss": "4.3.3",
     "@types/node": "^24.19.5",
     "@types/react": "^19",
