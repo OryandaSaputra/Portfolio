@@ -1,6 +1,12 @@
 export type LandingSectionKey =
   "projects" | "about" | "experience" | "skills" | "education" | "certifications" | "contact";
 
+export type HeroProofHighlight = {
+  eyebrow: string;
+  title: string;
+  detail: string;
+};
+
 export type LandingPageContent = {
   sectionOrder: Record<LandingSectionKey, number>;
   hero: {
@@ -14,6 +20,9 @@ export type LandingPageContent = {
     emailCtaLabel: string;
     emailCtaDescription: string;
     focusLabel: string;
+    availabilityActive?: boolean;
+    availabilityBadge?: string;
+    proofHighlights?: HeroProofHighlight[];
   };
   about: {
     visible: boolean;
@@ -74,6 +83,24 @@ export type LandingPageContent = {
   };
 };
 
+export const DEFAULT_HERO_PROOF_HIGHLIGHTS: HeroProofHighlight[] = [
+  {
+    eyebrow: "Magang BUMN",
+    title: "PTPN IV Regional III",
+    detail: "Membangun dashboard monitoring pemupukan & curah hujan berbasis Next.js & PostgreSQL.",
+  },
+  {
+    eyebrow: "Full-Stack Systems",
+    title: "Next.js · Laravel · SQL",
+    detail: "Aplikasi web internal, autentikasi RBAC, validasi impor Excel, serta ekspor laporan.",
+  },
+  {
+    eyebrow: "Keamanan & Kepemimpinan",
+    title: "Ex-Ketua CSIRT & MTCNA",
+    detail: "Berpengalaman memimpin program keamanan siber kampus dan bersertifikasi jaringan.",
+  },
+];
+
 export const DEFAULT_LANDING_PAGE_CONTENT: LandingPageContent = {
   sectionOrder: {
     about: 1,
@@ -85,17 +112,21 @@ export const DEFAULT_LANDING_PAGE_CONTENT: LandingPageContent = {
     contact: 7,
   },
   hero: {
-    headline: "Mengembangkan Aplikasi Web dan Sistem Informasi untuk Kebutuhan Operasional.",
+    headline:
+      "Membangun Aplikasi Web & Sistem Data Siap Produksi — dari Skema Basis Data Hingga Antarmuka.",
     introduction:
-      "Lulusan D4 Teknik Informatika dengan pengalaman magang dalam pengembangan aplikasi web internal, dashboard monitoring, visualisasi data, serta sistem pengelolaan alur kerja yang terstruktur dan efisien.",
+      "Lulusan D4 Teknik Informatika dengan pengalaman magang Full-Stack di PT Perkebunan Nusantara IV Regional III dan latar belakang keamanan siber (CSIRT). Berfokus pada Next.js, TypeScript, Laravel, dan PostgreSQL.",
     primaryCtaLabel: "Lihat Proyek",
     primaryCtaHref: "#projects",
     primaryCtaDescription: "Buka daftar karya, peran, dan teknologi yang pernah saya kerjakan.",
-    cvCtaLabel: "Lihat / Unduh CV",
+    cvCtaLabel: "Unduh CV (PDF)",
     cvCtaDescription: "Buka atau simpan dokumen riwayat hidup saya dalam format PDF.",
-    emailCtaLabel: "Kirim Email",
-    emailCtaDescription: "Hubungi saya melalui email untuk pertanyaan atau peluang kerja sama.",
+    emailCtaLabel: "Hubungi Saya",
+    emailCtaDescription: "Kirim pesan atau diskusikan peluang kerja dan kolaborasi.",
     focusLabel: "Fokus Saat Ini",
+    availabilityActive: true,
+    availabilityBadge: "Terbuka untuk Full-Time Software Engineer · Remote / Relokasi",
+    proofHighlights: DEFAULT_HERO_PROOF_HIGHLIGHTS,
   },
   about: {
     visible: true,
@@ -154,13 +185,13 @@ export const DEFAULT_LANDING_PAGE_CONTENT: LandingPageContent = {
   },
   contact: {
     visible: true,
-    eyebrow: "Punya ide atau rencana proyek?",
-    title: "Terbuka untuk peluang profesional dan kolaborasi.",
+    eyebrow: "Punya peluang kerja atau rencana proyek?",
+    title: "Mari berdiskusi mengenai peluang berikutnya.",
     description:
-      "Saya terbuka untuk kesempatan kerja, kolaborasi, maupun diskusi terkait pengembangan aplikasi web dan sistem informasi.",
-    buttonLabel: "Hubungi Saya",
-    buttonDescription: "Kirim email untuk membahas peluang kerja atau kolaborasi.",
-    socialLabel: "Temukan Saya di Platform Lain",
+      "Terbuka untuk peluang kerja Full-Time, kolaborasi teknis, maupun pengembangan aplikasi web dan sistem informasi.",
+    buttonLabel: "Kirim Pesan",
+    buttonDescription: "Pesan langsung tersimpan ke kotak masuk saya.",
+    socialLabel: "Temukan Saya di Platform Profesional",
   },
 };
 
@@ -168,17 +199,52 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+function parseProofHighlights(value: unknown): HeroProofHighlight[] | null {
+  if (!Array.isArray(value)) return null;
+
+  const validItems = value
+    .filter((item): item is Record<string, unknown> => isRecord(item))
+    .map((item) => ({
+      eyebrow: typeof item.eyebrow === "string" ? item.eyebrow.trim() : "",
+      title: typeof item.title === "string" ? item.title.trim() : "",
+      detail: typeof item.detail === "string" ? item.detail.trim() : "",
+    }))
+    .filter((item) => item.eyebrow.length > 0 && item.title.length > 0 && item.detail.length > 0)
+    .slice(0, 3);
+
+  return validItems.length > 0 ? validItems : null;
+}
+
 export function mergeLandingPageContent(value: unknown): LandingPageContent {
   const source = isRecord(value) ? value : {};
 
   function section<K extends keyof LandingPageContent>(key: K): LandingPageContent[K] {
     const candidate = source[key];
+    const definedCandidate = isRecord(candidate)
+      ? Object.fromEntries(Object.entries(candidate).filter(([, entry]) => entry !== undefined))
+      : {};
+
     const merged = {
       ...DEFAULT_LANDING_PAGE_CONTENT[key],
-      ...(isRecord(candidate) ? candidate : {}),
+      ...definedCandidate,
     } as LandingPageContent[K] & Record<string, unknown>;
 
-    // Migrate the previous built-in editorial indices to the approved Image 1 order.
+    if (key === "hero") {
+      const candidateBadge =
+        typeof definedCandidate.availabilityBadge === "string"
+          ? definedCandidate.availabilityBadge.trim()
+          : "";
+      merged.availabilityBadge =
+        candidateBadge || DEFAULT_LANDING_PAGE_CONTENT.hero.availabilityBadge;
+      merged.availabilityActive =
+        typeof definedCandidate.availabilityActive === "boolean"
+          ? definedCandidate.availabilityActive
+          : DEFAULT_LANDING_PAGE_CONTENT.hero.availabilityActive;
+      merged.proofHighlights =
+        parseProofHighlights(definedCandidate.proofHighlights) ?? DEFAULT_HERO_PROOF_HIGHLIGHTS;
+    }
+
+    // Migrate the previous built-in editorial indices to the approved order.
     const legacyIndices: Partial<Record<LandingSectionKey, string>> = {
       projects: "01 / PORTOFOLIO",
       about: "02 / PROFIL",
