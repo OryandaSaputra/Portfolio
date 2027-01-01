@@ -514,10 +514,11 @@ export function ContactCtaSection({ profile, socialLinks, content }: ContactCtaS
                   <div
                     role={submitStatus.type === "error" ? "alert" : "status"}
                     aria-live="polite"
-                    className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-xs leading-5 ${submitStatus.type === "success"
+                    className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-xs leading-5 ${
+                      submitStatus.type === "success"
                         ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
                         : "border-destructive/30 bg-destructive/10 text-destructive"
-                      }`}
+                    }`}
                   >
                     {submitStatus.type === "success" ? (
                       <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden="true" />

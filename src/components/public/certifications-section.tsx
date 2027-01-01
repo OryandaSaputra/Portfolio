@@ -102,10 +102,11 @@ export function CertificationsSection({ certifications, content }: Certification
                     type="button"
                     onClick={() => setActiveCategory(filter.value)}
                     aria-pressed={isActive}
-                    className={`inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none ${isActive
+                    className={`inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none ${
+                      isActive
                         ? "border-foreground bg-foreground text-background"
                         : "border-border bg-card text-muted-foreground hover:border-primary/50 hover:text-foreground"
-                      }`}
+                    }`}
                   >
                     {filter.label}
                     <span className={isActive ? "text-background/70" : "text-muted-foreground"}>
