@@ -9,6 +9,7 @@ import {
   ProjectCatalogIntro,
 } from "@/components/public/projects/project-catalog-intro";
 import styles from "@/components/public/projects/project-catalog.module.css";
+import { isProjectCategory } from "@/features/projects/categories";
 import { getPublicProjects } from "@/features/public/projects/queries";
 import { getPublicSiteShellData } from "@/features/public/site/queries";
 import { getSiteUrl } from "@/server/env";
@@ -46,8 +47,30 @@ const NAVIGATION_ITEMS = [
   { label: "Kontak", href: "/#contact" },
 ];
 
-export default async function ProjectsPage() {
-  const [projects, shell] = await Promise.all([getPublicProjects(), getPublicSiteShellData()]);
+type ProjectsPageProps = {
+  searchParams: Promise<{
+    tech?: string | string[];
+    category?: string | string[];
+    q?: string | string[];
+  }>;
+};
+
+function readSingleParam(value: string | string[] | undefined): string {
+  return Array.isArray(value) ? (value[0] ?? "") : (value ?? "");
+}
+
+export default async function ProjectsPage({ searchParams }: ProjectsPageProps) {
+  const [resolvedParams, projects, shell] = await Promise.all([
+    searchParams,
+    getPublicProjects(),
+    getPublicSiteShellData(),
+  ]);
+
+  const initialTech = readSingleParam(resolvedParams.tech).trim();
+  const initialQuery = readSingleParam(resolvedParams.q).trim();
+  const rawCategory = readSingleParam(resolvedParams.category).trim().toLowerCase();
+  const initialCategory = isProjectCategory(rawCategory) ? rawCategory : "semua";
+
   const siteUrl = getSiteUrl();
 
   const collectionJsonLd = {
@@ -96,7 +119,16 @@ export default async function ProjectsPage() {
           <ProjectCatalogIntro />
 
           <section className={styles.catalogSection}>
-            {projects.length > 0 ? <ProjectCatalog projects={projects} /> : <EmptyProjectCatalog />}
+            {projects.length > 0 ? (
+              <ProjectCatalog
+                projects={projects}
+                initialQuery={initialQuery}
+                initialTechnology={initialTech}
+                initialCategory={initialCategory}
+              />
+            ) : (
+              <EmptyProjectCatalog />
+            )}
           </section>
         </main>
 
