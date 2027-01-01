@@ -48,10 +48,9 @@ export function ContactCtaSection({ profile, socialLinks, content }: ContactCtaS
   const [name, setName] = useState("");
   const [organization, setOrganization] = useState("");
   const [email, setEmail] = useState("");
-  const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
-  const [website, setWebsite] = useState("");
-  const [showPreview, setShowPreview] = useState(true);
+  const [honeypot, setHoneypot] = useState("");
+  const [showPreview, setShowPreview] = useState(false);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<{
@@ -77,7 +76,7 @@ export function ContactCtaSection({ profile, socialLinks, content }: ContactCtaS
   }, []);
 
   const activePurposeMeta = useMemo(() => getContactPurposeMeta(purpose), [purpose]);
-  const effectiveSubject = subject.trim() || activePurposeMeta.defaultSubject;
+  const effectiveSubject = activePurposeMeta.defaultSubject;
 
   const guidedPreview = useMemo(
     () =>
@@ -145,7 +144,7 @@ export function ContactCtaSection({ profile, socialLinks, content }: ContactCtaS
     } catch {
       setSubmitStatus({
         type: "error",
-        text: "Browser tidak mengizinkan penyalinan otomatis. Anda dapat menyalin teks secara manual dari kotak pratinjau.",
+        text: "Browser tidak mengizinkan penyalinan otomatis. Buka pratinjau pesan untuk menyalin teks secara manual.",
       });
     }
   }
@@ -171,7 +170,7 @@ export function ContactCtaSection({ profile, socialLinks, content }: ContactCtaS
           purpose,
           subject: effectiveSubject,
           message,
-          website,
+          website: honeypot,
         }),
       });
 
@@ -201,9 +200,8 @@ export function ContactCtaSection({ profile, socialLinks, content }: ContactCtaS
       setName("");
       setOrganization("");
       setEmail("");
-      setSubject("");
       setMessage("");
-      setWebsite("");
+      setHoneypot("");
     } catch {
       setSubmitStatus({
         type: "error",
@@ -214,83 +212,79 @@ export function ContactCtaSection({ profile, socialLinks, content }: ContactCtaS
     }
   }
 
-  const buttonLabel = content.buttonLabel?.trim() ? t(content.buttonLabel) : t("Kirim Pesan");
+  const rawButtonLabel = content.buttonLabel?.trim() ?? "";
+  const submitLabel =
+    rawButtonLabel && rawButtonLabel.toLowerCase() !== "hubungi saya"
+      ? t(rawButtonLabel)
+      : t("Kirim Pesan");
 
   return (
-    <section
-      id="contact"
-      aria-labelledby="contact-heading"
-      className="contact-section editorial-section"
-    >
+    <section id="contact" aria-labelledby="contact-heading" className="editorial-section">
       <div className="editorial-container">
-        <div className="ambient-contact !block">
-          <div className="relative z-10 grid gap-8 lg:grid-cols-[0.86fr_1.14fr] lg:gap-10">
-            <div className="flex flex-col justify-between gap-6">
+        <div className="rounded-3xl border border-border bg-card p-6 shadow-[var(--shadow-card)] sm:p-8 lg:p-9">
+          <div className="grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:gap-10">
+            <div className="flex flex-col gap-5">
               <div>
-                <p className="eyebrow">{t(content.eyebrow)}</p>
+                <p className="eyebrow text-primary">{t(content.eyebrow)}</p>
                 <h2
                   id="contact-heading"
-                  className="mt-3 font-display text-3xl leading-tight font-medium tracking-tight text-foreground sm:text-4xl"
+                  className="mt-2.5 font-display text-3xl leading-tight font-medium tracking-tight text-foreground sm:text-4xl"
                 >
                   {t(content.title)}
                 </h2>
-                <p className="mt-4 max-w-md text-sm leading-7 text-muted-foreground">
+                <p className="mt-3 max-w-md text-sm leading-6 text-muted-foreground">
                   {t(content.description)}
                 </p>
               </div>
 
               <div className="space-y-3">
-                <div className="rounded-xl border border-border bg-card/90 p-4">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="eyebrow text-[0.65rem] text-muted-foreground">
-                        {t("Email Langsung")}
-                      </p>
-                      <p className="mt-1 truncate font-mono text-xs font-medium text-foreground sm:text-sm">
-                        {profile.email}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={handleCopyEmail}
-                        className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
-                      >
-                        {copiedEmail ? (
-                          <>
-                            <Check className="size-3.5 text-emerald-600" aria-hidden="true" />
-                            {t("Tersalin")}
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="size-3.5" aria-hidden="true" />
-                            {t("Salin Email")}
-                          </>
-                        )}
-                      </button>
-                      <a
-                        href={gmailHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() =>
-                          trackPortfolioEvent("contact_email_click", { provider: "gmail" })
-                        }
-                        aria-label={t("Buka Gmail untuk menulis email")}
-                        className="inline-flex min-h-9 items-center gap-1 rounded-full border border-border bg-background px-3 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
-                      >
-                        Gmail
-                        <ArrowUpRight className="size-3" aria-hidden="true" />
-                      </a>
-                    </div>
+                <div className="rounded-2xl border border-border bg-background/70 p-4">
+                  <p className="eyebrow text-[0.65rem] text-muted-foreground">
+                    {t("Email Langsung")}
+                  </p>
+                  <p className="mt-1 truncate font-mono text-xs font-medium text-foreground sm:text-sm">
+                    {profile.email}
+                  </p>
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card px-3.5 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+                    >
+                      {copiedEmail ? (
+                        <>
+                          <Check className="size-3.5 text-emerald-600" aria-hidden="true" />
+                          {t("Tersalin")}
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="size-3.5" aria-hidden="true" />
+                          {t("Salin Email")}
+                        </>
+                      )}
+                    </button>
+                    <a
+                      href={gmailHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackPortfolioEvent("contact_email_click", { provider: "gmail" })
+                      }
+                      aria-label={t("Buka Gmail untuk menulis email")}
+                      className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3.5 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+                    >
+                      Gmail
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </a>
                   </div>
                 </div>
 
                 {socialLinks.length > 0 ? (
-                  <div className="rounded-xl border border-border bg-card/90 p-4">
+                  <div className="rounded-2xl border border-border bg-background/70 p-4">
                     <p className="eyebrow text-[0.65rem] text-muted-foreground">
                       {t(content.socialLabel)}
                     </p>
-                    <div className="mt-3 flex flex-wrap gap-2">
+                    <div className="mt-2.5 flex flex-wrap gap-2">
                       {socialLinks.map((link) => {
                         const label = normalizeSocialLabel(link.label, link.platform);
 
@@ -307,7 +301,7 @@ export function ContactCtaSection({ profile, socialLinks, content }: ContactCtaS
                               })
                             }
                             aria-label={`${label} (buka di tab baru)`}
-                            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+                            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3.5 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
                           >
                             {label}
                             <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -333,62 +327,45 @@ export function ContactCtaSection({ profile, socialLinks, content }: ContactCtaS
               </div>
             </div>
 
-            <div className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-card)] sm:p-6">
-              <div className="flex flex-wrap items-start justify-between gap-2 border-b border-border pb-4">
-                <div>
-                  <h3 className="font-display text-xl font-medium text-foreground sm:text-2xl">
-                    {t("Susun Pesan atau Brief Singkat")}
-                  </h3>
-                  <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                    {t(
-                      "Pesan tersimpan langsung ke kotak masuk saya. Anda juga bisa menyalin teksnya atau mengirim via aplikasi email.",
-                    )}
-                  </p>
-                </div>
+            <div className="rounded-2xl border border-border bg-background/60 p-5 sm:p-6">
+              <div className="border-b border-border pb-3.5">
+                <h3 className="font-display text-lg font-medium text-foreground sm:text-xl">
+                  {t("Kirim Pesan Langsung")}
+                </h3>
+                <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                  {t(
+                    "Tersimpan langsung ke kotak masuk saya, atau salin teks untuk dikirim lewat aplikasi email Anda.",
+                  )}
+                </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
-                {/* Honeypot anti-bot */}
-                <div className="sr-only" aria-hidden="true">
-                  <label htmlFor="contact-website">Website</label>
+              <form onSubmit={handleSubmit} className="mt-4 space-y-3.5" noValidate>
+                {/* Honeypot anti-bot dengan nama acak agar tidak terisi Chrome Autofill / password manager */}
+                <div
+                  className="pointer-events-none fixed -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
+                  aria-hidden="true"
+                >
+                  <label htmlFor="contact-hp-ref">Biarkan kolom ini kosong</label>
                   <input
-                    id="contact-website"
-                    name="website"
+                    id="contact-hp-ref"
+                    name="hp_ref_token"
                     type="text"
                     tabIndex={-1}
-                    autoComplete="off"
-                    value={website}
-                    onChange={(event) => setWebsite(event.target.value)}
+                    autoComplete="new-password"
+                    spellCheck={false}
+                    data-lpignore="true"
+                    data-1p-ignore="true"
+                    data-bwignore="true"
+                    value={honeypot}
+                    onChange={(event) => setHoneypot(event.target.value)}
                   />
                 </div>
 
-                <div>
-                  <label
-                    htmlFor="contact-purpose"
-                    className="mb-1.5 block text-xs font-semibold text-foreground"
-                  >
-                    {t("Tujuan Pesan")}
-                  </label>
-                  <select
-                    id="contact-purpose"
-                    name="purpose"
-                    value={purpose}
-                    onChange={(event) => setPurpose(event.target.value as ContactPurpose)}
-                    className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground transition-colors focus:border-primary focus:ring-2 focus:ring-ring/40 focus:outline-none"
-                  >
-                    {CONTACT_PURPOSE_OPTIONS.map((option) => (
-                      <option key={option.value} value={option.value}>
-                        {option.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid gap-3.5 sm:grid-cols-2">
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="mb-1.5 block text-xs font-semibold text-foreground"
+                      className="mb-1 block text-xs font-semibold text-foreground"
                     >
                       {t("Nama Lengkap")} <span className="text-destructive">*</span>
                     </label>
@@ -402,7 +379,7 @@ export function ContactCtaSection({ profile, socialLinks, content }: ContactCtaS
                       value={name}
                       onChange={(event) => setName(event.target.value)}
                       aria-invalid={Boolean(fieldErrors.name?.length)}
-                      className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-ring/40 focus:outline-none"
+                      className="w-full rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-ring/40 focus:outline-none"
                     />
                     {fieldErrors.name?.[0] ? (
                       <p className="mt-1 text-xs text-destructive">{fieldErrors.name[0]}</p>
@@ -411,30 +388,8 @@ export function ContactCtaSection({ profile, socialLinks, content }: ContactCtaS
 
                   <div>
                     <label
-                      htmlFor="contact-organization"
-                      className="mb-1.5 block text-xs font-semibold text-foreground"
-                    >
-                      {t("Perusahaan / Instansi")}{" "}
-                      <span className="font-normal text-muted-foreground">({t("Opsional")})</span>
-                    </label>
-                    <input
-                      id="contact-organization"
-                      name="organization"
-                      type="text"
-                      maxLength={100}
-                      placeholder="Contoh: PT Teknologi Nusantara"
-                      value={organization}
-                      onChange={(event) => setOrganization(event.target.value)}
-                      className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-ring/40 focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label
                       htmlFor="contact-email"
-                      className="mb-1.5 block text-xs font-semibold text-foreground"
+                      className="mb-1 block text-xs font-semibold text-foreground"
                     >
                       {t("Alamat Email")} <span className="text-destructive">*</span>
                     </label>
@@ -448,71 +403,93 @@ export function ContactCtaSection({ profile, socialLinks, content }: ContactCtaS
                       value={email}
                       onChange={(event) => setEmail(event.target.value)}
                       aria-invalid={Boolean(fieldErrors.email?.length)}
-                      className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-ring/40 focus:outline-none"
+                      className="w-full rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-ring/40 focus:outline-none"
                     />
                     {fieldErrors.email?.[0] ? (
                       <p className="mt-1 text-xs text-destructive">{fieldErrors.email[0]}</p>
                     ) : null}
                   </div>
+                </div>
+
+                <div className="grid gap-3.5 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="contact-purpose"
+                      className="mb-1 block text-xs font-semibold text-foreground"
+                    >
+                      {t("Tujuan Pesan")}
+                    </label>
+                    <select
+                      id="contact-purpose"
+                      name="purpose"
+                      value={purpose}
+                      onChange={(event) => setPurpose(event.target.value as ContactPurpose)}
+                      className="w-full rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground transition-colors focus:border-primary focus:ring-2 focus:ring-ring/40 focus:outline-none"
+                    >
+                      {CONTACT_PURPOSE_OPTIONS.map((option) => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
 
                   <div>
                     <label
-                      htmlFor="contact-subject"
-                      className="mb-1.5 block text-xs font-semibold text-foreground"
+                      htmlFor="contact-organization"
+                      className="mb-1 block text-xs font-semibold text-foreground"
                     >
-                      {t("Subjek")}
+                      {t("Perusahaan / Instansi")}{" "}
+                      <span className="font-normal text-muted-foreground">({t("Opsional")})</span>
                     </label>
                     <input
-                      id="contact-subject"
-                      name="subject"
+                      id="contact-organization"
+                      name="organization"
                       type="text"
-                      maxLength={180}
-                      placeholder={activePurposeMeta.defaultSubject}
-                      value={subject}
-                      onChange={(event) => setSubject(event.target.value)}
-                      aria-invalid={Boolean(fieldErrors.subject?.length)}
-                      className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-ring/40 focus:outline-none"
+                      maxLength={100}
+                      placeholder="Contoh: PT Teknologi Nusantara"
+                      value={organization}
+                      onChange={(event) => setOrganization(event.target.value)}
+                      className="w-full rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-ring/40 focus:outline-none"
                     />
-                    {fieldErrors.subject?.[0] ? (
-                      <p className="mt-1 text-xs text-destructive">{fieldErrors.subject[0]}</p>
-                    ) : null}
                   </div>
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="mb-1.5 block text-xs font-semibold text-foreground"
+                    className="mb-1 block text-xs font-semibold text-foreground"
                   >
                     {t("Pesan / Ringkasan Kebutuhan")} <span className="text-destructive">*</span>
                   </label>
                   <textarea
                     id="contact-message"
                     name="message"
-                    rows={4}
+                    rows={3}
                     required
                     maxLength={3000}
                     placeholder={activePurposeMeta.placeholder}
                     value={message}
                     onChange={(event) => setMessage(event.target.value)}
                     aria-invalid={Boolean(fieldErrors.message?.length)}
-                    className="w-full resize-y rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm leading-6 text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-ring/40 focus:outline-none"
+                    className="w-full resize-y rounded-lg border border-border bg-card px-3 py-2 text-sm leading-6 text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-ring/40 focus:outline-none"
                   />
                   {fieldErrors.message?.[0] ? (
                     <p className="mt-1 text-xs text-destructive">{fieldErrors.message[0]}</p>
                   ) : null}
                 </div>
 
-                <div className="rounded-xl border border-border/80 bg-background/80 p-3.5">
-                  <div className="flex items-center justify-between gap-2">
+                <div className="rounded-xl border border-border/80 bg-card/80 px-3.5 py-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setShowPreview((current) => !current)}
+                    aria-expanded={showPreview}
+                    className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-md text-left text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                  >
                     <span className="eyebrow text-[0.65rem] text-muted-foreground">
-                      {t("Pratinjau Pesan")}
+                      {t("Pratinjau Format Pesan")}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => setShowPreview((current) => !current)}
-                      className="inline-flex items-center gap-1 rounded-sm text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                    >
+                    <span className="inline-flex items-center gap-1">
                       {showPreview ? (
                         <>
                           <EyeOff className="size-3.5" aria-hidden="true" />
@@ -524,10 +501,10 @@ export function ContactCtaSection({ profile, socialLinks, content }: ContactCtaS
                           {t("Tampilkan")}
                         </>
                       )}
-                    </button>
-                  </div>
+                    </span>
+                  </button>
                   {showPreview ? (
-                    <pre className="mt-2.5 max-h-44 overflow-y-auto font-mono text-xs leading-5 whitespace-pre-wrap text-muted-foreground">
+                    <pre className="mt-2.5 max-h-36 overflow-y-auto border-t border-border pt-2.5 font-mono text-xs leading-5 whitespace-pre-wrap text-muted-foreground">
                       {guidedPreview}
                     </pre>
                   ) : null}
@@ -537,11 +514,10 @@ export function ContactCtaSection({ profile, socialLinks, content }: ContactCtaS
                   <div
                     role={submitStatus.type === "error" ? "alert" : "status"}
                     aria-live="polite"
-                    className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-xs leading-5 ${
-                      submitStatus.type === "success"
+                    className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-xs leading-5 ${submitStatus.type === "success"
                         ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
                         : "border-destructive/30 bg-destructive/10 text-destructive"
-                    }`}
+                      }`}
                   >
                     {submitStatus.type === "success" ? (
                       <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
@@ -556,7 +532,7 @@ export function ContactCtaSection({ profile, socialLinks, content }: ContactCtaS
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="portfolio-primary-button inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-xs font-semibold transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-60"
+                    className="portfolio-primary-button inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-xs font-semibold transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-60"
                   >
                     {isSubmitting ? (
                       <>
@@ -566,7 +542,7 @@ export function ContactCtaSection({ profile, socialLinks, content }: ContactCtaS
                     ) : (
                       <>
                         <Send className="size-3.5" aria-hidden="true" />
-                        {buttonLabel}
+                        {submitLabel}
                       </>
                     )}
                   </button>
@@ -574,7 +550,7 @@ export function ContactCtaSection({ profile, socialLinks, content }: ContactCtaS
                   <button
                     type="button"
                     onClick={handleCopyBrief}
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border bg-background px-4 text-xs font-semibold text-foreground transition-colors hover:border-primary/50 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+                    className="inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-border bg-card px-4 text-xs font-semibold text-foreground transition-colors hover:border-primary/50 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
                   >
                     {copiedBrief ? (
                       <>
@@ -594,7 +570,7 @@ export function ContactCtaSection({ profile, socialLinks, content }: ContactCtaS
                     onClick={() =>
                       trackPortfolioEvent("contact_email_click", { provider: "mailto" })
                     }
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border bg-background px-4 text-xs font-semibold text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+                    className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-border bg-card px-4 text-xs font-semibold text-foreground transition-colors hover:border-primary/50 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
                   >
                     <Mail className="size-3.5" aria-hidden="true" />
                     {t("Kirim via Email")}
@@ -604,9 +580,6 @@ export function ContactCtaSection({ profile, socialLinks, content }: ContactCtaS
               </form>
             </div>
           </div>
-
-          <span className="contact-decoration contact-decoration-one" aria-hidden="true" />
-          <span className="contact-decoration contact-decoration-two" aria-hidden="true" />
         </div>
       </div>
     </section>
