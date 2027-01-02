@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { ProjectCaseStudyContent } from "@/components/public/projects/project-case-study-content";
+import { ProjectCaseStudyHero } from "@/components/public/projects/project-case-study-hero";
 import { PublicFooter } from "@/components/public/public-footer";
 import { PublicHeader } from "@/components/public/public-header";
 import { PublicI18nProvider } from "@/components/public/public-i18n-provider";
-import { ProjectCaseStudyContent } from "@/components/public/projects/project-case-study-content";
-import { ProjectCaseStudyHero } from "@/components/public/projects/project-case-study-hero";
-import { getPublicProjectCaseStudyBySlug } from "@/features/public/projects/queries";
+import {
+  getPublicAdjacentProjectsBySlug,
+  getPublicProjectCaseStudyBySlug,
+} from "@/features/public/projects/queries";
 import { getPublicSiteShellData } from "@/features/public/site/queries";
 import { getSiteUrl } from "@/server/env";
 
@@ -72,8 +75,9 @@ export async function generateMetadata({ params }: ProjectCaseStudyPageProps): P
 export default async function ProjectCaseStudyPage({ params }: ProjectCaseStudyPageProps) {
   const { slug } = await params;
 
-  const [project, shell] = await Promise.all([
+  const [project, adjacent, shell] = await Promise.all([
     getPublicProjectCaseStudyBySlug(slug),
+    getPublicAdjacentProjectsBySlug(slug),
     getPublicSiteShellData(),
   ]);
 
@@ -151,7 +155,11 @@ export default async function ProjectCaseStudyPage({ params }: ProjectCaseStudyP
         <main id="case-study-top">
           <ProjectCaseStudyHero project={project} />
 
-          <ProjectCaseStudyContent project={project} />
+          <ProjectCaseStudyContent
+            project={project}
+            previousProject={adjacent.previous}
+            nextProject={adjacent.next}
+          />
         </main>
 
         <PublicFooter
