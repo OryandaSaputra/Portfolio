@@ -1,30 +1,39 @@
 "use client";
 
+import { ArrowUpRight, ChevronDown, Code2, Search, SlidersHorizontal, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown, Code2, Search, SlidersHorizontal, X } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { usePublicI18n } from "@/components/public/public-i18n-provider";
-import { formatPublicMonthYear } from "@/features/public/i18n/translations";
-import type { PublicProjectSummary } from "@/features/public/projects/types";
-import { normalizeProjectSearchValue } from "@/features/public/projects/utils";
 import {
   PROJECT_CATEGORIES,
   PROJECT_CATEGORY_LABELS,
   type ProjectCategory,
 } from "@/features/projects/categories";
+import { formatPublicMonthYear } from "@/features/public/i18n/translations";
+import { resolveInitialTechnologyFilter } from "@/features/public/projects/tech-matching";
+import type { PublicProjectSummary } from "@/features/public/projects/types";
+import { normalizeProjectSearchValue } from "@/features/public/projects/utils";
 
 import styles from "./project-catalog.module.css";
 
-type ProjectCatalogProps = { projects: PublicProjectSummary[] };
 type ProjectCategoryFilter = "semua" | ProjectCategory;
 
-export function ProjectCatalog({ projects }: ProjectCatalogProps) {
+type ProjectCatalogProps = {
+  projects: PublicProjectSummary[];
+  initialQuery?: string;
+  initialTechnology?: string;
+  initialCategory?: ProjectCategoryFilter;
+};
+
+export function ProjectCatalog({
+  projects,
+  initialQuery = "",
+  initialTechnology = "",
+  initialCategory = "semua",
+}: ProjectCatalogProps) {
   const { language, t } = usePublicI18n();
-  const [query, setQuery] = useState("");
-  const [technology, setTechnology] = useState("all");
-  const [category, setCategory] = useState<ProjectCategoryFilter>("semua");
 
   const technologies = useMemo(
     () =>
@@ -33,6 +42,40 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
       ),
     [projects],
   );
+
+  const [query, setQuery] = useState(initialQuery);
+  const [technology, setTechnology] = useState(() =>
+    resolveInitialTechnologyFilter(initialTechnology, technologies),
+  );
+  const [category, setCategory] = useState<ProjectCategoryFilter>(initialCategory);
+
+  const syncUrlParams = (next: { q: string; tech: string; category: ProjectCategoryFilter }) => {
+    if (typeof window === "undefined") return;
+
+    const params = new URLSearchParams();
+    if (next.q.trim()) params.set("q", next.q.trim());
+    if (next.tech !== "all") params.set("tech", next.tech);
+    if (next.category !== "semua") params.set("category", next.category);
+
+    const qs = params.toString();
+    const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+    window.history.replaceState(null, "", nextUrl);
+  };
+
+  const handleQueryChange = (value: string) => {
+    setQuery(value);
+    syncUrlParams({ q: value, tech: technology, category });
+  };
+
+  const handleTechnologyChange = (value: string) => {
+    setTechnology(value);
+    syncUrlParams({ q: query, tech: value, category });
+  };
+
+  const handleCategoryChange = (value: ProjectCategoryFilter) => {
+    setCategory(value);
+    syncUrlParams({ q: query, tech: technology, category: value });
+  };
 
   const filtered = useMemo(() => {
     const normalizedQuery = normalizeProjectSearchValue(query);
@@ -67,15 +110,22 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
     setQuery("");
     setTechnology("all");
     setCategory("semua");
+    syncUrlParams({ q: "", tech: "all", category: "semua" });
   };
+
+  const nonEmptyCategories = useMemo(
+    () =>
+      PROJECT_CATEGORIES.map((item) => ({
+        value: item,
+        label: PROJECT_CATEGORY_LABELS[item],
+        count: projects.filter((project) => project.projectCategory === item).length,
+      })).filter((entry) => entry.count > 0),
+    [projects],
+  );
 
   const categoryFilters: Array<{ value: ProjectCategoryFilter; label: string; count: number }> = [
     { value: "semua", label: "Semua kategori", count: projects.length },
-    ...PROJECT_CATEGORIES.map((item) => ({
-      value: item,
-      label: PROJECT_CATEGORY_LABELS[item],
-      count: projects.filter((project) => project.projectCategory === item).length,
-    })),
+    ...nonEmptyCategories,
   ];
 
   return (
@@ -92,7 +142,7 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
                 id="projectSearch"
                 type="search"
                 value={query}
-                onChange={(event) => setQuery(event.target.value)}
+                onChange={(event) => handleQueryChange(event.target.value)}
                 placeholder="Nama proyek, organisasi, atau teknologi..."
                 className={styles.searchInput}
               />
@@ -109,7 +159,7 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
               <select
                 id="projectTechnology"
                 value={technology}
-                onChange={(event) => setTechnology(event.target.value)}
+                onChange={(event) => handleTechnologyChange(event.target.value)}
                 className={styles.technologySelect}
               >
                 <option value="all">Semua teknologi</option>
@@ -135,29 +185,31 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
           </button>
         </div>
 
-        <div className={styles.categoryFilters}>
-          <p className={styles.categoryHeading}>Kategori proyek</p>
-          <div className={styles.categoryList} role="group" aria-label="Filter kategori proyek">
-            {categoryFilters.map((filter) => {
-              const isActive = category === filter.value;
+        {nonEmptyCategories.length > 1 ? (
+          <div className={styles.categoryFilters}>
+            <p className={styles.categoryHeading}>Kategori proyek</p>
+            <div className={styles.categoryList} role="group" aria-label="Filter kategori proyek">
+              {categoryFilters.map((filter) => {
+                const isActive = category === filter.value;
 
-              return (
-                <button
-                  key={filter.value}
-                  type="button"
-                  onClick={() => setCategory(filter.value)}
-                  aria-pressed={isActive}
-                  className={`${styles.categoryButton} ${
-                    isActive ? styles.categoryButtonActive : ""
-                  }`}
-                >
-                  {filter.label}
-                  <span className={styles.categoryCount}>{filter.count}</span>
-                </button>
-              );
-            })}
+                return (
+                  <button
+                    key={filter.value}
+                    type="button"
+                    onClick={() => handleCategoryChange(filter.value)}
+                    aria-pressed={isActive}
+                    className={`${styles.categoryButton} ${
+                      isActive ? styles.categoryButtonActive : ""
+                    }`}
+                  >
+                    {filter.label}
+                    <span className={styles.categoryCount}>{filter.count}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        ) : null}
 
         <div className={styles.filterSummary}>
           <p className={styles.resultCount} aria-live="polite" aria-atomic="true">
@@ -254,9 +306,15 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
                         aria-label="Teknologi proyek"
                       >
                         {visibleTechnologies.map((item) => (
-                          <span key={item} className={styles.technologyTag} role="listitem">
+                          <button
+                            key={item}
+                            type="button"
+                            onClick={() => handleTechnologyChange(item)}
+                            className={`${styles.technologyTag} cursor-pointer transition-colors hover:border-primary/50 hover:text-primary`}
+                            role="listitem"
+                          >
                             {item}
-                          </span>
+                          </button>
                         ))}
                         {project.technologies.length > visibleTechnologies.length ? (
                           <span
@@ -315,3 +373,5 @@ export function ProjectCatalog({ projects }: ProjectCatalogProps) {
     </div>
   );
 }
+
+//

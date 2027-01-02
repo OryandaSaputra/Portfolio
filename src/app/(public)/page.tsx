@@ -142,7 +142,11 @@ export default async function PublicHomePage() {
     ) : null,
     skills: hasSkills ? (
       <ScrollReveal>
-        <SkillsSection categories={data.skillCategories} content={landing.skills} />
+        <SkillsSection
+          categories={data.skillCategories}
+          projects={data.featuredProjects}
+          content={landing.skills}
+        />
       </ScrollReveal>
     ) : null,
     education: hasEducation ? (
@@ -248,3 +252,5 @@ export default async function PublicHomePage() {
     </PublicI18nProvider>
   );
 }
+
+//
