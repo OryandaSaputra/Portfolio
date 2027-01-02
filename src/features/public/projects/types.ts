@@ -20,6 +20,7 @@ export type PublicProjectSummary = {
   organization: string | null;
   shortDescription: string;
   role: string | null;
+  keyFeatures: string[];
   repositoryUrl: string | null;
   liveUrl: string | null;
   startDate: string | null;
@@ -27,6 +28,14 @@ export type PublicProjectSummary = {
   caseStudyVisibility: PublicProjectVisibility;
   technologies: string[];
   cover: PublicProjectImage | null;
+  media: PublicProjectImage[];
+};
+
+export type PublicAdjacentProjectLink = {
+  slug: string;
+  name: string;
+  projectCategory: ProjectCategory | null;
+  projectType: string | null;
 };
 
 export type PublicProjectDetailedSections = {

@@ -11,6 +11,7 @@ import type {
   PublicHomePageData,
   PublicOrganizationExperience,
   PublicProfile,
+  PublicProjectMediaItem,
   PublicSiteSettings,
   PublicSkillCategory,
   PublicSocialLink,
@@ -38,6 +39,7 @@ import {
 
 const SINGLETON_PROFILE_ID = 1;
 const HOME_PROJECT_PREVIEW_LIMIT = 6;
+const MAX_SHOWCASE_MEDIA_PER_PROJECT = 4;
 
 async function fetchPublicHomePageData(): Promise<PublicHomePageData> {
   // Wave 1: seluruh tabel independen (profiles & site_settings dijamin singleton id = 1 oleh DB check).
@@ -195,8 +197,11 @@ async function fetchPublicHomePageData(): Promise<PublicHomePageData> {
         organization: projects.organization,
         shortDescription: projects.shortDescription,
         role: projects.role,
+        keyFeatures: projects.keyFeatures,
         repositoryUrl: projects.repositoryUrl,
         liveUrl: projects.liveUrl,
+        startDate: projects.startDate,
+        endDate: projects.endDate,
         caseStudyVisibility: projects.caseStudyVisibility,
         isFeatured: projects.isFeatured,
         displayOrder: projects.displayOrder,
@@ -218,8 +223,10 @@ async function fetchPublicHomePageData(): Promise<PublicHomePageData> {
   const settingsRow = settingsRows[0] ?? null;
 
   const projectIds = projectRows.map((project) => project.id);
+  const visibilityByProjectId = new Map(
+    projectRows.map((project) => [project.id, project.caseStudyVisibility]),
+  );
 
-  // Gabungkan lookup media sertifikasi & profil menjadi satu query tunggal ke media_assets.
   const mediaIdSet = new Set<string>();
 
   for (const certification of certificationRows) {
@@ -239,7 +246,7 @@ async function fetchPublicHomePageData(): Promise<PublicHomePageData> {
   const allReferencedMediaIds = Array.from(mediaIdSet);
 
   // Wave 2: seluruh relasi sekunder berdasarkan hasil Wave 1.
-  const [projectTechnologyRows, projectCoverRows, publicMediaRows] = await Promise.all([
+  const [projectTechnologyRows, projectMediaRows, publicMediaRows] = await Promise.all([
     projectIds.length > 0
       ? db
           .select({
@@ -256,8 +263,11 @@ async function fetchPublicHomePageData(): Promise<PublicHomePageData> {
     projectIds.length > 0
       ? db
           .select({
+            id: projectImages.id,
             projectId: projectImages.projectId,
+            imageType: projectImages.imageType,
             altText: projectImages.altText,
+            caption: projectImages.caption,
             displayOrder: projectImages.displayOrder,
             createdAt: projectImages.createdAt,
             url: mediaAssets.storageKey,
@@ -265,11 +275,7 @@ async function fetchPublicHomePageData(): Promise<PublicHomePageData> {
           .from(projectImages)
           .innerJoin(mediaAssets, eq(projectImages.mediaAssetId, mediaAssets.id))
           .where(
-            and(
-              inArray(projectImages.projectId, projectIds),
-              eq(projectImages.imageType, "cover"),
-              eq(mediaAssets.visibility, "public"),
-            ),
+            and(inArray(projectImages.projectId, projectIds), eq(mediaAssets.visibility, "public")),
           )
           .orderBy(asc(projectImages.displayOrder), asc(projectImages.createdAt))
       : Promise.resolve([]),
@@ -303,14 +309,41 @@ async function fetchPublicHomePageData(): Promise<PublicHomePageData> {
   }
 
   const coverByProjectId = new Map<string, { url: string; altText: string }>();
+  const mediaByProjectId = new Map<string, PublicProjectMediaItem[]>();
 
-  for (const cover of projectCoverRows) {
-    if (!coverByProjectId.has(cover.projectId)) {
-      coverByProjectId.set(cover.projectId, {
-        url: cover.url,
-        altText: cover.altText,
+  for (const image of projectMediaRows) {
+    const visibility = visibilityByProjectId.get(image.projectId);
+
+    // Proyek limited/private hanya boleh menampilkan cover.
+    if (visibility !== "public" && image.imageType !== "cover") {
+      continue;
+    }
+
+    if (image.imageType === "cover" && !coverByProjectId.has(image.projectId)) {
+      coverByProjectId.set(image.projectId, {
+        url: image.url,
+        altText: image.altText,
       });
     }
+
+    const list = mediaByProjectId.get(image.projectId) ?? [];
+    list.push({
+      id: image.id,
+      imageType: image.imageType,
+      url: image.url,
+      altText: image.altText,
+      caption: image.caption,
+    });
+    mediaByProjectId.set(image.projectId, list);
+  }
+
+  // Pastikan gambar bertipe cover selalu di posisi pertama untuk switcher.
+  for (const [projectId, items] of mediaByProjectId.entries()) {
+    items.sort((a, b) => {
+      if (a.imageType === b.imageType) return 0;
+      return a.imageType === "cover" ? -1 : 1;
+    });
+    mediaByProjectId.set(projectId, items.slice(0, MAX_SHOWCASE_MEDIA_PER_PROJECT));
   }
 
   const categoriesById = new Map<string, PublicSkillCategory>();
@@ -450,12 +483,16 @@ async function fetchPublicHomePageData(): Promise<PublicHomePageData> {
     organization: row.organization,
     shortDescription: row.shortDescription,
     role: row.role,
+    keyFeatures: toStringArray(row.keyFeatures),
     repositoryUrl: row.repositoryUrl,
     liveUrl: row.liveUrl,
+    startDate: row.startDate,
+    endDate: row.endDate,
     caseStudyVisibility: row.caseStudyVisibility,
     isFeatured: row.isFeatured,
     technologies: technologiesByProjectId.get(row.id) ?? [],
     cover: coverByProjectId.get(row.id) ?? null,
+    media: mediaByProjectId.get(row.id) ?? [],
   }));
 
   return {

@@ -1,6 +1,6 @@
-import type { LandingPageContent } from "@/features/public/site/landing-content";
-import type { ProjectCategory } from "@/features/projects/categories";
 import type { CredentialCategory } from "@/features/certifications/categories";
+import type { ProjectCategory } from "@/features/projects/categories";
+import type { LandingPageContent } from "@/features/public/site/landing-content";
 
 export type PublicNavigationItem = {
   label: string;
@@ -84,6 +84,14 @@ export type PublicProjectCover = {
   altText: string;
 };
 
+export type PublicProjectMediaItem = {
+  id: string;
+  imageType: "cover" | "screenshot";
+  url: string;
+  altText: string;
+  caption: string | null;
+};
+
 export type PublicFeaturedProject = {
   id: string;
   name: string;
@@ -93,12 +101,16 @@ export type PublicFeaturedProject = {
   organization: string | null;
   shortDescription: string;
   role: string | null;
+  keyFeatures: string[];
   repositoryUrl: string | null;
   liveUrl: string | null;
+  startDate: string | null;
+  endDate: string | null;
   caseStudyVisibility: "public" | "limited" | "private";
   isFeatured: boolean;
   technologies: string[];
   cover: PublicProjectCover | null;
+  media: PublicProjectMediaItem[];
 };
 
 export type PublicCertification = {

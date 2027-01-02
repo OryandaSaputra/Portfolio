@@ -1,10 +1,18 @@
 "use client";
 
-import { ArrowUpRight, ChevronDown, Code2, Search, SlidersHorizontal, X } from "lucide-react";
-import Image from "next/image";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Code2,
+  ExternalLink,
+  Search,
+  SlidersHorizontal,
+  X,
+} from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
+import { ProjectMediaFrame } from "@/components/public/projects/project-media-frame";
 import { usePublicI18n } from "@/components/public/public-i18n-provider";
 import {
   PROJECT_CATEGORIES,
@@ -12,9 +20,11 @@ import {
   type ProjectCategory,
 } from "@/features/projects/categories";
 import { formatPublicMonthYear } from "@/features/public/i18n/translations";
+import { buildProjectSpecHighlights } from "@/features/public/projects/highlights";
 import { resolveInitialTechnologyFilter } from "@/features/public/projects/tech-matching";
 import type { PublicProjectSummary } from "@/features/public/projects/types";
 import { normalizeProjectSearchValue } from "@/features/public/projects/utils";
+import { trackPortfolioEvent } from "@/lib/analytics";
 
 import styles from "./project-catalog.module.css";
 
@@ -236,7 +246,7 @@ export function ProjectCatalog({
             </button>
           </div>
         ) : (
-          <div className={styles.projectGrid}>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {filtered.map((project, index) => {
               const dateRange = project.startDate
                 ? project.endDate
@@ -247,123 +257,197 @@ export function ProjectCatalog({
               const categoryLabel = project.projectCategory
                 ? PROJECT_CATEGORY_LABELS[project.projectCategory]
                 : null;
-              const visibleTechnologies = project.technologies.slice(0, 3);
+              const specs = buildProjectSpecHighlights({
+                projectCategory: project.projectCategory,
+                projectType: project.projectType,
+                organization: project.organization,
+                role: project.role,
+                keyFeatures: project.keyFeatures,
+                technologies: project.technologies,
+                liveUrl: project.liveUrl,
+                repositoryUrl: project.repositoryUrl,
+                caseStudyVisibility: project.caseStudyVisibility,
+              });
+              const showcaseImages =
+                project.media.length > 0 ? project.media : project.cover ? [project.cover] : [];
               const hasActions =
                 canOpenCaseStudy || Boolean(project.liveUrl) || Boolean(project.repositoryUrl);
 
               return (
-                <article key={project.id} className={styles.card}>
-                  <div className={styles.cardVisual}>
-                    {project.cover ? (
-                      <Image
-                        src={project.cover.url}
-                        alt={t(project.cover.altText)}
-                        fill
-                        quality={82}
-                        sizes="(min-width: 1280px) 22vw, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"
-                        className={styles.cardImage}
-                      />
-                    ) : (
-                      <div className={styles.cardPlaceholder}>
-                        <Code2 className={styles.placeholderIcon} aria-hidden="true" />
-                      </div>
-                    )}
-                    <span className={styles.cardNumber} aria-hidden="true">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-
-                  <div className={styles.cardBody}>
-                    <div className={styles.cardMeta}>
-                      {categoryLabel ? (
-                        <span className={styles.categoryBadge}>{categoryLabel}</span>
-                      ) : null}
-                      {project.projectType ? (
-                        <span className={styles.projectType}>{project.projectType}</span>
-                      ) : null}
-                    </div>
-
-                    <h2 className={styles.cardTitle}>{project.name}</h2>
-
-                    {project.organization || dateRange ? (
-                      <p className={styles.cardOrganization}>
-                        {[project.organization, dateRange].filter(Boolean).join(" · ")}
-                      </p>
-                    ) : null}
-
-                    <p className={styles.cardDescription}>{project.shortDescription}</p>
-
-                    {project.role ? (
-                      <p className={styles.cardRole}>
-                        <strong>{t("Peran:")}</strong> {project.role}
-                      </p>
-                    ) : null}
-
-                    {project.technologies.length > 0 ? (
-                      <div
-                        className={styles.technologyList}
-                        role="list"
-                        aria-label="Teknologi proyek"
-                      >
-                        {visibleTechnologies.map((item) => (
-                          <button
-                            key={item}
-                            type="button"
-                            onClick={() => handleTechnologyChange(item)}
-                            className={`${styles.technologyTag} cursor-pointer transition-colors hover:border-primary/50 hover:text-primary`}
-                            role="listitem"
-                          >
-                            {item}
-                          </button>
-                        ))}
-                        {project.technologies.length > visibleTechnologies.length ? (
-                          <span
-                            className={`${styles.technologyTag} ${styles.technologyMore}`}
-                            role="listitem"
-                          >
-                            +{project.technologies.length - visibleTechnologies.length}
+                <article
+                  key={project.id}
+                  className="flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl border border-border bg-card p-5 shadow-[var(--shadow-card)] transition-[border-color] duration-300 hover:border-primary/40 sm:p-6"
+                >
+                  <div>
+                    <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-xs font-semibold text-primary">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        {categoryLabel ? (
+                          <span className="rounded-full border border-primary/25 bg-primary/5 px-2.5 py-0.5 text-[0.68rem] font-semibold text-primary">
+                            {categoryLabel}
+                          </span>
+                        ) : null}
+                        {project.projectType ? (
+                          <span className="text-xs text-muted-foreground">
+                            {t(project.projectType)}
                           </span>
                         ) : null}
                       </div>
-                    ) : null}
+                      {dateRange ? (
+                        <span className="font-mono text-[0.68rem] text-muted-foreground">
+                          {dateRange}
+                        </span>
+                      ) : null}
+                    </div>
 
-                    {hasActions ? (
-                      <div className={styles.cardActions}>
+                    <ProjectMediaFrame
+                      projectName={t(project.name)}
+                      projectSlug={project.slug}
+                      liveUrl={project.liveUrl}
+                      images={showcaseImages}
+                      sizes="(min-width: 1024px) 44vw, 100vw"
+                    />
+
+                    <div className="mt-5">
+                      <h2 className="font-display text-2xl leading-snug font-medium text-foreground">
                         {canOpenCaseStudy ? (
                           <Link
                             href={`/projects/${project.slug}`}
-                            title="Baca detail studi kasus proyek."
-                            className={`editorial-link ${styles.actionLink}`}
+                            onClick={() =>
+                              trackPortfolioEvent("project_view", {
+                                slug: project.slug,
+                                source: "catalog_title",
+                              })
+                            }
+                            className="transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                           >
-                            Detail proyek
-                            <ArrowUpRight size={14} aria-hidden="true" />
+                            {t(project.name)}
                           </Link>
-                        ) : null}
-                        {project.liveUrl ? (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`editorial-link ${styles.actionLink}`}
+                        ) : (
+                          t(project.name)
+                        )}
+                      </h2>
+
+                      {project.organization ? (
+                        <p className="mt-1 text-xs font-medium text-primary">
+                          {project.organization}
+                        </p>
+                      ) : null}
+
+                      <p className="mt-2.5 text-sm leading-6 text-muted-foreground">
+                        {t(project.shortDescription)}
+                      </p>
+
+                      <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                        {specs.map((spec) => (
+                          <div
+                            key={spec.label}
+                            className="rounded-xl border border-border bg-background/75 px-3 py-2"
                           >
-                            Demo
-                            <ArrowUpRight size={14} aria-hidden="true" />
-                          </a>
-                        ) : null}
-                        {project.repositoryUrl ? (
-                          <a
-                            href={project.repositoryUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`editorial-link ${styles.actionLink}`}
-                          >
-                            GitHub
-                            <ArrowUpRight size={14} aria-hidden="true" />
-                          </a>
-                        ) : null}
+                            <p className="font-mono text-[0.6rem] font-medium tracking-wider text-muted-foreground uppercase">
+                              {t(spec.label)}
+                            </p>
+                            <p className="mt-0.5 truncate text-xs font-semibold text-foreground">
+                              {t(spec.value)}
+                            </p>
+                          </div>
+                        ))}
                       </div>
-                    ) : null}
+
+                      {project.technologies.length > 0 ? (
+                        <div
+                          className="mt-4 flex flex-wrap gap-1.5"
+                          role="list"
+                          aria-label="Teknologi proyek"
+                        >
+                          {project.technologies.slice(0, 5).map((item) => {
+                            const isTechActive = technology === item;
+
+                            return (
+                              <button
+                                key={item}
+                                type="button"
+                                onClick={() => handleTechnologyChange(isTechActive ? "all" : item)}
+                                role="listitem"
+                                className={`cursor-pointer rounded-full border px-2.5 py-0.5 font-mono text-[0.68rem] transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${
+                                  isTechActive
+                                    ? "border-foreground bg-foreground text-background"
+                                    : "border-border bg-background text-muted-foreground hover:border-primary/50 hover:text-primary"
+                                }`}
+                              >
+                                {item}
+                              </button>
+                            );
+                          })}
+                          {project.technologies.length > 5 ? (
+                            <span
+                              className="rounded-full border border-border bg-background px-2.5 py-0.5 font-mono text-[0.68rem] text-muted-foreground"
+                              role="listitem"
+                            >
+                              +{project.technologies.length - 5}
+                            </span>
+                          ) : null}
+                        </div>
+                      ) : null}
+                    </div>
                   </div>
+
+                  {hasActions ? (
+                    <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-border pt-4">
+                      {canOpenCaseStudy ? (
+                        <Link
+                          href={`/projects/${project.slug}`}
+                          onClick={() =>
+                            trackPortfolioEvent("project_view", {
+                              slug: project.slug,
+                              source: "catalog_cta",
+                            })
+                          }
+                          title="Baca detail studi kasus proyek."
+                          className="portfolio-primary-button inline-flex min-h-9 items-center gap-1.5 rounded-full px-4 text-xs font-semibold transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+                        >
+                          {t("Baca Studi Kasus")}
+                          <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                        </Link>
+                      ) : null}
+                      {project.liveUrl ? (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() =>
+                            trackPortfolioEvent("project_demo_click", {
+                              slug: project.slug,
+                              source: "catalog",
+                            })
+                          }
+                          className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 text-xs font-semibold text-foreground transition-colors hover:border-primary/50 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+                        >
+                          <ExternalLink className="size-3.5" aria-hidden="true" />
+                          {t("Demo Live")}
+                        </a>
+                      ) : null}
+                      {project.repositoryUrl ? (
+                        <a
+                          href={project.repositoryUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() =>
+                            trackPortfolioEvent("project_repo_click", {
+                              slug: project.slug,
+                              source: "catalog",
+                            })
+                          }
+                          className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 text-xs font-semibold text-foreground transition-colors hover:border-primary/50 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+                        >
+                          <Code2 className="size-3.5" aria-hidden="true" />
+                          GitHub
+                        </a>
+                      ) : null}
+                    </div>
+                  ) : null}
                 </article>
               );
             })}
@@ -373,5 +457,3 @@ export function ProjectCatalog({
     </div>
   );
 }
-
-//
