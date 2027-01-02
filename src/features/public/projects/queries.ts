@@ -4,6 +4,7 @@ import { and, asc, desc, eq, inArray, ne } from "drizzle-orm";
 import { cache } from "react";
 
 import type {
+  PublicAdjacentProjectLink,
   PublicProjectCaseStudy,
   PublicProjectImage,
   PublicProjectSeoRecord,
@@ -19,6 +20,8 @@ import {
   projectTechnologies,
   technologies,
 } from "@/server/db/schema";
+
+const MAX_CATALOG_MEDIA_PER_PROJECT = 4;
 
 function mapTechnologiesByProject(
   rows: Array<{
@@ -38,37 +41,6 @@ function mapTechnologiesByProject(
   return map;
 }
 
-function mapFirstCoverByProject(
-  rows: Array<{
-    id: string;
-    projectId: string;
-    imageType: "cover" | "screenshot";
-    url: string;
-    altText: string;
-    caption: string | null;
-    displayOrder: number;
-  }>,
-): Map<string, PublicProjectImage> {
-  const map = new Map<string, PublicProjectImage>();
-
-  for (const row of rows) {
-    if (map.has(row.projectId)) {
-      continue;
-    }
-
-    map.set(row.projectId, {
-      id: row.id,
-      imageType: row.imageType,
-      url: row.url,
-      altText: row.altText,
-      caption: row.caption,
-      displayOrder: row.displayOrder,
-    });
-  }
-
-  return map;
-}
-
 async function fetchPublicProjects(): Promise<PublicProjectSummary[]> {
   const projectRows = await db
     .select({
@@ -80,6 +52,7 @@ async function fetchPublicProjects(): Promise<PublicProjectSummary[]> {
       organization: projects.organization,
       shortDescription: projects.shortDescription,
       role: projects.role,
+      keyFeatures: projects.keyFeatures,
       repositoryUrl: projects.repositoryUrl,
       liveUrl: projects.liveUrl,
       startDate: projects.startDate,
@@ -99,7 +72,11 @@ async function fetchPublicProjects(): Promise<PublicProjectSummary[]> {
     return [];
   }
 
-  const [technologyRows, coverRows] = await Promise.all([
+  const visibilityByProjectId = new Map(
+    projectRows.map((project) => [project.id, project.caseStudyVisibility]),
+  );
+
+  const [technologyRows, mediaRows] = await Promise.all([
     db
       .select({
         projectId: projectTechnologies.projectId,
@@ -125,17 +102,47 @@ async function fetchPublicProjects(): Promise<PublicProjectSummary[]> {
       .from(projectImages)
       .innerJoin(mediaAssets, eq(projectImages.mediaAssetId, mediaAssets.id))
       .where(
-        and(
-          inArray(projectImages.projectId, projectIds),
-          eq(projectImages.imageType, "cover"),
-          eq(mediaAssets.visibility, "public"),
-        ),
+        and(inArray(projectImages.projectId, projectIds), eq(mediaAssets.visibility, "public")),
       )
       .orderBy(asc(projectImages.displayOrder), asc(projectImages.createdAt)),
   ]);
 
   const technologiesByProject = mapTechnologiesByProject(technologyRows);
-  const coverByProject = mapFirstCoverByProject(coverRows);
+  const coverByProject = new Map<string, PublicProjectImage>();
+  const mediaByProject = new Map<string, PublicProjectImage[]>();
+
+  for (const row of mediaRows) {
+    const visibility = visibilityByProjectId.get(row.projectId);
+
+    if (visibility !== "public" && row.imageType !== "cover") {
+      continue;
+    }
+
+    const image: PublicProjectImage = {
+      id: row.id,
+      imageType: row.imageType,
+      url: row.url,
+      altText: row.altText,
+      caption: row.caption,
+      displayOrder: row.displayOrder,
+    };
+
+    if (row.imageType === "cover" && !coverByProject.has(row.projectId)) {
+      coverByProject.set(row.projectId, image);
+    }
+
+    const list = mediaByProject.get(row.projectId) ?? [];
+    list.push(image);
+    mediaByProject.set(row.projectId, list);
+  }
+
+  for (const [projectId, items] of mediaByProject.entries()) {
+    items.sort((a, b) => {
+      if (a.imageType === b.imageType) return 0;
+      return a.imageType === "cover" ? -1 : 1;
+    });
+    mediaByProject.set(projectId, items.slice(0, MAX_CATALOG_MEDIA_PER_PROJECT));
+  }
 
   return projectRows.map((project) => ({
     id: project.id,
@@ -146,6 +153,7 @@ async function fetchPublicProjects(): Promise<PublicProjectSummary[]> {
     organization: project.organization,
     shortDescription: project.shortDescription,
     role: project.role,
+    keyFeatures: toStringArray(project.keyFeatures),
     repositoryUrl: project.repositoryUrl,
     liveUrl: project.liveUrl,
     startDate: project.startDate,
@@ -153,6 +161,7 @@ async function fetchPublicProjects(): Promise<PublicProjectSummary[]> {
     caseStudyVisibility: project.caseStudyVisibility,
     technologies: technologiesByProject.get(project.id) ?? [],
     cover: coverByProject.get(project.id) ?? null,
+    media: mediaByProject.get(project.id) ?? [],
   }));
 }
 
@@ -217,7 +226,6 @@ async function getProjectPublicImages(
 async function fetchPublicProjectCaseStudyBySlug(
   slug: string,
 ): Promise<PublicProjectCaseStudy | null> {
-  // Ambil seluruh kolom proyek dalam 1 query, lalu sembunyikan detail sensitif di server jika visibility = "limited".
   const [base] = await db
     .select({
       id: projects.id,
@@ -355,6 +363,38 @@ const getCachedPublicProjects = createCachedQuery(fetchPublicProjects, ["public-
 export const getPublicProjects = cache(async (): Promise<PublicProjectSummary[]> => {
   return getCachedPublicProjects();
 });
+
+export const getPublicAdjacentProjectsBySlug = cache(
+  async (
+    slug: string,
+  ): Promise<{
+    previous: PublicAdjacentProjectLink | null;
+    next: PublicAdjacentProjectLink | null;
+  }> => {
+    const allProjects = await getPublicProjects();
+    const accessible = allProjects.filter((project) => project.caseStudyVisibility !== "private");
+    const currentIndex = accessible.findIndex((project) => project.slug === slug);
+
+    if (currentIndex === -1) {
+      return { previous: null, next: null };
+    }
+
+    const toLink = (project: PublicProjectSummary | undefined): PublicAdjacentProjectLink | null =>
+      project
+        ? {
+            slug: project.slug,
+            name: project.name,
+            projectCategory: project.projectCategory,
+            projectType: project.projectType,
+          }
+        : null;
+
+    return {
+      previous: toLink(accessible[currentIndex - 1]),
+      next: toLink(accessible[currentIndex + 1]),
+    };
+  },
+);
 
 export const getPublicProjectCaseStudyBySlug = cache(
   async (slug: string): Promise<PublicProjectCaseStudy | null> => {
