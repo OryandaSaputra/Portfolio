@@ -112,3 +112,5 @@ export function resolveInitialTechnologyFilter(
 
   return findMatchingTechnologyName(trimmed, availableTechnologies) ?? "all";
 }
+
+//

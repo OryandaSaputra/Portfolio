@@ -142,3 +142,5 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
     </PublicI18nProvider>
   );
 }
+
+//

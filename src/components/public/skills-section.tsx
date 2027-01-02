@@ -216,3 +216,5 @@ export function SkillsSection({ categories, projects = [], content }: SkillsSect
     </section>
   );
 }
+
+//
